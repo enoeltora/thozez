@@ -5,3 +5,4 @@
 | 1 | 01_internet_mati_sehari.mp4 | Bagaimana Kalau Internet Mati Sehari? | internet outage | MESH | Sinyal | pending |
 
 | 2 | Kenapa Kopi Bikin Melek? | 02_kenapa_kopi_bikin_melek.mp4 | 35.2 s | FLOW | Seduh | 2026-12-16 16:00 WIB |
+| 3 | Kenapa Durian Bau Banget? | 03_kenapa_durian_bau_banget.mp4 | 35.2 s | AURORA | Rimba | 2026-12-16 19:00 WIB |

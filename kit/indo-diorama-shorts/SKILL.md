@@ -1,0 +1,50 @@
+---
+name: indo-diorama-shorts
+description: Make an Indonesian-language vertical short (YouTube Shorts, TikTok, Reels) in the solid miniature-diorama style with a native Indonesian AI voice, Indonesian on-screen text, new music, minimal SFX, two thumbnails and Indonesian upload details.
+---
+
+# Indonesian diorama Shorts (separate channel from Q-30)
+
+This is its own channel/series, kept apart from the English Q-30 channel. Do NOT write into the Q-30 project docs (master upload list, automation log) and do NOT post anything until the person says the new social accounts are ready and names them.
+
+Everything is in Bahasa Indonesia: narration, headlines, captions, tags, card labels, thumbnails, title, description, tags and pinned comment. The skill ships a full worked example (video "Bagaimana Kalau Internet Mati Sehari?", 49.6 s) in `scripts/example_internet/`; copy it and change the content rather than starting from scratch.
+
+## 0. Setup (once per new workspace)
+1. `bash <skill_dir>/scripts/setup.sh <skill_dir>`. It installs Blender 4.0 (EEVEE, headless via xvfb-run), ffmpeg, PyTorch + torchaudio + torchcodec + coqui-tts (from PyPI; download.pytorch.org and huggingface.co are blocked in this workspace), the fonts, the helper library into `/home/claude/idlib/`, and the native voice into `/home/claude/idvoice/` (GitHub: drat/TTS-Indonesia-Gratis for the g2p, Wikidepia/indonesian-tts v1.2 checkpoint, ~346 MB).
+2. Make the project folder: `cp -r <skill_dir>/scripts/example_internet /home/claude/<slug>` then replace the path everywhere: `sed -i 's#/home/claude/net#/home/claude/<slug>#g' /home/claude/<slug>/*` (also edit the paths in `thumb_config.json`).
+
+## 1. Topic and facts
+- Ask which topic (offer 3-5 with a one-line Indonesian hook) unless the person named one. Good fits: everyday "bagaimana cara kerja", "bagaimana kalau…", Indonesia-relevant science and economy (BI, BPS, APJII, BMKG data).
+- Check every number against primary sources (Bank Indonesia, BPS, APJII, BMKG, company releases, research labs). No numbers the sources don't give; targets called targets; derived numbers explained in the description; name unsolved problems for "what if" topics. Search in Indonesian and English.
+
+## 2. Script + voice
+- 12-14 short sentences, about 45-52 s (Wibowo speaks ~2 words/s). Hook question in the first line; the last line leads back into the first (loop).
+- Voice: speaker **"wibowo"** (deep, authoritative male) via `/home/claude/idlib/idtts.py` (Coqui VITS + g2p_id). Other speakers: "ardi" (warm male), "gadis" (female); also JV-/SU- regional speakers.
+- Edit `narrate_net.py` (list `P`). Tokens `{spoken|caption}`: spell what the g2p gets wrong and show digits in captions, e.g. `{ji pi es|GPS}`, `{kiuris|QRIS}`, `{wotsap|WhatsApp}`, `{es em es|SMS}`, `{onlain|online}`, `{dua ratus juta|200 juta}`, `{sembilan puluh sembilan persen|99%}`. Check tricky words with `g2p_id.G2P()(word)` before voicing. Then `ffmpeg -i narration_raw.wav -ar 48000 narration.wav`.
+- Send the person a draft MP3 of the narration early.
+- LICENCE: the Wikidepia voice model says "do not use for commercial purposes", and the Piper id_ID voice's dataset is CC BY-NC-SA. Note it in the description; if the channel is monetised, re-voice with a commercially licensed voice (e.g. a paid ElevenLabs plan) first. Kokoro voices are commercial-safe but had a foreign accent, and the person wanted a native speaker.
+
+## 3. Scene (Blender) — see references/style.md for the full look rules
+- `head.py` (materials, helpers) + `body.py` (world, zones, camera keys K, `pose(t)`), joined: `cat head.py body.py > scene.py`.
+- One continuous camera move over a ring of 4-6 zones (radius 7) around a central hero; keys `(t, cam_ang, cam_r, cam_z, tgt_ang, tgt_r, tgt_z, lens, fstop)` with monotone Hermite tangents; macro moments at ~40-50 mm f/1.5-1.8. Last key = first key + 360° so the loop matches; every object visible at the start must return to its start state.
+- Time events to words with `wt("word")` (bare lowercase word; `wt("word", 1)` for the 2nd occurrence).
+- Invented textures with PIL (`make_tex.py`): never real logos or brands.
+- Test: `xvfb-run -a blender -b -P scene.py -- test 0 4.0 8.5 ...`, contact sheet `python3 /home/claude/idlib/sheet.py out.png <t...>`. Check every zone from the camera.
+- Render: set NF = TOTAL×30 in `render.sh`, then `nohup bash render.sh &` (3 interleaved processes; existing frames are skipped, so just relaunch after a workspace restart). ~13 frames/min on 2 cores (≈2 h for 50 s). Background work stops when the session goes idle: keep working or waiting (sleep ≤10 min per call) until done; check `pgrep -f "blender -b"` after any restart.
+
+## 4. Text overlay (compositor `comp_net.py`)
+- SaaS style: pill badge (e.g. "BAGAIMANA KALAU × INTERNET", "CARA KERJA × …"), gradient headline per beat with the key word in red, glass stat cards (label ≤16 chars when there is a delta pill), captions at the bottom with the red selection box, 3D-pinned tags, "Ilustrasi" note, "Ikuti untuk lainnya" pill at the end. Edit HEADS, CARDS, TAGS.
+- Background gradient: one per video, rotate MESH / FLOW / PRISM / AURORA (`add_mesh`, `add_flow`, `add_prism`, `add_aurora`). The first video used MESH.
+- Check stills while rendering: `python3 comp_net.py still <t> ...` (needs frames t and t-1/30).
+- Composite in 4 parallel chunks: `python3 comp_net.py <start> <end> part_<start>.mp4`, then ffmpeg concat.
+
+## 5. Audio
+- Music: a NEW original track every video, composed in code (example "Sinyal": E minor, 104 BPM data blips; it drops out when the story says "mati"). Change key, BPM, timbre and the ENERGY/CUT curves to the story.
+- SFX: minimal; soft WIND gusts on zone changes (no whooshes), card clicks, tiny pops/ticks, 1 gentle low hit, a few story sounds.
+- Mux with `mux.sh <video> <out>`: music and SFX ducked under the voice, loudnorm -14 LUFS.
+
+## 6. Deliverables
+1. `<slug>_FINAL.mp4` (1080x1920). Compare the first and last frames before delivering.
+2. Two thumbnails with `thumb_render.py` (after the main render, never during it) + `python3 /home/claude/idlib/thumb.py thumb_config.json`: `<slug>_thumbnail_vertical.png` (1080x1920) and `<slug>_thumbnail_1280x720.png`. 2-4 Indonesian words + 1 number.
+3. Upload details in Indonesian, same format as `example_internet/upload_entry.txt` (title ≤70 chars + #shorts, alt title, description, Sumber, Catatan, Suara/Musik credit, 3-5 hashtags, tags, pinned comment question, category, synthetic-content note, voice licence note, timing in WIB). Keep a running list of this channel's videos in a separate doc (not the Q-30 master list).
+4. Posting: only after the person sets up the new channel's accounts. AI-generated label on for every post.

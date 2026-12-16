@@ -1,0 +1,28 @@
+---------------------------------------------------------------------
+## 19) BAGAIMANA KALAU INTERNET MATI SEHARI?  (latest)
+File: internet_mati_sehari_FINAL.mp4  (49.6 s, 1080x1920)
+Language: Bahasa Indonesia (first Indonesian video; voice, on-screen text and upload details all in Indonesian)
+
+TITLE: Bagaimana Kalau Internet Mati Sehari? #shorts
+Alt title: Internet Mati 1 Hari: Apa yang Masih Jalan? #shorts
+
+DESCRIPTION
+Bayangkan internet mati satu hari penuh. Pagi hari, aplikasi ojek online berhenti dapat pesanan dan peta tidak bisa memuat. Tapi GPS di HP tetap bekerja, karena sinyalnya diterima langsung dari satelit; yang hilang hanya peta dan lalu lintas yang biasanya diunduh lewat internet (peta offline yang sudah diunduh tetap bisa dipakai). Siang, bayar pakai QRIS, m-banking dan internet banking gagal. Padahal, menurut Bank Indonesia, ada 18,09 miliar transaksi pembayaran digital pada kuartal III 2026, atau hampir 200 juta per hari. Pesan WhatsApp tidak terkirim, tapi telepon dan SMS biasa umumnya masih bisa, karena berjalan di jaringan operator seluler, bukan di internet publik. Jadi, bisakah internet benar-benar mati? Lebih dari 99% data antarbenua lewat kabel serat optik di dasar laut, dan tidak ada satu tombol untuk mematikan semuanya. Tapi gangguan di satu perusahaan pun bisa terasa di mana-mana: pada 20 Oktober 2025, gangguan di pusat data Amazon Web Services (AWS) di Virginia, AS (us-east-1) membuat ribuan aplikasi dan situs bermasalah selama hampir 15 jam. Kini 229 juta orang Indonesia sudah online.
+
+Sumber: Bank Indonesia, hasil Rapat Dewan Gubernur 21 Okt 2026 (18,09 miliar transaksi pembayaran digital, triwulan III 2026; via Kontan, Bisnis.com, JawaPos); APJII, Survei Penetrasi Internet Indonesia 2025 (229,43 juta pengguna, 80,66% penduduk; 6 Agustus 2025); TeleGeography (kabel bawah laut membawa lebih dari 99% data antarbenua); AWS, ringkasan gangguan DynamoDB us-east-1 (19-20 Okt 2025) dan analisis ThousandEyes.
+Catatan: "hampir 200 juta per hari" = 18,09 miliar transaksi ÷ 92 hari (Juli-September 2026), dibulatkan; angka BI mencakup mobile banking, internet banking dan QRIS. Menurut ringkasan AWS, gangguan berlangsung dari 23.48 PDT 19 Okt sampai 14.20 PDT 20 Okt 2025 (sekitar 14,5 jam). Telepon dan SMS biasa tetap jalan selama jaringan operator berfungsi; layanan panggilan lewat aplikasi (WhatsApp call, dll.) butuh internet. Internet mati total di seluruh dunia hampir mustahil karena jaringannya tersebar, tapi pemadaman di satu negara, gangguan kabel laut, atau gangguan di satu penyedia cloud bisa terjadi. Adegan 3D adalah ilustrasi; merek, aplikasi dan layar di video adalah rekaan.
+Suara: AI (Indonesian TTS open-source dari Wikidepia, pembicara "Wibowo"; lisensi non-komersial). Musik: lagu orisinal "Sinyal" yang dibuat untuk video ini.
+
+#internet #teknologi #indonesia #shorts
+
+TAGS
+internet mati, bagaimana kalau internet mati, internet down, gangguan internet, QRIS, pembayaran digital, GPS tanpa internet, kabel bawah laut, kabel serat optik, AWS down, pusat data, APJII, pengguna internet Indonesia, teknologi, what if the internet went down
+
+PINNED COMMENT
+Kalau internet mati besok, apa yang paling kamu rindukan duluan? 👇
+
+CATEGORY: Science & Technology    AUDIENCE: Not made for kids
+SYNTHETIC CONTENT TOGGLE: the voice is AI-generated; answer honestly per YouTube's current rules.
+VOICE LICENCE: the Wibowo voice model is marked "do not use for commercial purposes". If the channel is monetised, re-voice with a commercially licensed voice first.
+TIMING: evergreen. Post any time, ideally 18.00-21.00 WIB. The video loops: the last shot matches the first.
+

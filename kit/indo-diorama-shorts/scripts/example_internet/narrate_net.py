@@ -1,7 +1,7 @@
-# Indonesian narration, native voice "wibowo" (Wikidepia Indonesian TTS v1.2, Coqui VITS). Tokens {spoken|caption}.
+# Indonesian narration, voice "jon" (Libra-TTS, documentary style, via /home/claude/idlib/idvoice.py). Tokens {spoken|caption}.
+# Speed: use ffmpeg atempo afterwards (e.g. 1.05) and divide the word timings by the same factor.
 import re, json, sys, numpy as np, soundfile as sf
-sys.path.insert(0, "/home/claude/idlib"); import idtts
-LS = float(sys.argv[1]) if len(sys.argv) > 1 else 1.0
+sys.path.insert(0, "/home/claude/idlib"); import idvoice
 P = [
 "Bagaimana kalau internet mati satu hari penuh?",
 "Pagi hari, aplikasi ojek dan peta berhenti memuat.",
@@ -17,7 +17,6 @@ P = [
 "Kini {dua ratus dua puluh sembilan juta|229 juta} orang Indonesia sudah {onlain|online}.",
 "Jadi, siapkah kamu kalau besok internet mati?",
 ]
-idtts.syn.tts_model.length_scale = LS
 def syl(w):
     w = re.sub(r"[^a-z]", "", w.lower()); return max(1, len(re.findall(r"[aeiou]+", w)))
 def toks(p):
@@ -26,11 +25,10 @@ def toks(p):
         if m.group(4): out.append((m.group(4), m.group(4)))
         else: out.append((m.group(1) + m.group(3), m.group(2) + m.group(3)))
     return out
-audio = []; SR = None; t = 0.12; words = []
+audio = []; SR = None; t = 0.0; words = []
 for p in P:
     tk = toks(p); spoken = " ".join(s for s, d in tk)
-    ph = idtts.g2p(spoken); s = np.array(idtts.syn.tts(ph, speaker_name="wibowo"), np.float32); SR = idtts.syn.output_sample_rate
-    if not audio: audio.append(np.zeros(int(0.12 * SR), np.float32))
+    s, SR = idvoice.synth(spoken)
     thr = 0.02 * np.abs(s).max(); nz = np.where(np.abs(s) > thr)[0]
     s = s[max(0, nz[0] - int(0.02 * SR)):min(len(s), nz[-1] + int(0.06 * SR))]
     dur = len(s) / SR

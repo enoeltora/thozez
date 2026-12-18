@@ -12,7 +12,7 @@ Everything is in Bahasa Indonesia: narration, headlines, captions, tags, card la
 Before writing a script, read `references/playbook.md` (rules taken from the person's reference reels) and apply every rule; the compositor has a numbered step chip (`STEPS`).
 
 ## 0. Setup (once per new workspace)
-1. `bash <skill_dir>/scripts/setup.sh <skill_dir>`. It installs Blender 4.0 (EEVEE, headless via xvfb-run), ffmpeg, PyTorch + torchaudio + torchcodec + coqui-tts (from PyPI; download.pytorch.org and huggingface.co are blocked in this workspace), the fonts, the helper library into `/home/claude/idlib/`, and the native voice into `/home/claude/idvoice/` (GitHub: drat/TTS-Indonesia-Gratis for the g2p, Wikidepia/indonesian-tts v1.2 checkpoint, ~346 MB).
+1. `bash <skill_dir>/scripts/setup.sh <skill_dir>`. It installs Blender 4.0 (EEVEE, headless via xvfb-run), ffmpeg, PyTorch + torchaudio + torchcodec + coqui-tts (from PyPI; download.pytorch.org is blocked in this workspace), the fonts, the helper library into `/home/claude/idlib/`, the narration voice Libra-TTS into `/home/claude/idvoice/Libra-TTS` (code from GitHub, weights from huggingface.co, which is reachable since Dec 2026), and the old fallback voice (GitHub: drat/TTS-Indonesia-Gratis g2p, Wikidepia/indonesian-tts v1.2 checkpoint, ~346 MB).
 2. Make the project folder: `cp -r <skill_dir>/scripts/example_internet /home/claude/<slug>` then replace the path everywhere: `sed -i 's#/home/claude/net#/home/claude/<slug>#g' /home/claude/<slug>/*` (also edit the paths in `thumb_config.json`).
 
 ## 1. Topic and facts
@@ -20,11 +20,12 @@ Before writing a script, read `references/playbook.md` (rules taken from the per
 - Check every number against primary sources (Bank Indonesia, BPS, APJII, BMKG, company releases, research labs). No numbers the sources don't give; targets called targets; derived numbers explained in the description; name unsolved problems for "what if" topics. Search in Indonesian and English.
 
 ## 2. Script + voice
-- 12-14 short sentences, about 45-52 s (Wibowo speaks ~2 words/s). Hook question in the first line; the last line leads back into the first (loop).
-- Voice: speaker **"wibowo"** (deep, authoritative male) via `/home/claude/idlib/idtts.py` (Coqui VITS + g2p_id). Other speakers: "ardi" (warm male), "gadis" (female); also JV-/SU- regional speakers.
+- 12-14 short sentences, about 45-52 s (the person's current rule is 30-35 s, about 10-12 short sentences; the voice speaks ~2.2 words/s). Hook question in the first line; the last line leads back into the first (loop).
+- Voice (person's choice, Dec 19, 2026): **Libra-TTS voice "jon", style "documentary"**, via `/home/claude/idlib/idvoice.py` (`synth(text) -> (samples, 24000)`). Apache-2.0, commercial use allowed. About 1 minute of CPU per 15 s of speech. Voice from 0.0 s, no lead silence. Use the old "wibowo" voice (`idtts.py`) only if Libra fails, and say so.
+- Voice credit in every description: "Suara: AI (Libra-TTS, suara \"jon\", open-source Apache-2.0)".
 - Edit `narrate_net.py` (list `P`). Tokens `{spoken|caption}`: spell what the g2p gets wrong and show digits in captions, e.g. `{ji pi es|GPS}`, `{kiuris|QRIS}`, `{wotsap|WhatsApp}`, `{es em es|SMS}`, `{onlain|online}`, `{dua ratus juta|200 juta}`, `{sembilan puluh sembilan persen|99%}`. Check tricky words with `g2p_id.G2P()(word)` before voicing. Then `ffmpeg -i narration_raw.wav -ar 48000 narration.wav`.
 - Send the person a draft MP3 of the narration early.
-- LICENCE: the Wikidepia voice model says "do not use for commercial purposes", and the Piper id_ID voice's dataset is CC BY-NC-SA. Note it in the description; if the channel is monetised, re-voice with a commercially licensed voice (e.g. a paid ElevenLabs plan) first. Kokoro voices are commercial-safe but had a foreign accent, and the person wanted a native speaker.
+- LICENCE: Libra-TTS (current voice) is Apache-2.0, fine for a monetised channel. The OLD fallback: the Wikidepia voice model says "do not use for commercial purposes", and the Piper id_ID voice's dataset is CC BY-NC-SA. Note it in the description; if the channel is monetised, re-voice with a commercially licensed voice (e.g. a paid ElevenLabs plan) first. Kokoro voices are commercial-safe but had a foreign accent, and the person wanted a native speaker.
 
 ## 3. Scene (Blender) — see references/style.md for the full look rules
 - `head.py` (materials, helpers) + `body.py` (world, zones, camera keys K, `pose(t)`), joined: `cat head.py body.py > scene.py`.

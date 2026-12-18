@@ -9,6 +9,8 @@ This is its own channel/series, kept apart from the English Q-30 channel. Do NOT
 
 Everything is in Bahasa Indonesia: narration, headlines, captions, tags, card labels, thumbnails, title, description, tags and pinned comment. The skill ships a full worked example (video "Bagaimana Kalau Internet Mati Sehari?", 49.6 s) in `scripts/example_internet/`; copy it and change the content rather than starting from scratch.
 
+Before writing a script, read `references/playbook.md` (rules taken from the person's reference reels) and apply every rule; the compositor has a numbered step chip (`STEPS`).
+
 ## 0. Setup (once per new workspace)
 1. `bash <skill_dir>/scripts/setup.sh <skill_dir>`. It installs Blender 4.0 (EEVEE, headless via xvfb-run), ffmpeg, PyTorch + torchaudio + torchcodec + coqui-tts (from PyPI; download.pytorch.org and huggingface.co are blocked in this workspace), the fonts, the helper library into `/home/claude/idlib/`, and the native voice into `/home/claude/idvoice/` (GitHub: drat/TTS-Indonesia-Gratis for the g2p, Wikidepia/indonesian-tts v1.2 checkpoint, ~346 MB).
 2. Make the project folder: `cp -r <skill_dir>/scripts/example_internet /home/claude/<slug>` then replace the path everywhere: `sed -i 's#/home/claude/net#/home/claude/<slug>#g' /home/claude/<slug>/*` (also edit the paths in `thumb_config.json`).

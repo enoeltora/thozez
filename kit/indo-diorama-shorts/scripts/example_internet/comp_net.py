@@ -401,6 +401,18 @@ def end_cta(img, t, t0=46.9):
     x0 = (W - pw) // 2; y0 = int(1700 + (1 - a) * 20)
     img.paste((247, 247, 247), (x0, y0), mul(rmask(pw, ph, 34), 0.96 * a)); put_text(img, txt, x0 + 42, y0 + 46, 32, "Bold", (16, 16, 18), a)
 
+
+# ---------------- numbered step chip ("1/4 · Sel pecah"), from the reference playbook: show the mechanism as numbered steps ----------------
+STEPS = []   # list of (n, total, label, t_in, t_out); leave empty to skip
+def steps(img, t):
+    for n, tot, label, a0, a1 in STEPS:
+        if not (a0 <= t <= a1 + 0.4): continue
+        e = eout((t - a0) / 0.45); a = e * (1 - ease((t - a1) / 0.35))
+        f = F(30, "Bold"); num = f"{n}/{tot}"; nw = int(f.getlength(num)); lw = int(f.getlength(label)); pw, ph = nw + lw + 80, 58
+        x0 = int(64 - (1 - e) * 30); y0 = 452
+        img.paste((10, 10, 12), (x0, y0), mul(rmask(pw, ph, 29), 0.78 * a)); img.paste(RED, (x0, y0), mul(rborder(pw, ph, 29, 2), 0.9 * a))
+        put_text(img, num, x0 + 24, y0 + 40, 30, "Bold", RED, a); put_text(img, label, x0 + 24 + nw + 22, y0 + 40, 30, "Bold", WHITE, a)
+
 SCRIM = (1 - 0.62 * np.clip(1 - np.arange(620) / 620.0, 0, 1) ** 1.3)[:, None, None].astype(np.float32)
 _cache = {}
 def ld(j):
@@ -431,7 +443,7 @@ def frame(fi):
     _f = np.asarray(img).astype(np.float32); _f[:620] *= SCRIM; img = Image.fromarray(np.clip(_f, 0, 255).astype(np.uint8))
     badge(img, t)
     for lines, a0, a1 in HEADS: headline(img, lines, 345, a0, a1, t)
-    stats(img, t); caption(img, t); end_cta(img, t)
+    steps(img, t); stats(img, t); caption(img, t); end_cta(img, t)
     put_text(img, "Ilustrasi", 40, 1862, 22, "Medium", DGREY, 0.85)
     arr = np.asarray(img).astype(np.int16) + GR[fi % 4]; img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
     return img

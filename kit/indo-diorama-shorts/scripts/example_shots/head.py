@@ -1,9 +1,9 @@
-# "Kenapa Nyamuk Lebih Suka Gigit Kamu?" — diorama + hero shots with cuts (AURORA gradient).
+# "Kenapa Jakarta Tenggelam?" — cutaway ground + sea wall, hero shots with cuts (FLOW gradient).
 import bpy, bmesh, math, sys, os, json, random
 from mathutils import Vector, Euler
 A = sys.argv[sys.argv.index("--") + 1:]; MODE = A[0]
-OUT = "/home/claude/nyamuk/frames"; FPS = 30; TOTAL = 34.2; TEX = "/home/claude/nyamuk/tex/"
-WORDS = json.load(open("/home/claude/nyamuk/narration_words.json"))
+OUT = "/home/claude/turun/frames"; FPS = 30; TOTAL = 32.8; TEX = "/home/claude/turun/tex/"
+WORDS = json.load(open("/home/claude/turun/narration_words.json"))
 def wt(word, nth=0):
     hits = [w for w in WORDS if w[0].lower().strip(".,?:!") == word]; return hits[nth][1] if len(hits) > nth else 0.0
 def clamp(x, a=0.0, b=1.0): return max(a, min(b, x))

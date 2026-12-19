@@ -2,11 +2,11 @@ import json, math, sys, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageChops, ImageFilter
 
-W, H = 1080, 1920; FPS = 30; TOTAL = 34.2; NF = int(TOTAL * FPS)
+W, H = 1080, 1920; FPS = 30; TOTAL = 32.8; NF = int(TOTAL * FPS)
 MV = "/usr/share/fonts/truetype/google-fonts/ofl/montserrat/Montserrat[wght].ttf"
 WHITE = (247, 247, 247); GREY = (150, 150, 156); DGREY = (110, 110, 116); RED = (238, 40, 54)
-FR = "/home/claude/nyamuk/frames"; AN = "/home/claude/nyamuk/anch"
-WORDS = json.load(open("/home/claude/nyamuk/narration_words.json"))
+FR = "/home/claude/turun/frames"; AN = "/home/claude/turun/anch"
+WORDS = json.load(open("/home/claude/turun/narration_words.json"))
 # merge "Chat" + "GPT"
 _m = []
 for w in WORDS:
@@ -108,7 +108,7 @@ def tracked(d, xy, txt, f, fill, tr):
     for ch in txt:
         d.text((x, y), ch, font=f, fill=fill); x += f.getlength(ch) + tr
 def tracked_w(txt, f, tr): return sum(f.getlength(c) + tr for c in txt) - tr
-def badge(img, t, txt="KENAPA  ×  NYAMUK", cy=196):
+def badge(img, t, txt="FAKTA #10  ×  JAKARTA", cy=196):
     a = 1.0   # always on: hook visible on frame 1 and the loop frame matches
     if a <= 0.01: return
     f = FI(SEMI, 25); tw = tracked_w(txt, f, 3.2); w = int(tw + 92); h = 54; x0 = (W - w) // 2; y0 = int(cy - h / 2 + (1 - a) * 12)
@@ -264,6 +264,7 @@ for w in WORDS:
 if cur: CH.append(cur)
 CY = CAP_Y; CS = CAP_SIZE
 def caption(img, t):
+    if t < CLAIM_T[1] or t >= CLAIM_BACK: return
     chunk = None; ci = -1
     for k, c in enumerate(CH):
         s = c[0][1] - 0.08; e = CH[k + 1][0][1] - 0.08 if k + 1 < len(CH) else TOTAL
@@ -315,10 +316,9 @@ def section(img, t):
 def fmt_money(v, dec):
     return f"${v:.{dec}f}B"
 CARDS = [
- dict(t0=0.25, t1=3.3, label="Lebih disukai nyamuk", big=lambda u: f"{int(round(100 * u))}×", foot="subjek 33 vs subjek 19 · Rockefeller Univ., Cell 2022"),
- dict(t0=5.6, t1=9.4, label="Peserta studi", big=lambda u: f"{int(round(64 * u))} orang", delta="3 tahun", td=8.5, foot="De Obaldia dkk. · Rockefeller University"),
- dict(t0=17.3, t1=19.9, label="Daya tarik", big=lambda u: f"{int(round(1 + 99 * u))}× vs 1×", foot="paling disukai vs paling jarang dipilih"),
- dict(t0=20.95, t1=23.6, label="Senyawa kunci", big=lambda u: "-COOH", delta="asam", td=21.5, foot="asam karboksilat: jauh lebih banyak di kulit 'magnet'"),
+ dict(t0=2.25, t1=3.75, label="Turun sejak 1974", big=lambda u: f"−{4 * u:.1f} m".replace(".", ","), foot="beberapa titik, 1974–2010 · Abidin dkk., 2015"),
+ dict(t0=17.75, t1=20.3, label="Turun per tahun", big=lambda u: "3–10 cm", foot="rata-rata umum 1974–2010 · Abidin dkk., 2015"),
+ dict(t0=21.75, t1=24.8, label="Muara Baru saat pasang", big=lambda u: f"−{2.4 * u:.1f} m".replace(".", ","), delta="di bawah laut", td=22.6, foot="BRIN, 2025"),
 ]
 t_now = [0.0]
 def stats(img, t):
@@ -338,10 +338,10 @@ def banner(img, t, t0=999, t1=TOTAL):
     put_text(img, "could move Indonesia out of the emerging-market index", x0 + 4, y0 + bh + 44, 28, "Medium", GREY, a)
 
 # ---------------- light pill tags pinned to 3D anchors ----------------
-TAGS = [("hero", "Aedes aegypti", 0.3, 3.4, True), ("arm", "Lengan manusia", 3.7, 5.3, False), ("grid", "64 peserta", 6.7, 9.4, True), ("cal", "3 tahun", 8.6, 9.4, False),
-        ("stk", "Stoking nilon", 10.2, 13.1, True), ("olf", "Pilihan dua arah", 13.6, 16.8, True), ("barA", "Magnet nyamuk", 17.6, 18.5, True), ("barB", "Paling jarang", 17.9, 18.5, False),
-        ("star", "Subjek 33", 18.8, 19.85, True), ("gland", "Kelenjar minyak", 20.3, 21.4, False), ("acid", "Asam karboksilat", 21.7, 23.5, True),
-        ("mut", "Sensor bau dirusak", 25.0, 27.6, True), ("soap", "Ganti sabun", 28.3, 30.9, False)]
+TAGS = [("sealine", "Permukaan laut", -0.5, 2.05, True), ("ghost", "Tanah tahun 1974", -0.5, 2.05, False),
+        ("sea", "Laut", 4.2, 6.05, True), ("wall", "Tanggul laut", 4.5, 6.05, False), ("pipe", "Sumur", 6.4, 7.7, True), ("screen", "Air tanah", 8.0, 9.2, True),
+        ("clay", "Lempung", 9.6, 12.25, True), ("sponge", "Spons = lempung", 12.7, 14.95, True), ("ghost", "Tinggi 1974", 15.3, 17.6, False), ("houses", "Rumah ikut turun", 16.0, 17.6, True),
+        ("sealine", "Permukaan laut", 20.7, 24.8, True), ("clay", "Lempung padat", 25.1, 26.9, True), ("pipe", "Sumur", 29.5, 31.0, True)]
 def tag(img, anch, key, txt, a0, a1, t, accent):
     if key not in anch or not (a0 <= t <= a1 + 0.35): return
     ax, ay = anch[key]
@@ -357,12 +357,36 @@ def tag(img, anch, key, txt, a0, a1, t, accent):
     img.paste(RED if accent else (40, 40, 44), (px + 16, py + 14), mul(ic, a))
     put_text(img, txt, px + 56, py + 39, 30, "Bold", (24, 24, 26), a)
 
+# ---------------- BIG frame-0 claim (strategy v2 #1): 3-5 words, 90-110 px, payoff visual behind it; fades back in at the end so the loop frame matches ----------------
+CLAIM = [["JAKARTA TURUN"], [("4 METER",)]]; CLAIM_SUB = "di beberapa titik · 1974–2010"; CLAIM_T = (0.0, 2.05); CLAIM_BACK = TOTAL - 0.45; CLAIM_SIZE = 104; CLAIM_Y = 372
+def big_claim(img, t):
+    if t < CLAIM_T[1] + 0.3: a = 1.0 - ease((t - CLAIM_T[1]) / 0.3)
+    elif t >= CLAIM_BACK: a = ease((t - CLAIM_BACK) / 0.4)
+    else: return
+    if a <= 0.01: return
+    lh = CLAIM_SIZE * 1.08; y0 = CLAIM_Y - lh * (len(CLAIM) - 1) / 2
+    for li, ln in enumerate(CLAIM):
+        items = [(x, False) if isinstance(x, str) else (x[0], True) for x in ln]; txt = " ".join(x for x, _ in items); ac = items[0][1]
+        im, ox, oy, adv = word_img(txt, CLAIM_SIZE, ac); x = (W - adv) / 2; base = y0 + li * lh + CLAIM_SIZE * 0.36
+        w_ = im
+        if a < 0.995: al = w_.split()[3].point([int(v * a) for v in range(256)]); w_ = w_.copy(); w_.putalpha(al)
+        img.paste(w_, (int(x + ox), int(base + oy)), w_)
+    f = F(32, "SemiBold"); tw = f.getlength(CLAIM_SUB); put_text(img, CLAIM_SUB, (W - tw) / 2, y0 + len(CLAIM) * lh + 6, 32, "SemiBold", (200, 200, 206), a)
+FOLLOW = "Follow buat fakta besok"; FOLLOW_T = (30.55, 32.05)
+def follow_card(img, t):
+    t0, t1 = FOLLOW_T
+    if not (t0 <= t <= t1 + 0.35): return
+    a = eout((t - t0) / 0.4) * (1 - ease((t - t1) / 0.35)); f = F(36, "Bold"); tw = int(f.getlength(FOLLOW)); pw, ph = tw + 110, 80
+    x0 = (W - pw) // 2; y0 = int(1590 + (1 - a) * 20)
+    img.paste((238, 40, 54), (x0, y0), mul(rmask(pw, ph, 40), 0.95 * a)); img.paste((255, 255, 255), (x0 + 24, y0 + 27), mul(rmask(26, 26, 13), a))
+    put_text(img, "+", x0 + 29, y0 + 50, 26, "Bold", (238, 40, 54), a)
+    put_text(img, FOLLOW, x0 + 68, y0 + 53, 36, "Bold", (255, 255, 255), a)
 HEADLINES = False   # playbook #11: no big headline competing with the caption
 A_ = lambda s: (s,)
 HEADS = []
-CREDIT = "Ilustrasi · data: De Obaldia dkk., Cell 2022"
+CREDIT = "Ilustrasi · data: Abidin dkk. 2015; BRIN 2025"
 
-SHARE = "Kirim ke temanmu yang selalu digigit"; SHARE_T = (30.9, 33.5)
+SHARE = "Kirim ke temanmu yang tinggal di Jakarta"; SHARE_T = (26.95, 29.3)
 def end_cta(img, t):
     t0, t1 = SHARE_T
     if not (t0 <= t <= t1 + 0.4): return
@@ -373,7 +397,7 @@ def end_cta(img, t):
 
 
 # ---------------- numbered step chip ("1/4 · Sel pecah"), from the reference playbook: show the mechanism as numbered steps ----------------
-STEPS = [(1, 3, "Stoking menyerap bau", 9.68, 13.2), (2, 3, "Nyamuk memilih", 13.28, 16.95), (3, 3, "Satu orang menang", 17.07, 19.9)]   # list of (n, total, label, t_in, t_out); leave empty to skip
+STEPS = [(1, 3, "Sumur menyedot air", 6.23, 9.2), (2, 3, "Lempung memadat", 9.29, 14.95), (3, 3, "Tanah ikut turun", 15.05, 20.3)]   # list of (n, total, label, t_in, t_out); leave empty to skip
 def steps(img, t):
     for n, tot, label, a0, a1 in STEPS:
         if not (a0 <= t <= a1 + 0.4): continue
@@ -405,23 +429,24 @@ def frame(fi):
     base = Image.composite(base.filter(ImageFilter.GaussianBlur(4.5)), base, TSMASK)
     img = base.resize((W, H), Image.BICUBIC)
     img.paste((0, 0, 0), (0, 0), TOPB); img.paste((0, 0, 0), (0, 0), BOTB)
-    img = add_aurora(img, t)
+    img = add_flow(img, t)
     img = ImageChops.multiply(img, VIG)
     try: anch = json.load(open(f"{AN}/a_{min(fi, NF - 1):05d}.json"))
     except Exception: anch = {}
+    if t < 2.1: anch = dict(anch, sealine=[700, 1012], ghost=[330, 842])   # frame-0 labels (the 3D anchors sit off-frame in the hook shot)
     for key, txt, a0, a1, acc in TAGS: tag(img, anch, key, txt, a0, a1, t, acc)
     _f = np.asarray(img).astype(np.float32); _f[:620] *= SCRIM; img = Image.fromarray(np.clip(_f, 0, 255).astype(np.uint8))
     badge(img, t)
     if HEADLINES:
         for lines, a0, a1 in HEADS: headline(img, lines, 345, a0, a1, t)
-    steps(img, t); stats(img, t); caption(img, t); end_cta(img, t)
+    steps(img, t); stats(img, t); caption(img, t); end_cta(img, t); big_claim(img, t); follow_card(img, t)
     put_text(img, CREDIT, 40, 1862, 22, "Medium", DGREY, 0.85)
     arr = np.asarray(img).astype(np.int16) + GR[fi % 4]; img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
     return img
 
 if __name__ == "__main__":
     if sys.argv[1] == "still":
-        for tt in sys.argv[2:]: frame(int(float(tt) * FPS)).save(f"/home/claude/nyamuk/test/c_{float(tt):05.2f}.png")
+        for tt in sys.argv[2:]: frame(int(float(tt) * FPS)).save(f"/home/claude/turun/test/c_{float(tt):05.2f}.png")
     else:
         a, b, out = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
         ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",

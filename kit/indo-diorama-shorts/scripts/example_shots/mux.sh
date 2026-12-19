@@ -1,6 +1,6 @@
-V=$1; OUT=$2; D=34.2
-cd /home/claude/nyamuk
-ffmpeg -y -loglevel error -i "$V" -i narration.wav -i music_dengung.wav -i sfx_nyamuk.wav -filter_complex \
+V=$1; OUT=$2; D=32.8
+cd /home/claude/turun
+ffmpeg -y -loglevel error -i "$V" -i narration.wav -i music_surut.wav -i sfx_turun.wav -filter_complex \
 "[1:a]aformat=sample_rates=48000:channel_layouts=stereo,apad=whole_dur=$D,asplit=3[v][vs][vs2];\
 [2:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:$D,volume=0.45[m];[m][vs]sidechaincompress=threshold=0.03:ratio=4:attack=30:release=450[md];\
 [3:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:$D,volume=0.5[fx];[fx][vs2]sidechaincompress=threshold=0.05:ratio=2.5:attack=15:release=250[fxd];\

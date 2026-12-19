@@ -3,16 +3,14 @@
 import re, json, sys, numpy as np, soundfile as sf
 sys.path.insert(0, "/home/claude/idlib"); import idvoice
 P = [
-"Ada orang yang {seratus|100} kali lebih disukai nyamuk.",
-"Dan itu tidak berubah.",
-"Peneliti menguji {enam puluh empat|64} orang selama tiga tahun.",
-"Satu: stoking nilon menyerap bau kulit.",
-"Dua: nyamuk demam berdarah memilih stoking.",
-"Tiga: satu orang selalu menang.",
-"Rahasianya: asam karboksilat di kulit.",
-"Nyamuk yang sensor baunya dirusak pun tetap menemukannya.",
-"Ganti sabun pun sepertinya tidak membantu.",
-"Mungkin kamu salah satunya.",
+"Jakarta turun {empat meter|4 meter}.",
+"Di beberapa titik. Dan penyebabnya bukan laut.",
+"Satu: sumur menyedot air tanah.",
+"Dua: lapisan lempung kehilangan air, lalu memadat, seperti spons diperas.",
+"Tiga: tanah di atasnya ikut turun, {tiga sampai sepuluh senti|3-10 cm} setahun.",
+"Muara Baru kini {dua koma empat meter|2,4 meter} di bawah laut saat pasang.",
+"Dan tanah yang sudah turun, hampir tidak bisa naik lagi.",
+"Semua karena air yang kita sedot, sampai",
 ]
 def syl(w):
     w = re.sub(r"[^a-z]", "", w.lower()); return max(1, len(re.findall(r"[aeiou]+", w)))
@@ -42,5 +40,5 @@ for p in P:
     gap = 0.26 if p[-1] in ".?" else 0.12
     audio.append(np.zeros(int(gap * SR), np.float32)); t += gap
 y = np.concatenate(audio); y = y / np.abs(y).max() * 0.89
-sf.write("/home/claude/nyamuk/narration_raw.wav", y, SR); json.dump(words, open("/home/claude/nyamuk/narration_words.json", "w"), ensure_ascii=False)
+sf.write("/home/claude/turun/narration_raw.wav", y, SR); json.dump(words, open("/home/claude/turun/narration_words.json", "w"), ensure_ascii=False)
 print("LEN", round(len(y) / SR, 2), "s", len(words), "words", SR)

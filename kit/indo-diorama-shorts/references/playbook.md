@@ -15,3 +15,6 @@ Source reels (captions and engagement read Dec 18; the full list and new links l
 7. SHARE CTA in every caption: "Kirim ke teman yang ..." (tailored, funny, specific) + the one-word A/B comment question. Shares are the KPI to watch (ours are 0 so far).
 8. LONG CAPTION on Instagram/YouTube: hook line, then "Cara kerjanya:" numbered 1-4, then "Faktanya sekarang:" (status/limits), then share CTA, question, hashtags. TikTok caption stays short.
 9. Credits for any third-party image in the caption (none used so far: all textures are invented).
+
+## Applied (Dec 19, videos #8-#9, now in example_shots)
+- #1 hook with a number on frame 1, #3 numbered step chip, #4 hard cuts every 2-4 s, #5/#6 cutaway hero + part labels, #7 ticking number, #10/#11 upper-third 3-word captions and no headline, #13 honest "Faktanya" line, #14 share CTA, #15 mini-article caption. Check the results in claude/references.md "Applied so far".

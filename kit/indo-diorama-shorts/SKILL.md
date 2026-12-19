@@ -11,6 +11,13 @@ Everything is in Bahasa Indonesia: narration, headlines, captions, tags, card la
 
 Before writing a script, read `references/playbook.md` (rules taken from the person's reference reels) and apply every rule; the compositor has a numbered step chip (`STEPS`).
 
+**Since Dec 19, 2026 start from `scripts/example_shots/`** (video #8 "Kenapa Nyamuk Lebih Suka Gigit Kamu?", 34.2 s), not from example_internet. It builds the playbook into the template:
+- `body.py`: camera = `SHOTS` list with HARD CUTS (a new close hero shot every 2-4 s; each shot `(t_start, cam_from, tgt_from, cam_to, tgt_to, lens_from, lens_to, fstop)`; `"hero"` as a target tracks `hero_path(t)`; `zc(zone, x, y, z)` gives zone-local points). The ring of zones is the map; most shots are close hero shots. Loop: the last shot ends exactly on the first shot's start pose and all moving things are periodic in TOTAL.
+- `comp_net.py`: captions in the UPPER third (`CAP_Y = 450`, `CAP_SIZE = 66`, `CAP_WORDS = 3`, keyword in the selection box), `HEADLINES = False` (no competing headline), always-on badge (frame 1 = loop frame), share CTA pill (`SHARE`, `SHARE_T`, "Kirim ke temanmu yang...") that fades before the end, credit line `CREDIT` bottom-left, tags only below y 540.
+- Narration is ~60 spoken words for 33-35 s with "jon" (about 1.8 words/s incl. pauses; gap 0.26 s). If it runs long, `atempo` up to 1.04 and divide the word timings.
+- `wt()` matches the bare word: write `wt("tiga")`, never `wt("tiga:")` (punctuation is stripped before matching; a miss returns 0.0 and fires the event at t = 0).
+- Render speed in this workspace: ~9 frames/min with 3 processes on 2 cores (~2 h per 35 s video). Render the first video, then the second.
+
 ## 0. Setup (once per new workspace)
 1. `bash <skill_dir>/scripts/setup.sh <skill_dir>`. It installs Blender 4.0 (EEVEE, headless via xvfb-run), ffmpeg, PyTorch + torchaudio + torchcodec + coqui-tts (from PyPI; download.pytorch.org is blocked in this workspace), the fonts, the helper library into `/home/claude/idlib/`, the narration voice Libra-TTS into `/home/claude/idvoice/Libra-TTS` (code from GitHub, weights from huggingface.co, which is reachable since Dec 2026), and the old fallback voice (GitHub: drat/TTS-Indonesia-Gratis g2p, Wikidepia/indonesian-tts v1.2 checkpoint, ~346 MB).
 2. Make the project folder: `cp -r <skill_dir>/scripts/example_internet /home/claude/<slug>` then replace the path everywhere: `sed -i 's#/home/claude/net#/home/claude/<slug>#g' /home/claude/<slug>/*` (also edit the paths in `thumb_config.json`).

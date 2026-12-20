@@ -1,5 +1,7 @@
 # example_shots: the current template (updated Dec 20, 2026)
 
+PERSON, Dec 20 14:54 WIB: "Do not use cut to cut on transition, use motion camera control." body.py's `shot_cam` now joins the SHOTS with camera moves (`MOVE`, `ARC`, motion blur). Never add hard cuts again; the shot list below still describes the cut-based #10.
+
 Now video #10 "Kenapa Jakarta Tenggelam?" (32.8 s, FLOW). Copy this folder, then
 `sed -i 's#/home/claude/turun#/home/claude/<slug>#g' /home/claude/<slug>/*` (files from older videos keep their own paths: body_nyamuk.py, body_tbm_cutaway.py, music_dengung.py, sfx_nyamuk.py).
 

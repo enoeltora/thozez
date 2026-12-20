@@ -127,7 +127,7 @@ SHOTS = [
  (29.35, (-1.75, -1.45, 1.0), (-1.25, 0, 0.9), (-1.65, -1.35, 1.55), (-1.25, 0, 1.55), 34, 36, 1.8),
  (31.05, (1.2, -2.6, 2.05), (0.62, 0.15, 1.36), (0.85, -2.05, 1.92), (0.62, 0.15, 1.36), 28, 30, 2.0),
 ]
-def sub_s(t):   # 0 = 1974 ground, 1 = sunk; the cut at 2.1 s hides the reset (frame 0 and the end are both sunk = loop)
+def sub_s(t):   # 0 = 1974 ground, 1 = sunk (NOTE Dec 20: no cuts any more, so a state reset must happen off-frame during a camera move or be animated on screen)
     if t < 2.1: return 1.0
     return 0.45 * ease((t - 9.6) / 5.0) + 0.55 * ease((t - 15.2) / 4.4)
 def pose(t):
@@ -166,18 +166,35 @@ def pose(t):
     ANCH["seatop"] = tuple(zw(CEN, (X1 + 0.3, Y0, SL))); ANCH["sealine"] = tuple(zw(CEN, (-0.1, Y0 - 0.045, SL)))
     shot_cam(t)
 
-# ---------------- camera: SHOTS with hard cuts ----------------
+# ---------------- camera: SHOTS joined by CAMERA MOVES (person, Dec 20: no hard cuts, use motion camera control) ----------------
+# Each shot = a slow drift from (cam_from, tgt_from) to (cam_to, tgt_to). In the last MOVE seconds of a shot the camera flies
+# (smooth ease-in-out, slight arc up and a lens breathe) from that shot's end pose into the next shot's start pose.
+# Never jump. The last shot flies back into shot 0's start pose, so the loop is seamless.
+MOVE = 0.7          # seconds of camera move between shots (0.5-0.9 s; long gaps: up to 1.2 s)
+ARC = 0.35          # metres the camera rises mid-move (0 for a straight push / pull)
 bpy.ops.object.camera_add(); CAM = bpy.context.object; sc.camera = CAM
 CAM.data.lens = 32; CAM.data.clip_end = 300; CAM.data.dof.use_dof = True; CAM.data.dof.aperture_fstop = 2.4
+sc.eevee.use_motion_blur = True; sc.eevee.motion_blur_shutter = 0.5   # the fast moves read as camera motion, not as jumps
 def look(cl, tg):
     CAM.location = cl; d = Vector(tg) - Vector(cl); CAM.rotation_euler = d.to_track_quat("-Z", "Y").to_euler(); CAM.data.dof.focus_distance = d.length
+def _V(x, t): return hero_path(t)[0] + Vector((0, 0, 0.02)) if x == "hero" else Vector(x)
+def _pose(s, e, t):   # pose inside one shot at eased progress e
+    return _V(s[1], t).lerp(_V(s[3], t), e), _V(s[2], t).lerp(_V(s[4], t), e), s[5] + (s[6] - s[5]) * e
 def shot_cam(t):
-    i = max(j for j in range(len(SHOTS)) if SHOTS[j][0] <= t) if t >= SHOTS[0][0] else 0
-    t0 = SHOTS[i][0]; t1 = SHOTS[i + 1][0] if i + 1 < len(SHOTS) else TOTAL
-    s = SHOTS[i]; u = clamp((t - t0) / max(t1 - t0, 0.01)); e = u * u * (3 - 2 * u) * 0.6 + u * 0.4
-    def V(x): return hero_path(t)[0] + Vector((0, 0, 0.02)) if x == "hero" else Vector(x)
-    cl = V(s[1]).lerp(V(s[3]), e); tg = V(s[2]).lerp(V(s[4]), e)
-    look(cl, tg); CAM.data.lens = s[5] + (s[6] - s[5]) * e; CAM.data.dof.aperture_fstop = s[7]
+    n = len(SHOTS); i = max(j for j in range(n) if SHOTS[j][0] <= t) if t >= SHOTS[0][0] else 0
+    t0 = SHOTS[i][0]; t1 = SHOTS[i + 1][0] if i + 1 < n else TOTAL
+    s = SHOTS[i]; nxt = SHOTS[(i + 1) % n]; mv = min(MOVE, 0.45 * (t1 - t0))
+    hold_end = t1 - mv
+    if t < hold_end:   # drift inside the shot
+        u = clamp((t - t0) / max(hold_end - t0, 0.01)); e = u * u * (3 - 2 * u) * 0.6 + u * 0.4
+        cl, tg, lens = _pose(s, e, t)
+    else:              # camera move into the next shot's start pose
+        a_cl, a_tg, a_lens = _pose(s, 1.0, t); b_cl, b_tg, b_lens = _pose(nxt, 0.0, t)
+        u = clamp((t - hold_end) / mv); e = u * u * u * (u * (u * 6 - 15) + 10)   # smootherstep
+        arc = ARC * math.sin(math.pi * e) * min(1.0, (a_cl - b_cl).length / 1.5)
+        cl = a_cl.lerp(b_cl, e) + Vector((0, 0, arc)); tg = a_tg.lerp(b_tg, e)
+        lens = a_lens + (b_lens - a_lens) * e - 4.0 * math.sin(math.pi * e)   # slight widen mid-move
+    look(cl, tg); CAM.data.lens = lens; CAM.data.dof.aperture_fstop = s[7]
 
 def anchors_px():
     from bpy_extras.object_utils import world_to_camera_view

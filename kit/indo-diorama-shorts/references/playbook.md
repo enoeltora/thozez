@@ -17,4 +17,4 @@ Source reels (captions and engagement read Dec 18; the full list and new links l
 9. Credits for any third-party image in the caption (none used so far: all textures are invented).
 
 ## Applied (Dec 19, videos #8-#9, now in example_shots)
-- #1 hook with a number on frame 1, #3 numbered step chip, #4 hard cuts every 2-4 s, #5/#6 cutaway hero + part labels, #7 ticking number, #10/#11 upper-third 3-word captions and no headline, #13 honest "Faktanya" line, #14 share CTA, #15 mini-article caption. Check the results in claude/references.md "Applied so far".
+- #1 hook with a number on frame 1, #3 numbered step chip, #4 a new hero shot every 2-4 s joined by camera moves (NO hard cuts, person Dec 20), #5/#6 cutaway hero + part labels, #7 ticking number, #10/#11 upper-third 3-word captions and no headline, #13 honest "Faktanya" line, #14 share CTA, #15 mini-article caption. Check the results in claude/references.md "Applied so far".

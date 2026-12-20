@@ -9,7 +9,7 @@
 - Surface objects on a slab must sit above z = 0.12 (slab top); scaling a curve object also scales its z coordinates.
 
 ## Camera
-- ONE continuous move, no cuts. Vertical frame is narrow: at ~5 m and 32 mm it is ~3 m wide, so keep each zone's key objects within ±1.3 m of its centre (local +x = frame right when the camera looks inward).
+- No hard cuts ever (person, Dec 15 and again Dec 20): the camera moves continuously; hero shots are joined by camera moves (see SKILL.md / example_shots shot_cam). Vertical frame is narrow: at ~5 m and 32 mm it is ~3 m wide, so keep each zone's key objects within ±1.3 m of its centre (local +x = frame right when the camera looks inward).
 - Monotone Hermite tangents (herm() in body.py). Centre keys get target angle = camera angle.
 - Each station: one wide key (~32 mm, f/2.4) and one close macro key (~40-50 mm, f/1.5-1.8) with longer holds.
 

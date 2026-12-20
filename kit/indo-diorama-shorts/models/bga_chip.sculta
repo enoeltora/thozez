@@ -1,0 +1,8 @@
+units("mm")
+# BGA chip: substrate, lid, die window, 120 solder balls, edge caps
+sub = box(40, 40, 1.2, z0=0) | bevel(vertical, 0.8) | mat("substrate", color=(0.08,0.32,0.16), roughness=0.6)
+lid = box(30, 30, 2.0, z0=1.2) | bevel(top_rim, 0.6, segs=2) | mat("lid", color=(0.72,0.73,0.75), metallic=1.0, roughness=0.28)
+die = box(14, 14, 0.25, z0=3.2) | mat("die", color=(0.05,0.05,0.07), roughness=0.15, emissive=(0.9,0.15,0.1), emissive_strength=0.4)
+label = text3d("THOZEZ", height=2.4, depth=0.15) | move(0, -9, 3.2) | mat("ink", color=(0.95,0.95,0.95))
+balls = [sphere(0.45, segs=12, at=(-18 + 3*(i % 13), -18 + 3*floor(i / 13), -0.15)) for i in range(169)] | mat("solder", color=(0.8,0.8,0.82), metallic=1.0, roughness=0.3)
+caps = [box(1.6, 0.8, 0.6, at=(-17 + 4*i, 18, 1.5)) for i in range(9)] | mat("caps", color=(0.55,0.42,0.25), roughness=0.5)

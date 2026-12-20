@@ -1,4 +1,17 @@
-# example_shots: the current template (updated Dec 20, 2026)
+# example_shots: the current template (updated Dec 21, 2026)
+
+New on Dec 21 (videos #11 "Telur Nyamuk Tahan 8 Bulan", 24.2 s, PRISM, and #12 "Warna Kembang Api dari Logam", 32.8 s, AURORA):
+- `body_telur.py` / `body_warna.py`: full camera-move videos (13-14 SHOTS, no cuts). Copy one of them as body.py for a new video; both already end with shot_cam from body.py.
+- "hero" camera target: hero_path(t) must return the subject's `obj.location` (parent at the origin), NOT `obj.matrix_world`, which is stale inside pose() (the camera aimed at last frame's position and missed the subject).
+- `popscale()` un-hides all children: re-hide hidden parts afterwards (e.g. the mosquito's blood belly) or they pop in.
+- `ico()` in body_warna.py: one shared icosphere mesh for hundreds of particles (firework bursts: `BURST_DEF` centre/colour/period/phase, periodic in TOTAL so the loop is seamless). Keep the launch shell at scale 0.03, not 1.0.
+- `emis()` / `ecol()` animate a material's emission strength/colour per frame (pellets heating up; blue flame washing out to white).
+- Sequel packaging: badge "FAKTA #NN  ×  TOPIK PART 2", caption line "Part 1 ada di profil", comment keyword "Komen 'PART 3'".
+- Hook A/B: CLAIM number-shock (#11 "TELUR NYAMUK / TAHAN 8 BULAN") vs myth-bust (#12 "WARNANYA / DARI LOGAM"); compare their TikTok 3-s holds in the growth log.
+- `card(..., cy=1470)` keeps the stat card below the 3D tags.
+- `scripts/lib/sheet.py <folder> <out.png> <t...>` (now takes the test folder).
+- Music: `music_jentik.py` (B minor, 98 BPM, marimba plucks), `music_pijar.py` (E major, 110 BPM, bells); SFX: `sfx_telur.py` (bubbles, mosquito whine), `sfx_warna.py` (distant bursts timed from BURST_DEF, flame fwumps, electron zaps).
+
 
 PERSON, Dec 20 14:54 WIB: "Do not use cut to cut on transition, use motion camera control." body.py's `shot_cam` now joins the SHOTS with camera moves (`MOVE`, `ARC`, motion blur). Never add hard cuts again; the shot list below still describes the cut-based #10.
 

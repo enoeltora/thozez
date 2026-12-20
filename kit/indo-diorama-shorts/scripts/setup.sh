@@ -20,5 +20,8 @@ mkdir -p /home/claude/idvoice && cd /home/claude/idvoice
 [ -d tig ] || git clone -q --depth 1 https://github.com/drat/TTS-Indonesia-Gratis tig
 [ -f ckpt.pth ] || curl -sL -o ckpt.pth https://github.com/Wikidepia/indonesian-tts/releases/download/v1.2/checkpoint_1260000-inference.pth
 python3 -c "import nltk" 
+# Sculta (person, Dec 21, 2026): text-scripted hard-surface 3D models -> .glb for Blender. GPL-3.0 tool, npm.
+mkdir -p /home/claude/sculta && cd /home/claude/sculta && { [ -d node_modules/sculta-3d ] || npm i -s sculta-3d >/dev/null 2>&1; }
+apt-get install -y -qq python3-numpy > /dev/null   # Blender glTF importer needs numpy
 blender --version | head -1
 echo "SETUP OK"

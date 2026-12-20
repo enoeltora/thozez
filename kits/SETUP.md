@@ -1,0 +1,8 @@
+# Restore the Q-30 production kit in a fresh workspace
+apt-get install -y blender xvfb ffmpeg   # Blender 4.0.2 (Ubuntu package)
+pip install --break-system-packages kokoro-onnx soundfile pillow numpy scipy opencv-python-headless
+# TTS model (~300 MB) -> /home/claude/tts/: kokoro-v1.0.onnx + voices-v1.0.bin (from the kokoro-onnx GitHub releases)
+# Fonts: copy kits/fonts/*.otf to /usr/share/fonts/opentype/inter/ and Montserrat[wght].ttf to /usr/share/fonts/truetype/google-fonts/ofl/montserrat/
+# Kit: cp -r kits/chip /home/claude/<newdir>; sed -i 's#/home/claude/chip#/home/claude/<newdir>#g' head.py b_post.py comp_*.py sfx_*.py mux.sh render.sh
+# Scene = cat head.py b_pre.py b_main.py b_cam.py b_pose.py b_post.py > scene.py ; test stills: xvfb-run -a blender -b -P scene.py -- test 1.0 5.0 ...
+# Full run: see kits/pipeline_template.sh (render -> 4 compositor chunks -> concat -> mux -> /mnt/user-data/outputs/<slug>_FINAL.mp4)

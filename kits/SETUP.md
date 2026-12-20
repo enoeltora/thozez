@@ -6,3 +6,9 @@ pip install --break-system-packages kokoro-onnx soundfile pillow numpy scipy ope
 # Kit: cp -r kits/chip /home/claude/<newdir>; sed -i 's#/home/claude/chip#/home/claude/<newdir>#g' head.py b_post.py comp_*.py sfx_*.py mux.sh render.sh
 # Scene = cat head.py b_pre.py b_main.py b_cam.py b_pose.py b_post.py > scene.py ; test stills: xvfb-run -a blender -b -P scene.py -- test 1.0 5.0 ...
 # Full run: see kits/pipeline_template.sh (render -> 4 compositor chunks -> concat -> mux -> /mnt/user-data/outputs/<slug>_FINAL.mp4)
+
+## Optional: Sculta (hero objects only)
+`npm i -g sculta-3d` (v0.4.7). Use only for a complex hero object (chip package, gear, phone body, machine part):
+write a .sculta script → `sculta eval --strict --out obj.glb --render obj_check.png obj.sculta` → check the PNG →
+in Blender `bpy.ops.import_scene.gltf(filepath="obj.glb")`, then give it kit materials and animate as usual.
+Simple shapes stay in bpy (cheaper). Language help: `sculta spec`.

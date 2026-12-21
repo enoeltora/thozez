@@ -1,4 +1,12 @@
-# example_shots: the current template (updated Dec 21, 2026)
+# example_shots: the current template (updated Dec 22, 2026)
+
+New on Dec 22 (#13 "Selmu Bisa Hidup di Tubuh Ibumu", 24.6 s, MESH; #14 "Nyamuk Mencium Napasmu" PART 3, 33.0 s, FLOW):
+- Hook rule from data: number-shock + body claims hold 63-72% at 3 s; myth-bust held 41%. Use number-shock.
+- `body_ibu.py` helpers: `lathe()` (peg dolls), `face()` (smiling eyes, cheeks), `heart()`, `ico()` shared mesh, `smooth()` Catmull-Rom path, `along(path, u)` cells on a path, `hemi()` brain, `text3d()`, exact pictogram (59 women, 37 lit).
+- `body_napas.py`: `doll()` boy/hijab girl, `plume()` CO2 molecules with travelling hold gate, `KEYS` hero path (teleport only off-frame), faceted eyes, heat rings.
+- Transparent curves inside a glass body vanish (EEVEE blend sorting): keep veins/cords opaque and thin, with cells riding on them.
+- Frame-0 far+near composition: aim the camera at the mean angle so subject and background both fit (+-18 deg horizontal at 35 mm).
+- Longer claims: CLAIM_SIZE 92 fits 16 characters.
 
 New on Dec 21 (videos #11 "Telur Nyamuk Tahan 8 Bulan", 24.2 s, PRISM, and #12 "Warna Kembang Api dari Logam", 32.8 s, AURORA):
 - `body_telur.py` / `body_warna.py`: full camera-move videos (13-14 SHOTS, no cuts). Copy one of them as body.py for a new video; both already end with shot_cam from body.py.

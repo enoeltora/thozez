@@ -1,4 +1,14 @@
-# example_shots: the current template (updated Dec 22, 2026)
+# example_shots: the current template (updated Dec 23, 2026)
+
+New on Dec 23 (5 posts a day; #16 tinggi 23.4 s AURORA, #17 sel 24.3 s MESH, #18 tsunami 23.4 s FLOW). Length test result: 20-25 s wins (completion 19-26% vs 14-23%), so the SHORT ARM is the default:
+- Narration: 6-8 short lines, ~40-45 words; synth, then `python3 ../lib/speed.py <proj> 1.07-1.10` (atempo + word timings) to land at 21-22.5 s; TOTAL = narration + ~1.7 s (follow card 1.25 s, claim back at TOTAL-0.45). render.sh NF = TOTAL x 30 (~700 frames, ~80 min).
+- Assembly in parts: `part_gen.py` (lights, slab/tube/torus/hide/popscale helpers; set `TOTAL = TOTAL_N` with sed), `part_lib.py` (lathe, ico, along, smooth, face, heart), your `scene_X.py` (copy body_tinggi/body_sel/body_tsunami), `part_cam.py` (shot_cam + test/render; sed PROJ). `cat head.py part_gen.py part_lib.py scene_X.py part_cam.py > scene.py`.
+- SHOTS start times come from the words: `W(i)` = start of word i (body_sel/body_tsunami) or `wt("word")`; plan one shot per line.
+- Comp config in one file: `python3 ../lib/cfg.py <proj> cfgNN.py` sets TOTAL, CARDS, TAGS, CLAIM, FOLLOW_T, CREDIT, SHARE, STEPS, BADGE, gradient and drops the old frame-0 tag override (see cfg16.py).
+- Music: `python3 ../lib/mus.py music_X.py music_Y.py BPM CH BASS ENERGY CUT a16 b16 pause0 pause1 gong1 gong2` re-keys a previous track.
+- Hook rule: "kamu/tubuhmu" + one number, 2 lines <=14 chars, with a before/after contrast in the frame-0 picture (#16 morning vs evening dolls). Named share target per video.
+- body_tsunami.py: deformable water cross-section (`slabmesh`, vertices updated per frame), travelling wave + jet, receding-water beach. Keep side zones BEHIND the camera (angles -60/-120, r 9.5) when the centre is wide, or they show through glass/water.
+
 
 New on Dec 22 (#13 "Selmu Bisa Hidup di Tubuh Ibumu", 24.6 s, MESH; #14 "Nyamuk Mencium Napasmu" PART 3, 33.0 s, FLOW):
 - Hook rule from data: number-shock + body claims hold 63-72% at 3 s; myth-bust held 41%. Use number-shock.

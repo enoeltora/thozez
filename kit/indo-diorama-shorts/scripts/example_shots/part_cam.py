@@ -9,7 +9,10 @@ CAM.data.lens = 32; CAM.data.clip_end = 300; CAM.data.dof.use_dof = True; CAM.da
 sc.eevee.use_motion_blur = True; sc.eevee.motion_blur_shutter = 0.5   # the fast moves read as camera motion, not as jumps
 def look(cl, tg):
     CAM.location = cl; d = Vector(tg) - Vector(cl); CAM.rotation_euler = d.to_track_quat("-Z", "Y").to_euler(); CAM.data.dof.focus_distance = d.length
-def _V(x, t): return hero_path(t)[0] + Vector((0, 0, 0.02)) if x == "hero" else Vector(x)
+def _V(x, t):   # "hero" = hero_path(t); "hero_cam" = HERO_CAM(t) defined in the body (chase camera)
+    if x == "hero": return hero_path(t)[0] + Vector((0, 0, 0.02))
+    if x == "hero_cam": return HERO_CAM(t)
+    return Vector(x)
 def _pose(s, e, t):   # pose inside one shot at eased progress e
     return _V(s[1], t).lerp(_V(s[3], t), e), _V(s[2], t).lerp(_V(s[4], t), e), s[5] + (s[6] - s[5]) * e
 def shot_cam(t):

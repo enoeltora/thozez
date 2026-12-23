@@ -1,4 +1,13 @@
-# example_shots: the current template (updated Dec 23, 2026)
+# example_shots: the current template (updated Dec 24, 2026)
+
+New on Dec 24 (#21 kedip 24.8 s MESH, #22 nyamuk PART 5 "6 jarum" 24.6 s FLOW, #23 macet 25.2 s PRISM). Data rule: the 1-3 s drop is the biggest leak (#17 83% -> 40% with an abstract number; #19 hero mosquito 68%):
+- FRAME 0 = a concrete visible object doing something (giant blinking eye, stylets in a vessel with blood flowing up, jammed cars with brake lights), never an abstract number or particles.
+- RE-HOOK at ~2.3 s: the open-loop line gets a NEW event in the picture (book flies up and the eye stops blinking; the needle bends) exactly where viewers leave.
+- `wt()` takes the FIRST match: words that repeat ("satu jarumnya ... Satu:", "hampir") need `wt(w, 1)`; numbers shown as digits ({dua puluh dua|22}) are NOT in WORDS. Print the word timings and check every T before rendering.
+- part_cam.py `_V` now also takes "hero_cam" (calls `HERO_CAM(t)` from the body) for a chase camera behind a moving subject (body_macet.py).
+- body_kedip.py: `eye()` (sclera, iris, lids as lathe domes on pivots, lashes) + `blink()`; body_jarum.py: skin cutaway with 6 colour-coded stylets, animated POLY-spline labrum (`set_lab`), particles riding the curve; body_macet.py: ring road with 22 cars, jam wave as a travelling density wave periodic in TOTAL (OM = 5pi/TOTAL, OW = 2pi/TOTAL, KJ <= OM/(OM+OW)).
+- mux.sh now takes `mux.sh <video> <out> <TOTAL> <music.wav> <sfx.wav>`.
+- Render ~10 frames/min when nothing else runs; any test render or TTS in parallel halves it. Synthesize the next video's narration while compositing, not while rendering.
 
 New on Dec 23 (5 posts a day; #16 tinggi 23.4 s AURORA, #17 sel 24.3 s MESH, #18 tsunami 23.4 s FLOW). Length test result: 20-25 s wins (completion 19-26% vs 14-23%), so the SHORT ARM is the default:
 - Narration: 6-8 short lines, ~40-45 words; synth, then `python3 ../lib/speed.py <proj> 1.07-1.10` (atempo + word timings) to land at 21-22.5 s; TOTAL = narration + ~1.7 s (follow card 1.25 s, claim back at TOTAL-0.45). render.sh NF = TOTAL x 30 (~700 frames, ~80 min).

@@ -424,7 +424,7 @@ VIG = Image.fromarray((np.clip(1.08 - 0.3 * dd ** 2, 0.55, 1)[..., None].repeat(
 GR = [np.random.default_rng(i).normal(0, 1.6, (H, W, 1)).astype(np.int16) for i in range(4)]
 _yy = np.arange(H)[:, None].astype(float)
 _ty = np.arange(1280)[:, None].astype(float) / 1280
-TSMASK = Image.fromarray((np.repeat(np.clip(np.maximum((0.3 - _ty) / 0.22, (_ty - 0.74) / 0.2), 0, 1) ** 1.3, 720, 1) * 255).astype(np.uint8), "L")
+TSMASK = Image.fromarray((np.repeat(np.clip(np.maximum((0.3 - _ty) / 0.22, (_ty - 0.88) / 0.12), 0, 1) ** 1.3, 720, 1) * 255).astype(np.uint8), "L")
 TOPB = Image.fromarray((np.repeat(np.clip(SCR[1] * np.clip(1 - np.abs(_yy - 290) / 300, 0, 1) ** 1.0, 0, 0.72), W, 1) * 255).astype(np.uint8), "L")
 BOTB = Image.fromarray((np.repeat(np.clip(SCR[2] * np.clip((_yy - 1180) / 420, 0, 1) ** 1.3, 0, 0.75), W, 1) * 255).astype(np.uint8), "L")
 def frame(fi):

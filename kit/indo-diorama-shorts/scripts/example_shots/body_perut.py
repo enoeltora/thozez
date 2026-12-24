@@ -68,7 +68,7 @@ SE = Stomach(ZE, (0.35, -0.1, 1.0), 0.8)
 def hero_path(t): return zw(S0.R, (0, 0, 0)), 0.0
 def zc(Zr, x, y, z): return tuple(zw(Zr, (x, y, z)))
 bpy.context.view_layer.update()
-def W(w, n=0, d=0.35): return max(0.0, wt(w, n) - d)
+def W(w, n=0, d=0.15): return max(0.0, wt(w, n) - d)
 P1 = W("saat"); P2 = W("satu"); P3 = W("dua"); P4 = W("tiga"); P5 = W("lalu"); P6 = W("jadi"); LQ = W("liburan")
 SHOTS = [
  (0.0, (0.0, -4.1, 1.7), (0.0, 0, 1.72), (0.0, -3.9, 1.68), (0.0, 0, 1.7), 33, 34, 3.4),                               # stretched stomach (claim)

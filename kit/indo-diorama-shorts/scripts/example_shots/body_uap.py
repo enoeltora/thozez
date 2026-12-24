@@ -38,7 +38,7 @@ def hero_path(t): return zw(T0.H2, (0, 0, 0)), 0.0
 def zc(Zr, x, y, z): return tuple(zw(Zr, (x, y, z)))
 bpy.context.view_layer.update()
 def W(w, n=0, d=0.35): return max(0.0, wt(w, n) - d)
-A1 = W("328"); A2 = W("222"); A3 = W("ada"); A4 = W("karena"); A5 = W("tapi"); A6 = W("sisanya"); A7 = W("kamu")
+A1 = W("328"); A2 = W("222"); A3 = W("ada"); A4 = W("karena"); A5 = W("tapi", d=0.05); A5o = W("tapi"); A6 = W("sisanya"); A7 = W("kamu")
 SHOTS = [
  (0.0, (0.0, -2.55, 1.85), (0.0, 0, 2.0), (0.0, -2.4, 1.85), (0.0, 0, 2.0), 33, 34, 3.2),                              # wide-open yawn (claim)
  (1.45, (0.0, -4.6, 2.0), (0.0, 0.3, 1.85), (0.0, -4.9, 2.0), (0.0, 0.3, 1.85), 33, 32, 3.6),                           # three toys: 2 yawn, 1 holds
@@ -72,8 +72,8 @@ def pose(t):
     # counter
     n = int(clamp((t - A3 - 0.3) / 1.7) * 14.999) + 1; CNT.data.body = f"{n}x"; TB.yawn(abs(math.sin(math.pi * (t - A3) * 2.2)) ** 0.7)
     b = 1 + 0.12 * math.exp(-10 * ((t - A3) * 8.8 % 1.0) / 8.8 * 3); CNT.scale = (b, b, b)
-    hb = 1 + 0.06 * math.sin(2 * math.pi * 1.3 * t); HRT.scale = (hb,) * 3; popscale(XC, back((t - wt("terbukti") + 0.25) / 0.3))
-    TY.yawn(yc(t, 1.5, A5 + 0.1), 0.05); TO.yawn(0.18 * yc(t, 1.7, A5 + 1.0), 0.03 * math.sin(3 * t))
+    hb = 1 + 0.06 * math.sin(2 * math.pi * 1.3 * t); HRT.scale = (hb,) * 3; popscale(XC, back((t - wt("tidak") + 0.1) / 0.3))
+    TY.yawn(yc(t, 1.5, A5o + 0.1), 0.05); TO.yawn(0.18 * yc(t, 1.7, A5o + 1.0), 0.03 * math.sin(3 * t))
     QM.rotation_euler = (0, 0, 0.55 * math.sin(1.6 * (t - A6) - 0.6))
     ANCH["hold"] = tuple(zw(T2_.H2, (0, -0.2, 0.55))); ANCH["yn"] = tuple(zw(T1_.H2, (0, -0.2, 0.55)))
     ANCH["old"] = tuple(zw(TO.H2, (0, -0.2, 0.5))); ANCH["young"] = tuple(zw(TY.H2, (0, -0.2, 0.5)))

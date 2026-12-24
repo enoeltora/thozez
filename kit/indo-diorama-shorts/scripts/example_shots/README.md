@@ -5,6 +5,8 @@ New on Dec 25 (#26 menguap 24.6 s FLOW, #27 titik buta 25.0 s PRISM, #28 perut 2
 - `part_world.py`: `WORLDS = [(t, colour)]` + `world(t)` (floor and background blend during the camera move), `only(t, {zone: [(in, out)]})` parks off-camera zones (clean frame, faster), `chunky()` thick 3D words/numbers, `Toy` peg doll with `.yawn(y)` face, glossy materials YEL/ORG/CRIM/TEAL/BLUEG/PORC. Colours that work under Filmic: orange (.85,.20,.015), red (.42,.008,.015), yellow (.95,.46,.02), teal (.01,.26,.28), purple (.16,.02,.30), white (.78,.74,.70).
 - Frame 0 = ONE giant glossy face/organ filling the frame, already mid-action. New event at ~1 s (second 1 is where TikTok viewers leave).
 - comp_net.py: `SCR` = light text scrims for bright worlds, soft text shadow, `ACC` accent colour (cfg `ACC`; yellow on orange/red worlds).
+- Shot starts: `W(word, d=0.1-0.15)`, not 0.35: the 0.7 s camera move runs BEFORE the shot start, so a big lead leaves the frame empty while the last word (the punchline) is spoken. Payoff events (X, number) must land >= 0.8 s before the next shot start.
+- `finish.sh <slug> <NN_slug>` composites, muxes and writes videos_id/NN_slug.mp4.
 - narrate_net.py: a line `"#1.6"` = 1.6 s of silence (viewer does a test). `sfx_base.py` = all SFX helpers + `finish()`.
 - body_buta.py: phone-size blind-spot test (camera locked; plus and ball 77% of the width apart = works at ~17 cm); eye cutaway with nerve fibres, cell carpet with a hole. body_perut.py: `Stomach` live mesh (`set(fill)`), food, bottles, clock, accordion.
 

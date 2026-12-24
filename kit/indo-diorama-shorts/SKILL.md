@@ -69,3 +69,10 @@ For complex hard-surface objects (a detailed chip, a phone, a machine part, gear
 2. Write one `.sculta` script per prop (reference: `cd /home/claude/sculta && npx sculta-3d spec`; full guide `node_modules/sculta-3d/SKILL.md`, read once). Use `units("mm")`, named parts with `mat(...)` (metallic/roughness/emissive work), `text3d` for labels, comprehensions for repeated pins/holes/teeth. Keep moving parts as separate named parts (they import as separate objects to animate).
 3. Build + preview in one call: `cd /home/claude/sculta && npx sculta-3d eval --scene --out /home/claude/<slug>/models/X.glb --render X.png --view iso --size 512 X.sculta`; check WT=ok and look at the png once.
 4. In the scene script: `exec(open("/home/claude/idlib/sculta_import.py").read())`, then `obj = load_glb(path, parent=zone, size=1.2, loc=(...), rot_z=...)`. The root empty animates like any prop; child objects keep their part names. Add a rim light if metal looks flat.
+
+## Desk-monitor framing (person, Dec 24, 2026; refs @alphenex.ai DhRyjK1Ov8K, @damianodesu DhQw8W_N1f0)
+Every finished video is presented as if filmed with a phone: it plays on a portrait monitor in a dark desk scene (RGB keyboard, warm lamp), with slight handheld drift, the screen's light spilling into the room, and one short white caption above the monitor (the hook claim, 2 lines max, no emoji).
+- Last step after mux: `python3 /home/claude/idlib/desk_frame.py FINAL.mp4 FINAL_desk.mp4 "Line one\nline two" <skill_dir>/desk` (CPU ~1.5 min for 35 s). Post FINAL_desk.mp4.
+- The plate (`desk/plate.png` + `desk/screen_corners.json`) is rendered once; re-render with `desk/plate.py` only to change the room.
+- Inside the screen, keep text big: the in-video captions and the frame-0 claim show at ~55% size. Inner film style like the refs: bold saturated colour worlds, chunky 3D words and big numbers, a glossy/chrome hero object the camera follows from world to world (camera moves, no cuts).
+- Comment-keyword CTA in every caption ("Komen 'MAU' ..."); the refs got 200-680 comments that way.

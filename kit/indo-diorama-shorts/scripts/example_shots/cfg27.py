@@ -1,5 +1,6 @@
 TOTAL = 25.0
 CARDS = '''CARDS = [
+ dict(t0=5.7, t1=9.2, label="Tutup mata kiri", big=lambda u: "±17 cm", foot="tatap tanda +, jangan lirik bolanya"),
 ]'''
 TAGS = '''TAGS = [("exit", "Lubang keluar saraf", 12.3, 14.2, True), ("hole", "Tanpa sel cahaya", 16.3, 18.1, True), ("brain", "Otakmu menambal", 20.0, 21.4, True)]'''
 CLAIM = 'CLAIM = [["MATAMU PUNYA"], [("TITIK BUTA",)]]; CLAIM_SUB = "buktikan di video ini, 10 detik"; CLAIM_T = (0.0, 2.75); CLAIM_BACK = TOTAL - 0.45; CLAIM_SIZE = 104; CLAIM_Y = 372'

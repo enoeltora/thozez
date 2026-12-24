@@ -18,7 +18,7 @@ class Stomach:
         if fc: s.fc = piv("sfc", s.R, (0, 0, 0)); face(s.fc, 0.42)
         s.set(1.0)
     def set(s, f, wob=0.0, ph=0.0):   # f = fill 0..1
-        co = []; k0 = 0.42 + 0.63 * f; fold = 0.20 * (1 - f) ** 1.3
+        co = []; k0 = 0.42 + 0.63 * f; fold = 0.20 * max(0.0, 1 - f) ** 1.3
         for i, c in enumerate(_CL):
             u = i / (_N - 1); c = Vector(c); a = Vector(_CL[max(0, i - 1)]); b = Vector(_CL[min(_N - 1, i + 1)]); T = (b - a).normalized(); Nn = Vector((T.z, 0, -T.x)); By = Vector((0, 1, 0))
             body = math.sin(math.pi * clamp((u - 0.12) / 0.8)) ** 0.5 if 0.12 < u < 0.92 else 0.0

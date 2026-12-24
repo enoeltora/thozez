@@ -1,7 +1,7 @@
 # example_shots: the current template (updated Dec 25, 2026)
 
 New on Dec 25 (#26 menguap 24.6 s FLOW, #27 titik buta 25.0 s PRISM, #28 perut 24.6 s AURORA). COLOUR WORLDS are the default look now (person's laptop-screen refs):
-- FAST PATH: `bash ../lib/newproj.sh <slug>` -> edit P in narrate_net.py -> `speed.py` -> write `scene_<slug>.py` (copy body_uap.py) -> `bash ../lib/build.sh <slug> <TOTAL>` -> test -> `render.sh` -> `cfg.py` -> music/sfx -> composite -> mux.
+- FAST PATH: `bash ../lib/newproj.sh <slug>` -> edit P in narrate_net.py -> `speed.py` -> write `scene_<slug>.py` (copy body_uap.py) -> `bash ../lib/build.sh <slug> <TOTAL>` -> `dry.sh <slug>` (must print DRY OK) -> test -> `render.sh` -> `cfg.py` -> music/sfx -> composite -> mux.
 - `part_world.py`: `WORLDS = [(t, colour)]` + `world(t)` (floor and background blend during the camera move), `only(t, {zone: [(in, out)]})` parks off-camera zones (clean frame, faster), `chunky()` thick 3D words/numbers, `Toy` peg doll with `.yawn(y)` face, glossy materials YEL/ORG/CRIM/TEAL/BLUEG/PORC. Colours that work under Filmic: orange (.85,.20,.015), red (.42,.008,.015), yellow (.95,.46,.02), teal (.01,.26,.28), purple (.16,.02,.30), white (.78,.74,.70).
 - Frame 0 = ONE giant glossy face/organ filling the frame, already mid-action. New event at ~1 s (second 1 is where TikTok viewers leave).
 - comp_net.py: `SCR` = light text scrims for bright worlds, soft text shadow, `ACC` accent colour (cfg `ACC`; yellow on orange/red worlds).

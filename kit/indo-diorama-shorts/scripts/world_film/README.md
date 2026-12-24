@@ -1,0 +1,14 @@
+# world_film: the DEFAULT style (person, Dec 24-25, 2026). Example: #29 "Kamu diam? Salah." (44.4 s)
+One post a day, so spend the effort on this one. Read this file, not the older example_shots notes.
+
+LOOK: black / red #E01A2A / white worlds as the dominant project colours; silver, chrome and glass accents; other colours ONLY on objects that need them (Earth, Sun, water, sky). No laptop/monitor frame. Everything modelled, lit and animated in Blender. A chrome ball with a red band leads the camera from world to world: camera moves only, never cuts; last frame = first frame. Chunky silver/red 3D words and numbers stand in front of the hero object. All SFX soft (rounded attack, low-passed, light reverb).
+STORY: the point must land. Pick one curiosity question ("how does X work", "what if X", "why does X"), show the surprising fact, then spend at least 40% of the time SHOWING the mechanism with a physical everyday demonstration, then say the answer in one plain sentence, then pay off the hook. Length follows the topic (about 25-50 s): write and voice the script first, and let the narration set the timeline.
+
+FILES (copy to a work folder; replace /home/claude/diam in the paths)
+- prep.py: land mask + Indonesia outline from Natural Earth 50m (geo/ne50.geojson). Only if a globe/map is needed.
+- narrate.py -> p*.wav + durations; voice.py places the lines at fixed times (atempo <= 1.17; prints OVERLAP).
+- film.py: materials (mat, silver, glass), text(), lathe/slab/cube/sphere, colour flood between worlds, stations ST[k] landing at times L[k] (flight FL = 0.8 s), ball path POS, cameras CAMS or keyed C4/key4, words() pop in/out, driven water slosh (shape keys X/Y), Earth (raised continents, clouds), Sun, bead galaxy, plane cabin. Everything is baked to keyframes, so any frame renders alone.
+- rend.py: `xvfb-run -a blender -b film.blend -P rend.py -- t 45 <times>` = test stills; `-- r 67 <start> <step>` = render; existing frames are skipped (resumable). Two processes; about 5 frames/min in total = ~2.5 h per 25 s of new footage.
+- audio.py: music + soft SFX from the same times L; comp.py: top captions (y 118), project gradient in the dark areas, final mux.
+Mix: voice compressed, music at 0.45 ducked by the voice, -14 LUFS.
+Checks: 3D words max 4.3 units wide; captions and 3D words must not repeat each other; look at one sheet of ~16 stills before rendering.

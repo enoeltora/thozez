@@ -78,3 +78,7 @@ What to copy from the screen content:
 - A glossy / chrome hero object (e.g. a chrome ball) that the camera follows from world to world, with continuous camera moves (no cuts).
 - Premium motion-design pacing at 30 fps: something moves every moment; clean minimal backgrounds.
 - Comment-keyword CTA in every caption ("Komen 'MAU' ..."): the refs got 8 and 682 comments with it.
+
+
+## DEFAULT STYLE FROM DEC 25, 2026 (person): scripts/world_film
+One video a day in the full 3D "world film" style. Read scripts/world_film/README.md and start from its files. It overrides the older style notes above (saturated orange/yellow worlds, 20-25 s length, example_shots templates).

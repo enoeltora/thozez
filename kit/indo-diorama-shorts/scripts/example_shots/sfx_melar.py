@@ -1,0 +1,13 @@
+import sys; sys.argv = [sys.argv[0], "/home/claude/perut/narration_words.json", "24.6", "/home/claude/perut/sfx.wav"]; exec(open("/home/claude/perut/sfx_base.py").read())
+def stretch(d=0.8, f0=180, f1=520):   # rubbery balloon stretch
+    n = int(d * SR); x = np.arange(n) / SR; f = f0 * (f1 / f0) ** (x / d) * (1 + 0.03 * np.sin(2 * np.pi * 27 * x)); s = np.tanh(2 * np.sin(2 * np.pi * np.cumsum(f) / SR)) * np.sin(np.pi * x / d) ** 0.7; s = lp(s, 1600); return s, np.roll(s, 50)
+put(*impact(1.0), 0.0, 0.3); put(*stretch(0.35, 480, 170), 0.55, 0.05); put(*stretch(0.9), 1.0, 0.07)
+for tw in (2.3, 5.3, 9.3, 12.8, 15.8, 19.2): put(*wind(1.3), tw - 0.2, 0.03)
+for k in range(3): put(*creak(0.9), 6.0 + 1.33 * k, 0.03)
+for k in range(8): put(*pop(420 + 40 * (k % 5)), 9.77 + 0.33 * k + 0.75, 0.05)
+put(*stretch(1.6, 150, 420), 10.4, 0.035)
+for k in range(4): put(*clink(), 13.3 + 0.22 * k, 0.05)
+for k in range(12): put(*click(1500), 16.6 + 0.19 * k, 0.025)
+for k in range(5): put(*pop(420 + 40 * k), 19.8 + 0.55 * k + 0.9, 0.04)
+for tc in (5.85, 9.85, 13.25): put(*pop(1100), tc, 0.03)
+put(*pop(700), 23.0, 0.03); finish()

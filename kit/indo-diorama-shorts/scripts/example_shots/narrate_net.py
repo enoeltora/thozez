@@ -22,6 +22,8 @@ def toks(p):
     return out
 audio = []; SR = None; t = 0.0; words = []
 for p in P:
+    if p[0] == "#":   # "#1.5" = 1.5 s of silence (e.g. while the viewer does a test)
+        n = float(p[1:]); audio.append(np.zeros(int(n * SR), np.float32)); t += n; continue
     tk = toks(p); spoken = " ".join(s for s, d in tk)
     s, SR = idvoice.synth(spoken)
     thr = 0.02 * np.abs(s).max(); nz = np.where(np.abs(s) > thr)[0]

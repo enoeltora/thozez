@@ -1,4 +1,5 @@
 # usage: python3 cfg.py <proj> <cfgfile>; cfgfile defines TOTAL, CARDS, TAGS, CLAIM, FOLLOW_T, CREDIT, SHARE, STEPS, BADGE, GRAD, OVR (python source strings)
+import warnings; warnings.simplefilter("ignore")
 import sys, re
 p = sys.argv[1] + "/comp_net.py"; s = open(p).read(); C = {}; exec(open(sys.argv[2]).read(), C)
 def block(s, start, new):
@@ -19,4 +20,5 @@ s = re.sub(r"^STEPS = .*$", lambda m: C["STEPS"], s, 1, re.M)
 s = re.sub(r'def badge\(img, t, txt="[^"]*"', f'def badge(img, t, txt="{C["BADGE"]}"', s, 1)
 s = re.sub(r"^    if t < 2\.1: anch = dict\(anch.*$", lambda m: "    " + C.get("OVR", "pass"), s, 1, re.M)
 s = re.sub(r"img = add_(flow|mesh|prism|aurora)\(img, t\)", f"img = add_{C['GRAD']}(img, t)", s, 1)
+if "ACC" in C: s = re.sub(r"^ACC = .*$", lambda m: C["ACC"], s, 1, re.M)
 open(p, "w").write(s); print("cfg ok")

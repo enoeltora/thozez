@@ -7,6 +7,7 @@ pip install -q --break-system-packages numpy scipy pillow soundfile coqui-tts sa
 # fonts
 mkdir -p /usr/share/fonts/truetype/google-fonts/ofl/montserrat /usr/share/fonts/opentype/inter
 cp "$SK/fonts/Montserrat-wght.ttf" "/usr/share/fonts/truetype/google-fonts/ofl/montserrat/Montserrat[wght].ttf"
+cp "$SK/fonts/Montserrat-Black.ttf" /usr/share/fonts/truetype/google-fonts/ofl/montserrat/
 cp "$SK"/fonts/Inter*.otf /usr/share/fonts/opentype/inter/; fc-cache -f > /dev/null
 # helper library
 mkdir -p /home/claude/idlib && cp "$SK"/scripts/lib/*.py /home/claude/idlib/

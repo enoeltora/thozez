@@ -1,0 +1,11 @@
+import sys; sys.argv = [sys.argv[0], "/home/claude/buta/narration_words.json", "25.0", "/home/claude/buta/sfx.wav"]; exec(open("/home/claude/buta/sfx_base.py").read())
+put(*impact(1.0), 0.0, 0.3); put(*zap(0.5, 1200, 160), 0.05, 0.05); put(*zap(0.5, 1200, 160), 1.7, 0.035)
+for tw in (2.3, 10.3, 14.2, 18.2, 21.3): put(*wind(1.3), tw - 0.2, 0.03)
+for k in range(6): put(*pop(900), 3.4 + 0.833 * k, 0.018)                 # soft pulse of the plus sign during the test
+put(*chime(True), 9.5, 0.05)
+for k in range(10): put(*pop(1300 + 60 * (k % 4)), 11.3 + 0.3 * k, 0.012)
+for k in range(20): put(*pop(500 + 25 * k), 14.3 + 0.05 * k, 0.012)
+put(*thud(), 16.3, 0.08)
+for k in range(9): put(*pop(700 + 60 * k), 20.1 + 0.12 * k, 0.025)
+for tc in (10.95, 14.65, 18.65): put(*click(), tc, 0.05)
+put(*pop(700), 23.4, 0.03); finish()

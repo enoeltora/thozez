@@ -38,6 +38,8 @@ def tmask(txt, size, wgt):
     return _TM[k]
 def put_text(img, txt, x, base, size, wgt, col, a=1.0, blur=0.0, dy=0.0):
     m, ox, oy = tmask(txt, size, wgt)
+    if size >= 32 and sum(col) > 500:   # soft shadow keeps white text readable on bright worlds
+        sh = m.filter(ImageFilter.GaussianBlur(7)); img.paste((10, 6, 6), (int(x + ox), int(base + oy + dy + 3)), mul(sh, 0.75 * a))
     if blur > 0.3: m = m.filter(ImageFilter.GaussianBlur(blur))
     img.paste(col, (int(x + ox), int(base + oy + dy)), mul(m, a))
 
@@ -57,6 +59,8 @@ def rrect_border(w, h, r, bw=2, ss=3):
 
 # ---------------- headline words (gradient fill, accent = red gradient + glow) ----------------
 _WI = {}
+SCR = (0.30, 0.42, 0.22)   # darkening behind the text: top scrim, claim band, bottom. Colour worlds: light; dark diorama sets: (0.62, 0.70, 0.72)
+ACC = ((255, 96, 108), (214, 18, 40), (255, 40, 60))   # accent gradient + glow; on red/orange worlds use yellow via cfg ACC
 def word_img(txt, size, accent):
     k = (txt, size, accent)
     if k in _WI: return _WI[k]
@@ -64,12 +68,12 @@ def word_img(txt, size, accent):
     w, h = r - l + pad * 2, b - t + pad * 2
     m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).text((-l + pad, -t + pad), txt, font=f, fill=255, anchor="ls")
     yy = np.linspace(0, 1, h)[:, None]
-    if accent: c0, c1 = np.array([255, 96, 108]), np.array([214, 18, 40])
+    if accent: c0, c1 = np.array(ACC[0]), np.array(ACC[1])
     else: c0, c1 = np.array([255, 255, 255]), np.array([196, 198, 206])
     grad = (c0[None, None, :] * (1 - yy[..., None]) + c1[None, None, :] * yy[..., None]).repeat(w, 1)
     rgba = np.dstack([grad, np.asarray(m)]).astype(np.uint8); im = Image.fromarray(rgba, "RGBA")
     if accent:
-        g = Image.new("RGBA", (w, h), (255, 40, 60, 0)); g.putalpha(mul(m.filter(ImageFilter.GaussianBlur(12)), 0.7))
+        g = Image.new("RGBA", (w, h), (*ACC[2], 0)); g.putalpha(mul(m.filter(ImageFilter.GaussianBlur(12)), 0.7))
         im = Image.alpha_composite(g, im)
     _WI[k] = (im, l - pad, t - pad, f.getlength(txt)); return _WI[k]
 
@@ -297,7 +301,7 @@ def caption(img, t):
         age = t - w[1] + 0.1
         if age <= 0: continue
         a = ease(age / 0.18); wgt = "Bold" if i == act else "SemiBold"
-        col = WHITE if i == act else GREY
+        col = WHITE if i == act else (222, 222, 226)
         put_text(img, w[0], xx, CY, size, wgt, col, a, (1 - a) * 5, (1 - a) * 10)
 
 # ---------------- section label (underlined, like the reference's location label) ----------------
@@ -407,7 +411,7 @@ def steps(img, t):
         img.paste((10, 10, 12), (x0, y0), mul(rmask(pw, ph, 29), 0.78 * a)); img.paste(RED, (x0, y0), mul(rborder(pw, ph, 29, 2), 0.9 * a))
         put_text(img, num, x0 + 24, y0 + 40, 30, "Bold", RED, a); put_text(img, label, x0 + 24 + nw + 22, y0 + 40, 30, "Bold", WHITE, a)
 
-SCRIM = (1 - 0.62 * np.clip(1 - np.arange(620) / 620.0, 0, 1) ** 1.3)[:, None, None].astype(np.float32)
+SCRIM = (1 - SCR[0] * np.clip(1 - np.arange(620) / 620.0, 0, 1) ** 1.3)[:, None, None].astype(np.float32)
 _cache = {}
 def ld(j):
     j = max(0, min(j, NF - 1))
@@ -421,8 +425,8 @@ GR = [np.random.default_rng(i).normal(0, 1.6, (H, W, 1)).astype(np.int16) for i 
 _yy = np.arange(H)[:, None].astype(float)
 _ty = np.arange(1280)[:, None].astype(float) / 1280
 TSMASK = Image.fromarray((np.repeat(np.clip(np.maximum((0.3 - _ty) / 0.22, (_ty - 0.74) / 0.2), 0, 1) ** 1.3, 720, 1) * 255).astype(np.uint8), "L")
-TOPB = Image.fromarray((np.repeat(np.clip(0.7 * np.clip(1 - np.abs(_yy - 290) / 300, 0, 1) ** 1.0, 0, 0.72), W, 1) * 255).astype(np.uint8), "L")
-BOTB = Image.fromarray((np.repeat(np.clip(0.72 * np.clip((_yy - 1180) / 420, 0, 1) ** 1.3, 0, 0.75), W, 1) * 255).astype(np.uint8), "L")
+TOPB = Image.fromarray((np.repeat(np.clip(SCR[1] * np.clip(1 - np.abs(_yy - 290) / 300, 0, 1) ** 1.0, 0, 0.72), W, 1) * 255).astype(np.uint8), "L")
+BOTB = Image.fromarray((np.repeat(np.clip(SCR[2] * np.clip((_yy - 1180) / 420, 0, 1) ** 1.3, 0, 0.75), W, 1) * 255).astype(np.uint8), "L")
 def frame(fi):
     t = fi / FPS
     base = Image.blend(ld(fi), ld(fi - 1), 0.18)
@@ -440,7 +444,7 @@ def frame(fi):
     if HEADLINES:
         for lines, a0, a1 in HEADS: headline(img, lines, 345, a0, a1, t)
     steps(img, t); stats(img, t); caption(img, t); end_cta(img, t); big_claim(img, t); follow_card(img, t)
-    put_text(img, CREDIT, 40, 1862, 22, "Medium", DGREY, 0.85)
+    put_text(img, CREDIT, 40, 1862, 22, "Medium", (236, 236, 240), 0.8)
     arr = np.asarray(img).astype(np.int16) + GR[fi % 4]; img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
     return img
 

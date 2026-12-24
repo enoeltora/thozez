@@ -1,4 +1,13 @@
-# example_shots: the current template (updated Dec 24, 2026)
+# example_shots: the current template (updated Dec 25, 2026)
+
+New on Dec 25 (#26 menguap 24.6 s FLOW, #27 titik buta 25.0 s PRISM, #28 perut 24.6 s AURORA). COLOUR WORLDS are the default look now (person's laptop-screen refs):
+- FAST PATH: `bash ../lib/newproj.sh <slug>` -> edit P in narrate_net.py -> `speed.py` -> write `scene_<slug>.py` (copy body_uap.py) -> `bash ../lib/build.sh <slug> <TOTAL>` -> test -> `render.sh` -> `cfg.py` -> music/sfx -> composite -> mux.
+- `part_world.py`: `WORLDS = [(t, colour)]` + `world(t)` (floor and background blend during the camera move), `only(t, {zone: [(in, out)]})` parks off-camera zones (clean frame, faster), `chunky()` thick 3D words/numbers, `Toy` peg doll with `.yawn(y)` face, glossy materials YEL/ORG/CRIM/TEAL/BLUEG/PORC. Colours that work under Filmic: orange (.85,.20,.015), red (.42,.008,.015), yellow (.95,.46,.02), teal (.01,.26,.28), purple (.16,.02,.30), white (.78,.74,.70).
+- Frame 0 = ONE giant glossy face/organ filling the frame, already mid-action. New event at ~1 s (second 1 is where TikTok viewers leave).
+- comp_net.py: `SCR` = light text scrims for bright worlds, soft text shadow, `ACC` accent colour (cfg `ACC`; yellow on orange/red worlds).
+- narrate_net.py: a line `"#1.6"` = 1.6 s of silence (viewer does a test). `sfx_base.py` = all SFX helpers + `finish()`.
+- body_buta.py: phone-size blind-spot test (camera locked; plus and ball 77% of the width apart = works at ~17 cm); eye cutaway with nerve fibres, cell carpet with a hole. body_perut.py: `Stomach` live mesh (`set(fill)`), food, bottles, clock, accordion.
+
 
 New on Dec 24 (#21 kedip 24.8 s MESH, #22 nyamuk PART 5 "6 jarum" 24.6 s FLOW, #23 macet 25.2 s PRISM). Data rule: the 1-3 s drop is the biggest leak (#17 83% -> 40% with an abstract number; #19 hero mosquito 68%):
 - FRAME 0 = a concrete visible object doing something (giant blinking eye, stylets in a vessel with blood flowing up, jammed cars with brake lights), never an abstract number or particles.

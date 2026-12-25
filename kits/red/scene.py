@@ -378,7 +378,7 @@ FIL = tube_path("fil", [Vector((-0.14 + 0.28 * k / 60, 0.04 * math.cos(k * 0.9),
 bpy.ops.object.light_add(type="POINT"); BL = bpy.context.object; BL.data.color = (1.0, 0.6, 0.25); BL.data.shadow_soft_size = 0.3; BL.data.use_shadow = False; BL.parent = BU; BL.location = (0, 0, 1.0)
 RAYS = []
 for k in range(14):   # radial burst behind the bulb
-    a = 2 * math.pi * k / 14; o = box(f"ray{k}", (0.07, 0.07, 0.34), (0, 0, 0), OFFW, Z1, 0.03); RAYS.append((o, a))
+    a = 2 * math.pi * k / 14; o = box(f"ray{k}", (0.06, 0.06, 0.24), (0, 0, 0), OFFW, Z1, 0.03); RAYS.append((o, a))
 T60 = Type3D("t60", "60 W", Z1, (0, 0.4, 2.4), 0.9, TYPEW)
 TOB = Type3D("tob", "OLD BULB", Z1, (0, -1.2, 0.02), 0.46, TYPEK)
 # ================= cubes: 100 blocks, 2 light up (weight), then 20 (energy) =================
@@ -400,6 +400,7 @@ for i in range(14):
         a = 2 * math.pi * (j + 0.5 * (i % 2)) / 16; R_ = 1.62
         o = dup(tl, Z3, (R_ * math.cos(a), -3.4 + 0.68 * i, 1.72 + R_ * math.sin(a)), CREAM, (0, -a + math.pi / 2, 0)); TILES.append((o, i, j))
 def neuron(name, parent, loc, s, seed):
+    s = 0.6; d_ = math.hypot(loc[0], loc[2] - 1.72); q0 = min(1.0, 1.08 / d_); loc = (loc[0] * q0, loc[1], 1.72 + (loc[2] - 1.72) * q0)
     r = root(name); r.parent = parent; r.location = loc; r.scale = (s, s, s); rn = random.Random(seed)
     sph(name + "s", 0.13, (0, 0, 0), NEUR, r); sph(name + "c", 0.07, (0, -0.09, 0), FIRE, r)
     for k in range(9):
@@ -436,7 +437,7 @@ for k in range(3):
     for j in range(7):
         a = 2 * math.pi * j / 7; box(f"fb{k}{j}", (0.055, 0.012, 0.11), (0.105 * math.sin(a), 0, 0.105 * math.cos(a)), OFFW, f, 0.004, (0.3, a, 0))
 box("pcs", (0.02, 0.8, 0.05), (0.415, 0, 1.2), RGB2, PC, 0.01)
-SM = root("sm"); SM.parent = Z5; SM.location = (0.66, -0.75, 0); pedestal("smp", SM, 0.42, 0.42, (0, 0, 0), OFFW)
+SM = root("sm"); SM.parent = Z5; SM.location = (0.76, -0.92, 0); pedestal("smp", SM, 0.42, 0.42, (0, 0, 0), OFFW)
 BR5 = brain("br5", SM, (0, 0, 0.72), 0.36, math.radians(60))
 T500 = Type3D("t500", "500 W", Z5, (-0.1, 0.6, 1.98), 0.95, TYPEW)
 T20W = Type3D("t20w", "20 W", SM, (0, -0.55, 0.02), 0.36, TYPEK)
@@ -483,7 +484,7 @@ SHOTS = [
  (W5, "Z3", (0.0, -4.6, 1.9), (0.0, 2.7, 1.75), (0, 0.2, 1.75), (0, 7.2, 1.68), 34, 5.0, C_TU),
  (W6, "Z4", (0.9, -5.2, 1.6), (-0.3, -4.8, 1.6), (0, 0, 1.55), (0, 0, 1.6), 40, 5.0, C_BL),
  (W7, "Z5", (-0.9, -5.4, 1.5), (-0.3, -5.1, 1.5), (0, 0, 1.4), (0, 0, 1.4), 40, 5.0, C_PC),
- (W8, "Z5", (0.9, -3.3, 1.1), (0.8, -2.9, 1.05), (0.56, -0.75, 0.78), (0.58, -0.75, 0.76), 40, 3.6, C_PC),
+ (W8, "Z5", (0.9, -3.3, 1.1), (0.8, -2.9, 1.05), (0.66, -0.92, 0.78), (0.68, -0.92, 0.76), 40, 3.6, C_PC),
  (W9, "CEN", (-2.0, -5.0, 2.0), (-0.2, -4.7, 1.7), (0, 0, 1.6), (0, 0, 1.6), 40, 5.0, C_PL),
 ]
 for _i, _s in enumerate(SHOTS):   # lift everything clear of the app buttons at the bottom
@@ -538,7 +539,7 @@ def pose(t):
     BU.rotation_euler.z = 0.5 * t
     rb = punch(t, W2 + 0.55)
     for k, (o, a) in enumerate(RAYS):
-        R_ = 0.55 + 0.42 * rb + 0.05 * math.sin(t * 9 + k * math.pi); a2 = a + 0.35 * (t - W2)
+        R_ = 0.55 + 0.27 * rb + 0.05 * math.sin(t * 9 + k * math.pi); a2 = a + 0.35 * (t - W2)
         o.location = (R_ * math.sin(a2), 0.3, 1.38 + R_ * math.cos(a2)); o.rotation_euler = (0, a2, 0); s_ = max(0.001, rb); o.scale = (s_, s_, s_)
     T60.show(t, wt("old") - 0.35); TOB.show(t, wt("light") - 0.3, st=0.03)
     # ---- cubes

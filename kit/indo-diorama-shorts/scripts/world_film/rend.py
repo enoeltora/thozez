@@ -1,5 +1,5 @@
 import bpy, sys, os, time
-a = sys.argv[sys.argv.index("--") + 1:]; sc = bpy.context.scene; mode = a[0]; pct = int(a[1]); sc.render.resolution_percentage = pct
+a = sys.argv[sys.argv.index("--") + 1:]; sc = bpy.context.scene; mode = a[0]; pct = int(a[1]); sc.render.resolution_percentage = pct; sc.eevee.taa_render_samples = 11
 if mode == "t": fr = [int(float(x) * 30) for x in a[2:]]; out = "/home/claude/diam/test7/t_"
 else: s, st = int(a[2]), int(a[3]); fr = range(s, sc.frame_end + 1, st); out = "/home/claude/diam/frames4/f_"
 for f in fr:

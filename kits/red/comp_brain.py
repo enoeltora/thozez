@@ -108,7 +108,7 @@ def tracked(d, xy, txt, f, fill, tr):
     for ch in txt:
         d.text((x, y), ch, font=f, fill=fill); x += f.getlength(ch) + tr
 def tracked_w(txt, f, tr): return sum(f.getlength(c) + tr for c in txt) - tr
-def badge(img, t, txt="Q-30 #45  ×  YOUR BRAIN", cy=196):
+def badge(img, t, txt="THOZEZ #45  ×  YOUR BRAIN", cy=196):
     a = ease((t - 0.1) / 0.6)
     if a <= 0.01: return
     f = FI(SEMI, 25); tw = tracked_w(txt, f, 3.2); w = int(tw + 92); h = 54; x0 = (W - w) // 2; y0 = int(cy - h / 2 + (1 - a) * 12)

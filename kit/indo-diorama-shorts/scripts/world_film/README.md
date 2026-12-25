@@ -10,6 +10,10 @@ FROM THE DEC 25 REFERENCE (216K likes, 77 s; details: rules 22-28 in claude/refe
 - Less text: one short line on top plus tiny labels beside the objects. Thousands of fine particles for richness, one glowing focus. End where the story began.
 - "Catatan" in the description lists what is simplified. Use the principles only: never copy its scenes or wording. Keep our black / red / white palette.
 
+PARTICLE MORPH (Dec 25 reference, 32K likes and 4,647 shares in 1 day; rules 29-32 in claude/references.md)
+- When the topic allows, let ONE particle cloud (10-50k points, instanced icospheres on a single mesh, positions blended between target shapes with a small swirl) flow from shape to shape: white/silver, red for the key group, on black. Fly the camera through it.
+- Each dot stands for something real and the count is true ("1 titik = 1.000 orang"). No fake dashboards or decorative HUD text: the show must explain the answer.
+
 FILES (copy to a work folder; replace /home/claude/diam in the paths)
 - prep.py: land mask + Indonesia outline from Natural Earth 50m (geo/ne50.geojson). Only if a globe/map is needed.
 - narrate.py -> p*.wav + durations; voice.py places the lines at fixed times (atempo <= 1.17; prints OVERLAP).

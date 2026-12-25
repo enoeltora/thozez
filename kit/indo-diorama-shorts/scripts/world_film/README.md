@@ -4,6 +4,12 @@ One post a day, so spend the effort on this one. Read this file, not the older e
 LOOK: black / red #E01A2A / white worlds as the dominant project colours; silver, chrome and glass accents; other colours ONLY on objects that need them (Earth, Sun, water, sky). No laptop/monitor frame. Everything modelled, lit and animated in Blender. A chrome ball with a red band leads the camera from world to world: camera moves only, never cuts; last frame = first frame. Chunky silver/red 3D words and numbers stand in front of the hero object. All SFX soft (rounded attack, low-passed, light reverb).
 STORY: the point must land. Pick one curiosity question ("how does X work", "what if X", "why does X"), show the surprising fact, then spend at least 40% of the time SHOWING the mechanism with a physical everyday demonstration, then say the answer in one plain sentence, then pay off the hook. Length follows the topic (about 25-50 s): write and voice the script first, and let the narration set the timeline.
 
+FROM THE DEC 25 REFERENCE (216K likes, 77 s; details: rules 22-28 in claude/references.md)
+- One physical model carries the whole story and keeps transforming (one machine, one surface, one fluid, one city), instead of a new prop per scene. Morph objects into the next idea; use zooming through scale as the transition.
+- Show the key comparison in motion, side by side, before naming the answer.
+- Less text: one short line on top plus tiny labels beside the objects. Thousands of fine particles for richness, one glowing focus. End where the story began.
+- "Catatan" in the description lists what is simplified. Use the principles only: never copy its scenes or wording. Keep our black / red / white palette.
+
 FILES (copy to a work folder; replace /home/claude/diam in the paths)
 - prep.py: land mask + Indonesia outline from Natural Earth 50m (geo/ne50.geojson). Only if a globe/map is needed.
 - narrate.py -> p*.wav + durations; voice.py places the lines at fixed times (atempo <= 1.17; prints OVERLAP).

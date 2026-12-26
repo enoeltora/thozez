@@ -19,6 +19,11 @@ FILES (copy to a work folder; replace /home/claude/diam in the paths)
 - narrate.py -> p*.wav + durations; voice.py places the lines at fixed times (atempo <= 1.17; prints OVERLAP).
 - film.py: materials (mat, silver, glass), text(), lathe/slab/cube/sphere, colour flood between worlds, stations ST[k] landing at times L[k] (flight FL = 0.8 s), ball path POS, cameras CAMS or keyed C4/key4, words() pop in/out, driven water slosh (shape keys X/Y), Earth (raised continents, clouds), Sun, bead galaxy, plane cabin. Everything is baked to keyframes, so any frame renders alone.
 - rend.py: `xvfb-run -a blender -b film.blend -P rend.py -- t 45 <times>` = test stills; `-- r 67 <start> <step>` = render; existing frames are skipped (resumable). Two processes; about 5 frames/min in total = ~2.5 h per 25 s of new footage.
-- audio.py: music + soft SFX from the same times L; comp.py: top captions (y 118), project gradient in the dark areas, final mux.
-Mix: voice compressed, music at 0.45 ducked by the voice, -14 LUFS.
+- sound.py + cues_example.py: ALL music, effects and mixing (replaces audio.py and mux.sh). See SOUND below.
+- comp.py: top captions (y 118), project gradient in the dark areas, final mux with final.wav.
+SOUND (person, Dec 26: "make the sound design smooth and professional"). `python3 sound.py cuesNN.py voice.wav final.wav`
+- Write only a cue file (copy cues_example.py): T, BPM 80-100, KEY (36-45), MODE, PROG (4 calm chords), SECTIONS (energy 0-1 over time: low under the question and the key explanation, higher in the hook and payoff) and CUES. Change KEY, BPM and PROG for every video.
+- Effects: whoosh (camera flights; time = the landing), impact (deep and soft), chime (the answer or a reveal), tick (small pop-ins), swell (into the big reveal), rumble, bubbles, crack, wav. They are tuned to the key and have rounded attacks. Do not add raw noise bursts, clicks, claps, risers or sharp hits.
+- Less is more: one main sound per event, at most about one new sound per second, small ones at db -3 to -7, and leave quiet moments. Sync to the picture within 1 frame.
+- The script does the rest: voice EQ, de-ess and gentle compression, slow look-ahead ducking, a dip in the music where speech lives, natural reverb, -14 LUFS, true peak about -1.8 dB. Check the printed line: voice_music_db 14-20, LUFS -14 +/- 0.3. Mux with `-c:v copy -c:a aac -b:a 256k`, no extra loudnorm.
 Checks: 3D words max 4.3 units wide; captions and 3D words must not repeat each other; look at one sheet of ~16 stills before rendering.

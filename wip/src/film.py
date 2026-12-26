@@ -134,7 +134,7 @@ J=PL["L"]["J"]; bpy.context.view_layer.update(); JM=J.matrix_world.copy()
 PTS=[]; rng=random.Random(3); me0=bpy.data.meshes.new("p0"); bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=2,radius=1); bm.to_mesh(me0); bm.free(); me0.materials.append(mPT)
 for i in range(150):
     a=rng.uniform(0,2*math.pi); r0=rng.uniform(.33,.47); o=bpy.data.objects.new(f"fp{i}",me0); col.objects.link(o); o.parent=J; o.scale=[rng.uniform(.007,.014)]*3; PTS.append((o,a,r0,rng.uniform(.0,1),rng.uniform(-.5,.5)))
-FLASH=torus("flash",1,.025,mWG,J,n=96); BURST=[]
+FLASH=torus("flash",1,.022,mWG,None,rot=(math.pi/2-.22,0,0),n=96); BURST=[]
 for i in range(26):
     o=bpy.data.objects.new(f"bu{i}",me0); col.objects.link(o); o.parent=J; BURST.append((o,Vector((math.cos(i*2.4)*1,math.sin(i*2.4)*.9,rng.uniform(-.7,.7))),rng.uniform(.5,1.1)))
 # red finger sleeve, chrome eye and cable that pull the finger
@@ -179,7 +179,7 @@ fw("mn","MENIT",.17,mWHT,(jx,jy-1.05,jz-1.18),T_JB+.9,T_HD-.05,depth=.03)
 # ---------- 50 years, one hand only ----------
 CNT=[]; VAL=["0","5.200","10.400","15.600","20.900","26.100","31.300","36.500×"]
 for i,s in enumerate(VAL): CNT.append(text(f"ct{i}",s,1.02,mSIL,None,(3.15,-2.8,10.3),depth=.16))
-fw("ki","KIRI",.72,mRED,(-.1,-2.2,-2.5),T_HD+.75,26.1); fw("ka","KANAN",.64,mWHT,(6.7,-2.2,-2.5),T_HD+.95,26.1); fw("n0","0×",.7,mGRY,(7.6,-2.2,8.7),T_L+.3,T_RES-.1); fw("th","50 TAHUN",.95,mRED,(3.3,-2.8,-2.4),26.2,T_RES-.1)
+fw("ki","KIRI",.72,mRED,(-.1,-2.2,-2.5),T_HD+.75,26.1); fw("ka","KANAN",.64,mWHT,(6.7,-2.2,-2.5),T_HD+.95,26.1); fw("th","50 TAHUN",.95,mRED,(3.3,-2.8,-2.4),26.2,T_RES-.1)
 def check(n,x,a):
     e=empty(n,(x,-2.3,-2.6)); p=[(-.95,0,.05),(-.60,0,.40),(-.2,0,0),(.78,0,.98),(1.13,0,.63),(-.2,0,-.72)]; o=pyd(n+"m",p,[(0,1,2,5),(2,3,4,5)],mWHT,e); d=o.modifiers.new("s","SOLIDIFY"); d.thickness=.3; b=o.modifiers.new("b","BEVEL"); b.width=.06; b.segments=3; W.append((e,a,T_ANS-.15))
 check("ck1",-.1,29.15); check("ck2",6.8,29.4)
@@ -262,7 +262,7 @@ for f in range(-1,NF+1):
     vis=ss((t-4.6)/.8)*(1-ss((t-21)/.6))
     for o,a,r0,q,z in PTS:
         r=r0-.10*rush*(.5+q) - (.22*(t-T_POP<0)*0); a2=a+.25*t*(.3+q); rr=r+.012*math.sin(t*3+a*5); zc=-.03-.442+math.sqrt(max(.01,.442**2-min(rr,.43)**2)); o.location=(rr*math.cos(a2),rr*math.sin(a2),zc+(g+.07)*(.5+z*.7)); kf(o,"location",f); s=.011*vis*(.6+q*.6); show(o,s,f)
-    fl=flash(t); FLASH.location=(0,0,g/2); kf(FLASH,"location",f); s=((.35+1.5*(1-(1-fl)**3)) if (t<2 or t>22) else (.35+.42*(1-(1-fl)**3))) if fl>=0 else 0; FLASH.scale=(max(s,1e-4),max(s,1e-4),max(1e-4,s*(1-fl) if fl>=0 else 0)); kf(FLASH,"scale",f)
+    fl=flash(t); FLASH.location=JM@Vector((0,0,g/2))+Vector((0,-.62,0)); kf(FLASH,"location",f); s=((.35+1.5*(1-(1-fl)**3)) if (t<2 or t>22) else (.35+.42*(1-(1-fl)**3))) if fl>=0 else 0; FLASH.scale=(max(s,1e-4),max(s,1e-4),max(1e-4,s*(1-fl) if fl>=0 else 0)); kf(FLASH,"scale",f)
     for o,d,sp_ in BURST: o.location=d*(.35+1.5*sp_*(1-(1-max(fl,0))**3)); kf(o,"location",f); show(o,.032*(1-fl)*sp_ if fl>=0 else 0,f)
     for o,a,b_ in W: show(o,pop(t,a,b_),f)
     if t>17: 
@@ -297,6 +297,6 @@ def hide(o,rngs):
         for q in [o]+list(o.children_recursive): q.hide_render=h; q.keyframe_insert("hide_render",frame=round(t*FPS) if t>=0 else -1)
 hide(SY,[(12.2,18.5)]); hide(LH,[(-.5,13.2),(17.6,99)]); hide(RH,[(21.8,31.6)])
 e=sc.eevee; sc.render.engine="BLENDER_EEVEE"; sc.render.resolution_x,sc.render.resolution_y=1080,1920; sc.render.fps=FPS; sc.frame_start,sc.frame_end=0,NF-1
-e.taa_render_samples=12; e.use_gtao=True; e.gtao_distance=.6; e.use_soft_shadows=True; e.shadow_cascade_size="2048"; e.use_motion_blur=True; e.motion_blur_shutter=.5; e.motion_blur_steps=1; e.motion_blur_max=40; e.use_bloom=True; e.bloom_intensity=.045; e.bloom_threshold=.95; e.bloom_radius=5.5
+e.taa_render_samples=12; e.use_gtao=False; e.gtao_distance=.6; e.use_soft_shadows=True; e.shadow_cascade_size="2048"; e.use_motion_blur=True; e.motion_blur_shutter=.5; e.motion_blur_steps=1; e.motion_blur_max=40; e.use_bloom=True; e.bloom_intensity=.045; e.bloom_threshold=.95; e.bloom_radius=5.5
 sc.view_settings.view_transform="Standard"; sc.render.image_settings.file_format="JPEG"; sc.render.image_settings.quality=96; sc.render.use_persistent_data=True
 bpy.ops.file.pack_all(); bpy.ops.wm.save_as_mainfile(filepath=P+"film.blend"); print("SAVED",len(bpy.data.objects))

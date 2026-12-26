@@ -1,1 +1,1 @@
-2026-12-26 | 30 | rendering (frames in seg files, 67%, 1014 total; rend.py resumes) | 13:53
+2026-12-26 | 30 | rendering (frames in seg files, 67%, 1014 total; rend.py resumes, then comp.py + mux.sh) | 14:00

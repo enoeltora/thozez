@@ -1,1 +1,1 @@
-2026-12-26 | 30 | start | 13:30
+2026-12-26 | 30 | rendering (frames in seg files, 67%, 1014 total; rend.py resumes) | 13:53

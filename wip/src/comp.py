@@ -28,7 +28,10 @@ def layer(lines,col,small,acc):
         y+=86
     if small: f=font(32,550); d.text(((W-d.textlength(small,font=f))/2,y+22),small,font=f,fill=col)
     a=np.array(im); return a[...,2::-1].astype(np.float32),a[...,3:].astype(np.float32)/255
-LY=[(a,b)+layer(l,c,s,"#FFFFFF" if a in (17.9,) else "#FF4A58" if c==C else "#E01A2A") for a,b,l,c,s in CAP]; Y0=118
+def shad(rgb,al,c):
+    if c!=C: return np.zeros((420,W,1),np.float32)
+    m=cv2.dilate(al[...,0],np.ones((25,45),np.uint8)); m=cv2.GaussianBlur(np.pad(m,((60,0),(0,0))),(0,0),26)[60:]; return (m*.80)[...,None]
+LY=[(a,b)+layer(l,c,s,"#FFFFFF" if a in (17.9,21.9) else "#FF4A58" if c==C else "#E01A2A") for a,b,l,c,s in CAP]; LY=[x+(shad(x[2],x[3],q[3]),) for x,q in zip(LY,CAP)]; Y0=118
 hd=Image.new("RGBA",(W,80),(0,0,0,0)); d=ImageDraw.Draw(hd); f=font(30,650)
 sys.path.insert(0,"/home/claude/kretek"); FH,FW=240,135; fy,fx=np.mgrid[0:FH,0:FW].astype(np.float32); fx/=FW; fy/=FH
 def flow(t):
@@ -39,14 +42,14 @@ def flow(t):
 def frame(i):
     im=cv2.imread(f"frames/f_{i:04d}.jpg"); im=cv2.resize(im,(W,H),interpolation=cv2.INTER_LANCZOS4); t=i/30
     k=255-cv2.multiply(im.max(2),3); fl=flow(2*np.pi*0+t); im=cv2.add(im,cv2.multiply(fl,cv2.merge([k]*3),scale=1/255))
-    for a,b,rgb,al in LY:
+    for a,b,rgb,al,sh in LY:
         if a<=t<b:
-            u=min(1,(t-a)/.22); v=min(1,(b-t)/.10); e=1-(1-u)**3; o=e*v; y=Y0+int(44*(1-e)); r=im[y:y+420].astype(np.float32); m=al*o; im[y:y+420]=(r*(1-m)+rgb*m).astype(np.uint8)
+            u=min(1,(t-a)/.22); v=min(1,(b-t)/.10); e=1-(1-u)**3; o=e*v; y=Y0+int(44*(1-e)); r=im[y:y+420].astype(np.float32)*(1-sh*o); m=al*o; im[y:y+420]=(r*(1-m)+rgb*m).astype(np.uint8)
     return im
 if __name__=="__main__":
     if len(sys.argv)>1:
         for x in sys.argv[1:]: cv2.imwrite(f"test/c_{int(x):04d}.jpg",frame(int(x)))
     else:
-        p=subprocess.Popen("ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 30 -i - -i final.wav -c:v libx264 -preset veryfast -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart -t 33.8 30.mp4".split(),stdin=subprocess.PIPE)
+        p=subprocess.Popen("ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 30 -i - -i final.wav -c:v libx264 -preset veryfast -crf 17 -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart -t 33.8 30.mp4".split(),stdin=subprocess.PIPE)
         for i in range(1014): p.stdin.write(cv2.cvtColor(frame(i),cv2.COLOR_BGR2RGB).tobytes())
         p.stdin.close(); print(p.wait())

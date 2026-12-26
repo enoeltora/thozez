@@ -31,6 +31,7 @@ for n in ("idx","mid","rng","pky"): d=smin(d,fd[n],.20)
 d=smin(d,fd["thb"],.5); d=smin(d,cap(V(1.2,.2,2.6),V(1.9,.1,2.6),.3,.3),.6)
 # palm creases: shallow grooves on the palm side
 for a,b in ((V(1.5,1.0,3.3),V(-.3,1.25,3.0)),(V(.9,1.2,2.4),V(-1.5,1.0,2.9)),(V(.9,1.3,2.5),V(.1,1.35,.7))): d=np.maximum(d,-cap(a,b,.10,.07)) if 0 else -smin(-d,cap(a,b,.12,.06),.12)
+from scipy.ndimage import gaussian_filter; d=gaussian_filter(d,1.9)
 v,f,_,_=marching_cubes(d,0,spacing=(h,h,h)); v+=np.array([X[0],Y[0],Z[0]]); np.savez("hand.npz",v=v.astype(np.float32),f=f); print(v.shape,v.min(0),v.max(0))
 # glass Y tube, xz plane
 h=.07; X=np.arange(-4.6,4.6,h); Y=np.arange(-1.4,1.4,h); Z=np.arange(-5.6,6.0,h); G=np.stack(np.meshgrid(X,Y,Z,indexing="ij"),-1).astype(np.float32)

@@ -5,16 +5,14 @@ def font(s,w=700):
     f=ImageFont.truetype(F+"montserrat/Montserrat[wght].ttf",s); f.set_variation_by_axes([w]); return f
 D="#17131A"; C="#FFFFFF"
 # start, end, lines (*bold*), colour, small line
-CAP=[(-1,2.35,["Itu *bukan tulangmu.*"],C,None),
-(2.5,4.0,["Ujung tulangmu dibungkus","*kapsul rapat,*"],C,None),(4.0,6.05,["berisi *cairan licin.*"],C,None),
-(6.15,9.15,["Pas ditarik, ruangnya","*melebar mendadak.*"],C,None),
-(9.3,10.95,["Cairannya *kalah cepat,*"],C,None),(10.95,12.5,["jadi muncul *rongga gas.*"],C,"Kawchuk dkk., PLOS ONE 2015 (MRI)"),
-(13.0,15.1,["Mirip suntikan","yang *ujungnya ditutup.*"],D,None),(15.2,17.5,["*Gelembungnya*","*muncul sendiri.*"],D,None),
-(17.9,21.75,["Tunggu dulu, baru","jarimu bisa *kretek lagi.*"],C,None),
-(21.9,23.5,["Bikin *radang sendi?*"],C,None),
-(23.65,26.1,["Dokter ini kretek *kirinya saja.*"],C,None),(26.1,27.75,["Minimal *2x sehari.*"],C,"Unger, Arthritis & Rheumatism 1998"),
-(27.95,30.6,["Dua tangannya *sama sehat.*"],C,"1 orang · studi 215 orang: hasilnya serupa"),
-(30.8,31.75,["Jadi, *yang bunyi* itu..."],C,None),(31.75,33.4,["*bukan tulang.*"],C,None),(33.42,40,["Itu *bukan tulangmu.*"],C,None)]
+CAP=[(-1,1.32,["Nyamuk yang gagal","*kamu tepuk...*"],C,None),(1.32,3.4,["bisa *ingat baumu.*"],C,None),
+(3.6,4.5,["*Kok bisa?*"],C,None),
+(4.7,7.75,["Nyamuk dikasih","*bau tubuh manusia,*"],D,None),(7.85,9.3,["lalu *diguncang.*"],D,None),(9.3,11.0,["Mirip tepukan","yang *meleset.*"],D,None),
+(11.55,14.1,["Besoknya, *disuruh pilih jalan.*"],D,"tes 24 jam kemudian"),
+(14.2,17.4,["Nyamuk biasa","*mengejar bau manusia.*"],D,"ilustrasi hasil uji lab"),(17.6,20.3,["Yang diguncang","*nggak tertarik lagi.*"],D,"Vinauger dkk., Current Biology 2018"),
+(20.75,23.6,["*Dopamin* di otaknya","menyambungkan bau itu..."],C,None),(23.6,24.9,["dengan *bahaya.*"],C,None),
+(25.1,27.05,["Jadi, walaupun *meleset,*"],C,None),(27.05,28.85,["tepukanmu *bisa jadi pelajaran.*"],C,"belum diuji di rumah"),
+(28.95,31.5,["Bau kamu *= bahaya.*"],C,None),(31.62,40,["Nyamuk yang gagal","*kamu tepuk...*"],C,None)]
 def layer(lines,col,small,acc):
     im=Image.new("RGBA",(W,420),(0,0,0,0)); d=ImageDraw.Draw(im); y=10
     for ln in lines:
@@ -31,9 +29,9 @@ def layer(lines,col,small,acc):
 def shad(rgb,al,c):
     if c!=C: return np.zeros((420,W,1),np.float32)
     m=cv2.dilate(al[...,0],np.ones((25,45),np.uint8)); m=cv2.GaussianBlur(np.pad(m,((60,0),(0,0))),(0,0),26)[60:]; return (m*.80)[...,None]
-LY=[(a,b)+layer(l,c,s,"#FFFFFF" if a in (17.9,21.9) else "#FF4A58" if c==C else "#E01A2A") for a,b,l,c,s in CAP]; LY=[x+(shad(x[2],x[3],q[3]),) for x,q in zip(LY,CAP)]; Y0=118
+LY=[(a,b)+layer(l,c,s,"#FF4A58" if c==C else "#E01A2A") for a,b,l,c,s in CAP]; LY=[x+(shad(x[2],x[3],q[3]),) for x,q in zip(LY,CAP)]; Y0=118
 hd=Image.new("RGBA",(W,80),(0,0,0,0)); d=ImageDraw.Draw(hd); f=font(30,650)
-sys.path.insert(0,"/home/claude/kretek"); FH,FW=240,135; fy,fx=np.mgrid[0:FH,0:FW].astype(np.float32); fx/=FW; fy/=FH
+sys.path.insert(0,"/home/claude/tepuk"); FH,FW=240,135; fy,fx=np.mgrid[0:FH,0:FW].astype(np.float32); fx/=FW; fy/=FH
 def flow(t):
     o=np.zeros((FH,FW,3),np.float32)
     for k,(b,a,l,sp,wd,col) in enumerate(((.10,.05,.9,.22,.028,(1,.12,.14)),(.17,.06,1.3,-.17,.022,(1,.85,.8)),(.24,.045,.7,.29,.03,(.9,.1,.12)),(.86,.04,1.1,-.2,.025,(1,.2,.2)))):
@@ -50,6 +48,6 @@ if __name__=="__main__":
     if len(sys.argv)>1:
         for x in sys.argv[1:]: cv2.imwrite(f"test/c_{int(x):04d}.jpg",frame(int(x)))
     else:
-        p=subprocess.Popen("ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 30 -i - -i final.wav -c:v libx264 -preset veryfast -crf 17 -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart -t 33.8 30.mp4".split(),stdin=subprocess.PIPE)
-        for i in range(1014): p.stdin.write(cv2.cvtColor(frame(i),cv2.COLOR_BGR2RGB).tobytes())
+        p=subprocess.Popen("ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 30 -i - -i final.wav -c:v libx264 -preset veryfast -crf 17 -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart -t 32.0 31.mp4".split(),stdin=subprocess.PIPE)
+        for i in range(960): p.stdin.write(cv2.cvtColor(frame(i),cv2.COLOR_BGR2RGB).tobytes())
         p.stdin.close(); print(p.wait())

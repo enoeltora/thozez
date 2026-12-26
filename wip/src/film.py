@@ -1,10 +1,10 @@
 exec(open("/home/claude/tepuk/base.py").read())
 from scent import BX,CX,DX,CLA,pos as SPOS,N as SN
 eout=lambda x:1-(1-clamp(x))**3
-mPOR=mat("por","#A8704F",.42,0,.25,.02); mBLK=mat("mblk","#141116",.26,0,.7,.03); mBLK2=mat("mblk2","#2A2329",.45,0,.2,.03); mBND=mat("bnd","#F4F2F0",.35,0,.3,.12); mBNR=mat("bnr","#FF2434",.3,0,.5,.8); mEYE=mat("meye","#5A0710",.12,0,1.,.18)
+mPOR=mat("por","#A8704F",.55,0,.06,.02); mBLK=mat("mblk","#141116",.26,0,.7,.03); mBLK2=mat("mblk2","#2A2329",.45,0,.2,.03); mBND=mat("bnd","#F4F2F0",.35,0,.3,.12); mBNR=mat("bnr","#FF2434",.3,0,.5,.8); mEYE=mat("meye","#5A0710",.12,0,1.,.18)
 mGLD=glass("glassD","#B8C2CE","#FFFFFF",.05,.85,2.3,.04,.55); mGLW=glass("glassW","#C9D2DC","#59606E",.06,.62,2.6,.03,.05)
 mWNG=glass("wng","#D5DAE4","#FFFFFF",.55,.9,1.5,.1,.75); mWNG.node_tree.nodes["Principled BSDF"].inputs["Coat Weight"].default_value=0
-mSCN=mat("scent","#FF1F30",.35,0,.3,1.1); mHEAD=glass("hglass","#5A4A55","#FFFFFF",.10,.92,2.0,.06,.45)
+mSCN=mat("scent","#FF1F30",.35,0,.3,1.1); mSCN.shadow_method="NONE"; mHEAD=glass("hglass","#5A4A55","#FFFFFF",.10,.92,2.0,.06,.45)
 # ---------- mosquito ----------
 def quat_z(d): return Vector(d).to_track_quat("Z","Y").to_matrix()
 class MB_:

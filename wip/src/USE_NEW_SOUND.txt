@@ -1,2 +1,0 @@
-Dec 26 15:20: the person asked for smooth, professional sound. For video 30 do NOT use audio.py / mux.sh.
-Run: python3 sound.py cues30.py voice2.wav final.wav   then mux final.wav onto the composited video.

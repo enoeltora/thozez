@@ -1,1 +1,0 @@
-cd /home/claude/kretek; rm -f test/t_*; p=$1; shift; timeout 560 xvfb-run -a blender -b film.blend -P rend.py -- t $p "$@" 2>&1 | grep -E "^FR|Error" | tr '\n' ' '; python3 sheet.py sheet.jpg 6 test/t_*.jpg

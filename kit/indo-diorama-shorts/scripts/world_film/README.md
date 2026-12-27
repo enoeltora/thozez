@@ -14,6 +14,12 @@ PARTICLE MORPH (Dec 25 reference, 32K likes and 4,647 shares in 1 day; rules 29-
 - When the topic allows, let ONE particle cloud (10-50k points, instanced icospheres on a single mesh, positions blended between target shapes with a small swirl) flow from shape to shape: white/silver, red for the key group, on black. Fly the camera through it.
 - Each dot stands for something real and the count is true ("1 titik = 1.000 orang"). No fake dashboards or decorative HUD text: the show must explain the answer.
 
+MACHINE EXPLAINER (Dec 27 reference @4rchive.md; rules 33-38 in claude/references.md). Use for "how does this work" topics about machines and technology:
+- One real machine modelled in detail (Sculta or Blender: bolts, bearings, rods, bevels) stays on screen; the camera orbits and dives into its parts.
+- The part being explained turns RED while everything else fades to plain grey clay (animate a mix factor per material), then the metal returns.
+- Cause -> effect in one shot, then pull back to what it does in real life. Tiny labels with a thin line; small readouts only if the numbers come from the animation. Say "skema, tidak sesuai skala" in the description.
+- Try this style in the next 2-3 videos on a suitable topic, then compare the numbers with #29-#31.
+
 FILES (copy to a work folder; replace /home/claude/diam in the paths)
 - prep.py: land mask + Indonesia outline from Natural Earth 50m (geo/ne50.geojson). Only if a globe/map is needed.
 - narrate.py -> p*.wav + durations; voice.py places the lines at fixed times (atempo <= 1.17; prints OVERLAP).

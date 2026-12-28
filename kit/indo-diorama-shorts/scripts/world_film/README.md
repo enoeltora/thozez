@@ -1,11 +1,21 @@
 # world_film: the DEFAULT style (person, Dec 24-25, 2026). Example: #29 "Kamu diam? Salah." (44.4 s)
 
+## COLOUR STANDARD (person, Dec 29 00:00: "take a look the colors on the references, study it, improve it"). Overrides older colour and light notes.
+Measured on their frames against ours. The reference machine hits: median brightness (L, 0-100) 3-16, darkest 5% at 0-2, highlights 61-81, strong colour on only 7-22% of the picture, warm against cool. Ours before: median 51-85, whites burnt at 92-99, almost one hue. That grey, pale look is why ours felt weaker.
+- NEAR-BLACK, SLIGHTLY COLD ROOM; the object is the light. `stage()` now does this by default (warm key spot, cool blue fill, red rim right, ice rim left). White studio (`white=True`) only when the topic needs it, with real blacks and deep wine reds in it, never pale grey.
+- PALETTE `pal(name)`: red (hero, always the key part), gold (its partner), ice (housing, glass, water, air), white and silver, steel and black (blue-tinted) for everything else. Red/black/white stay dominant; gold and ice are small accents that make red pop.
+- EDGES CHANGE HUE, not only brightness: red -> orange, steel -> blue, gold -> pale yellow.
+- CLEAN CLOSE-UP: `lift([...], t)` moves every part you are not explaining out of frame, so the mechanism floats on black.
+- `grade.py`: run `grade(img)` on every frame in the compositor and `check(img)` on the test stills. PASS on dark scenes = L50 under 20, L5 under 4, L95 60-88, vivid 5-25, some warm AND some cool. Fix lights or materials until it passes; don't just darken in post.
+- Title on dark: small white line + one big red or gold word at the top.
+- Applies to animals and body topics too: the mosquito in near-black with ice rim light, red blood or belly, gold eyes; skin warm against a cold dark room.
+
 ## HERO MACHINE QUALITY: the modelling standard for EVERY video (person, Dec 28 23:50: "the 3d modeling quality, color, style, make sure you improve")
 From the references of that night: @machinesnextdoor impact wrench (6.5M views, 19 s), foldable-phone hinge (2.2M, 24 s), @nucleus.dispatch truck built piece by piece (27 s), @4rchive.md helicopter. Tools: `mech.py` (exec look.py, motion.py, mech.py). Working example: `ex_cooker/` (cooker.py = model, demo.py = assembly, dark stage, click; r.py = stills and frames). Principles only, never their scenes, words or logos.
 1. ONE REAL OBJECT, MODELLED WITH ITS INSIDES. At least 25 separate parts: shell with thickness, bolts, springs, seams, handles, coils. `cutturn()` makes a true cutaway with solid cut faces; `grains()` fills rice, coins, sand. Look up photos and diagrams first; the mechanism must be right. Animals and body parts get the same care: joints, layers, hair, wet highlights.
 2. PAINT, NOT PLASTIC. `paint()` gives face + bright worn edge + cut colour; `edged()` puts the edge colour on every bevel. That thin light outline is what makes the reference look drawn and expensive. No flat single-colour primitives in a hero shot.
 3. COLOUR = MEANING. Red, black, white, silver lead. One part, one colour, for the whole video (cooker: magnet RED, ferrite GOLD), and the caption word uses the same colour. Extra colours only on parts that need them.
-4. TWO STAGES, ONE CAMERA. `stage(dark=[(t0, t1, .035)])`: bright photo studio for the whole object, then the room goes black while the machine stays lit, and the camera pushes into the mechanism. At the end pull back to the real object working.
+4. TWO STAGES, ONE CAMERA. `stage(dark=[(t0, t1, .035)])`: dark studio with a pool of light for the whole object, then the room goes fully black while the machine stays lit, and the camera pushes into the mechanism. At the end pull back to the real object working.
 5. ASSEMBLY OPENING. `assemble()`: parts fly in with motion blur and snap into place, one every .3-.45 s, each with a soft click. Great for the first 3 s of "Cara Kerja" videos. The first part must already be moving on frame 0.
 6. SAY IT WITH SLOW MOTION. Normal speed -> slow motion of one cycle -> full speed again. A tiny true readout (hits per second, degrees) may show the speed.
 7. SOUND FROM THE MACHINE. Every contact has its own soft mechanical sound locked to the frame (click, tick, spring); the rhythm of the machine carries the video under the voice.

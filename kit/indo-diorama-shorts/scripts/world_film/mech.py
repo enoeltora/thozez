@@ -31,23 +31,31 @@ def assemble(items, fps=30, d=.42, far=5.5, seed=3):
             for f, h in ((0, True), (int((t - d) * fps), False)): q.hide_render = h; q.keyframe_insert("hide_render", frame=f)
         o.location = L; o.rotation_euler = R; out.append(t)
     return out
-def stage(floor="#A9ABB1", dark=(), fps=30, warm=(1., .96, .92), key=2.1, night="#08080B"):
+def lift(items, t0, d=.8, up=4.2, fps=30, gap=.10):                               # exploded view: parts glide up out of frame, one after another
+    for i, o in enumerate(items):
+        L = o.location.copy()
+        for f in range(int((t0 + i * gap) * fps), int((t0 + i * gap + d) * fps) + 1): u = (f / fps - t0 - i * gap) / d; o.location = L + Vector((0, 0, up * u ** 3)); o.keyframe_insert("location", frame=f)
+def stage(floor="#1D1E2B", dark=(), fps=30, warm=(1., .93, .86), key=2600., night="#040409", white=False, amb=.5):
     """curved photo studio. dark = [(t0, t1, level)]: the light fades between t0 and t1 (white world -> black X-ray world) with red and cool rims staying on."""
     sc = bpy.context.scene; w = bpy.data.worlds.new("st"); sc.world = w; w.use_nodes = True; w.node_tree.nodes.clear(); t = N(w.node_tree); g = t.n("ShaderNodeTexCoord").outputs["Generated"]; s = t.n("ShaderNodeSeparateXYZ"); t.l.new(g, s.inputs[0]); x, y, z = s.outputs; az = t.m("DIVIDE", t.m("ARCTAN2", y, x), TAU)
     sb = lambda lo, hi, zl, zh, e: t.m("MULTIPLY", t.m("MULTIPLY", t.m("MULTIPLY", t.rng(az, lo - .02, lo + .02), t.rng(az, hi - .02, hi + .02, 1., 0.)), t.m("MULTIPLY", t.rng(z, zl - .06, zl + .06), t.rng(z, zh - .06, zh + .06, 1., 0.))), e)
-    E = t.m("ADD", t.m("ADD", sb(-.44, -.33, -.05, .8, 3.2), sb(-.14, -.08, -.2, .85, 2.4)), t.m("ADD", sb(.12, .36, .25, .7, 1.4), t.m("MULTIPLY", t.rng(z, .7, .97), 1.8))); b = t.n("ShaderNodeBackground"); t.l.new(t.m("ADD", E, .16), b.inputs[1]); b.inputs[0].default_value = (*warm, 1); mul = t.n("ShaderNodeValue", name="amb"); mul.outputs[0].default_value = 1.; t.l.new(t.m("MULTIPLY", t.m("ADD", E, .16), mul.outputs[0]), b.inputs[1]); o = t.n("ShaderNodeOutputWorld"); t.l.new(b.outputs[0], o.inputs[0])
+    E = t.m("ADD", t.m("ADD", sb(-.44, -.33, -.05, .8, 3.2), sb(-.14, -.08, -.2, .85, 2.4)), t.m("ADD", sb(.12, .36, .25, .7, 1.4), t.m("MULTIPLY", t.rng(z, .7, .97), 1.8))); b = t.n("ShaderNodeBackground"); t.l.new(t.m("ADD", E, .16), b.inputs[1]); b.inputs[0].default_value = (*warm, 1); mul = t.n("ShaderNodeValue", name="amb"); mul.outputs[0].default_value = amb; t.l.new(t.m("MULTIPLY", t.m("ADD", E, .16), mul.outputs[0]), b.inputs[1]); o = t.n("ShaderNodeOutputWorld"); t.l.new(b.outputs[0], o.inputs[0])
     pr = [(-14, 0), (7, 0)] + [(7 + 5 * math.sin(math.radians(q)), 5 - 5 * math.cos(math.radians(q))) for q in range(6, 91, 6)] + [(12, 26)]; me = bpy.data.meshes.new("cyc"); me.from_pydata([(X, yy, zz) for X in (-40, 40) for yy, zz in pr], [], [(i, i + 1, len(pr) + i + 1, len(pr) + i) for i in range(len(pr) - 1)]); fl = _add("cyc", me, surface("cyc", floor, .42, 0., grain=.12, spec=.3), None, (0, 0, 0), (0, 0, 0), 60)
     ft = fl.data.materials[0].node_tree; fb = ft.nodes["Principled BSDF"]; src = fb.inputs["Base Color"].links[0].from_socket; F = N(ft); nv = F.n("ShaderNodeValue", name="night"); F.l.new(F.mix(nv.outputs[0], src, lin(night)), fb.inputs["Base Color"]); nv = nv.outputs[0]; nv.default_value = 0.   # only the room goes black, the machine stays lit
     ls = []
-    for n, loc, e, ang, c, sh in (("key", (-5, -5, 8), key, 7, warm, True), ("fill", (6, -7, 3), key * .22, 25, (.9, .94, 1), False)):
-        L = bpy.data.lights.new(n, "SUN"); L.energy = e; L.angle = math.radians(ang); L.color = c; L.use_shadow = sh; L.use_contact_shadow = sh; L.shadow_cascade_max_distance = 45; q = bpy.data.objects.new(n, L); sc.collection.objects.link(q); q.rotation_euler = (-Vector(loc)).to_track_quat("-Z", "Y").to_euler(); ls.append((L, e))
-    for n, loc, e, c in (("rimR", (4.5, 3.2, 3.4), 170, (1, .10, .10)), ("rimW", (-4.4, 2.8, 4.2), 260, (.80, .90, 1))):
-        L = bpy.data.lights.new(n, "AREA"); L.energy = 0; L.size = 2.2; L.color = c; q = bpy.data.objects.new(n, L); sc.collection.objects.link(q); q.location = loc; q.rotation_euler = (Vector((0, 0, 1)) - q.location).to_track_quat("-Z", "Y").to_euler(); ls.append((L, -e))
+    if white: key = 2.1 if key > 50 else key
+    L = bpy.data.lights.new("key", "SUN" if white else "SPOT"); L.energy = key; L.color = warm; L.use_contact_shadow = True
+    if white: L.angle = math.radians(7); L.shadow_cascade_max_distance = 45
+    else: L.spot_size = math.radians(34); L.spot_blend = 1.; L.shadow_soft_size = .7; L.shadow_buffer_clip_start = 1.
+    q = bpy.data.objects.new("key", L); sc.collection.objects.link(q); q.location = (-4.6, -5.6, 8.4); q.rotation_euler = (Vector((0, 0, .7)) - q.location).to_track_quat("-Z", "Y").to_euler(); ls.append((L, key))
+    L = bpy.data.lights.new("fill", "SUN"); L.energy = .55; L.angle = math.radians(25); L.color = (.38, .52, 1.); L.use_shadow = False; q = bpy.data.objects.new("fill", L); sc.collection.objects.link(q); q.rotation_euler = (-Vector((6, -5, 2.2))).to_track_quat("-Z", "Y").to_euler(); ls.append((L, .55))   # cool shadows against the warm key
+    for n, loc, e, c in (("rimR", (4.5, 3.2, 3.4), 260, (1, .16, .06)), ("rimW", (-4.4, 2.8, 4.2), 420, (.45, .72, 1))):
+        L = bpy.data.lights.new(n, "AREA"); L.energy = abs(e) * .55; L.size = 2.2; L.color = c; q = bpy.data.objects.new(n, L); sc.collection.objects.link(q); q.location = loc; q.rotation_euler = (Vector((0, 0, 1)) - q.location).to_track_quat("-Z", "Y").to_euler(); ls.append((L, -e))
     v = mul.outputs[0]
     for t0, t1, lv in dark:
         for tt_, a in ((t0, 0.), (t1, 1.)):
-            k = 1 - (1 - lv) * a; nv.default_value = a; nv.keyframe_insert("default_value", frame=tt_ * fps); v.default_value = .55 + .45 * k; v.keyframe_insert("default_value", frame=tt_ * fps)
-            for L, e in ls: L.energy = e * (.78 + .22 * k) if e > 0 else -e * a; L.keyframe_insert("energy", frame=tt_ * fps)
+            k = 1 - (1 - lv) * a; nv.default_value = a; nv.keyframe_insert("default_value", frame=tt_ * fps); v.default_value = amb * (.8 + .2 * k); v.keyframe_insert("default_value", frame=tt_ * fps)
+            for L, e in ls: L.energy = e * (.78 + .22 * k) if e > 0 else -e * (.55 + .45 * a); L.keyframe_insert("energy", frame=tt_ * fps)
     return fl
 def grains(name, n, m, parent, r, z, keep=(-45, 225), s=.045, seed=1, face=None):            # rice, coins, sand: one joined mesh of small ellipsoids
     g = random.Random(seed); vs, fs = [], []
@@ -59,3 +67,7 @@ def grains(name, n, m, parent, r, z, keep=(-45, 225), s=.045, seed=1, face=None)
             for k in range(8): th = math.pi * j / 6; ph = TAU * k / 8; vs.append(P + q @ Vector((s * .42 * math.sin(th) * math.cos(ph), s * .42 * math.sin(th) * math.sin(ph), s * 1.25 * math.cos(th))))
         fs += [(b + j * 8 + k, b + j * 8 + (k + 1) % 8, b + (j + 1) * 8 + (k + 1) % 8, b + (j + 1) * 8 + k) for j in range(4) for k in range(8)] + [tuple(b + k for k in range(8)), tuple(b + 32 + k for k in reversed(range(8)))]
     me = bpy.data.meshes.new(name); me.from_pydata(vs, [], fs); return _add(name, me, m, parent, (0, 0, 0), (0, 0, 0), 80)
+
+# ---------- colour: measured on the reference hits (Dec 29) ----------
+PAL = dict(red=("#C4060F", "#FF6A3A"), gold=("#F0940C", "#FFE28C"), ice=("#4FB4DC", "#D6F5FF"), white=("#EFE9DF", "#FFFFFF"), silver=("#AEB8CC", "#F2F8FF"), steel=("#262B3C", "#8496C8"), black=("#0D0E15", "#56648C"))
+def pal(k, rough=.3, metal=0., coat=.6): a, b = PAL[k]; return paint(k + "P", a, b, rough, metal, coat)   # edges shift in HUE (red -> orange, steel -> blue), not only lighter

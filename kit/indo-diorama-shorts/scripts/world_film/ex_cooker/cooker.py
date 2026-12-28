@@ -1,9 +1,9 @@
-import bpy, sys, os; bpy.ops.wm.read_factory_settings(use_empty=True); LOOK_DIR = os.path.dirname(os.path.dirname(os.path.abspath(sys.argv[sys.argv.index("-P") + 1])))   # kit world_film folder
+import bpy, sys, os; bpy.ops.wm.read_factory_settings(use_empty=True); LOOK_DIR = os.path.dirname(os.path.dirname(os.path.abspath(sys.argv[sys.argv.index("-P") + 1])))
 for q in ("look.py", "motion.py", "mech.py"):
     exec(open(LOOK_DIR + "/" + q).read())
 M = init(); random.seed(4); FPS = 30; TOTAL = 8.0
-RD = paint("red", "#D2101C", "#FF6A5E"); WH = paint("wht", "#ECE9E4", "#FFFFFF", .3); BK = paint("blk", "#17171B", "#6E7078", .38); SV = paint("slv", "#C4C7CE", "#FFFFFF", .22, 1., 0.); GD = paint("gld", "#E09A1C", "#FFD873", .28, .55); DK = paint("dk", "#3A3D45", "#9A9EA8", .35, .8, .2)
-rice = surface("rice", "#FFF8EA", .55, 0., grain=.1); hot = surface("hot", "#FF3A12", .4, 0., grain=.1); hb = hot.node_tree.nodes["Principled BSDF"]
+RD = pal("red"); WH = pal("white"); BK = pal("black", .36); SV = pal("silver", .2, 1., 0.); GD = pal("gold", .26, .35); DK = pal("steel", .34, .5, .3); IC = pal("ice", .25, .2)
+rice = surface("rice", "#FFFFFF", .55, 0., grain=.1); hot = surface("hot", "#3A0A06", .4, 0., grain=.1); hb = hot.node_tree.nodes["Principled BSDF"]
 for l in list(hb.inputs["Emission Strength"].links) + list(hb.inputs["Emission Color"].links): hot.node_tree.links.remove(l)
 hb.inputs["Emission Color"].default_value = (1, .045, .008, 1); hb.inputs["Emission Strength"].default_value = 1.1
 C = emp("cook"); E = lambda n: emp(n, (0, 0, 0), C)
@@ -19,7 +19,7 @@ ric = E("ric"); cutturn("rc", [(0, .708), (.87, .708), (1.00, .80), (1.07, .94),
 def fc(g):
     r = g.uniform(.05, 1.04); z = g.uniform(.76 + max(0, r - .85) * .9, 1.27); a = math.radians(g.choice((-45, 225))); return (r * math.cos(a), r * math.sin(a) - .012, z)
 grains("rf", 1500, rice, ric, 1, 1, seed=5, face=fc)
-th = E("th"); cutturn("cup", [(.24, .30), (.29, .30), (.31, .32), (.31, .62), (.29, .64), (0, .64), (0, .60), (.25, .60), (.25, .34), (.24, .34)], SV, th); fer = turn("fer", [(0, .470), (.155, .470), (.172, .485), (.172, .585), (.155, .598), (0, .598)], GD[0], th, n=64)
+th = E("th"); cutturn("cup", [(.24, .30), (.29, .30), (.31, .32), (.31, .62), (.29, .64), (0, .64), (0, .60), (.25, .60), (.25, .34), (.24, .34)], IC, th); fer = turn("fer", [(0, .470), (.155, .470), (.172, .485), (.172, .585), (.155, .598), (0, .598)], GD[0], th, n=64)
 mag = emp("mag", (0, 0, 0), C); turn("mg", [(0, .335), (.155, .335), (.172, .35), (.172, .453), (.155, .468), (0, .468)], RD[0], mag, n=64); turn("mr", [(0, .10), (.045, .10), (.045, .37), (0, .37)], M["polish"], mag, n=32); turn("fl", [(0, .305), (.215, .305), (.23, .315), (.23, .33), (.215, .338), (0, .338)], M["polish"], mag, n=64)
 sp = spring("spr", .205, .013, -.258, 4, M["polish"], C, (0, 0, .598))
 lev = emp("lev", (0, .55, .13), C); edged(box("lv", (.13, 2.15, .05), GD[0], lev, (0, -1.02, 0), bev=0), .012, GD); edged(box("sw", (.46, .14, .20), WH[0], lev, (0, -2.10, .02), bev=0), .035, WH)

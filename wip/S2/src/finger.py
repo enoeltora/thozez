@@ -37,7 +37,7 @@ def fmat(name,c="#C98A66",dk="#5C2A1E"):
     pulp=t.math("MULTIPLY",t.srange(sp.outputs[1],.3,-1.2),t.srange(sp.outputs[2],4.6,2.6)); base=t.mix(t.math("MULTIPLY",pulp,.6),lin(c),lin("#E3A184")); f=t.math("ADD",t.math("MULTIPLY",t.math("MULTIPLY",A.outputs["Fac"],W.outputs[0]),.55),t.math("MULTIPLY",C.outputs["Fac"],.45)); t.l.new(t.mix(f,base,lin(dk)),b.inputs["Base Color"])
     nz=t.n("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value=.9; t.l.new(tc.outputs["Object"],nz.inputs["Vector"])
     dx=t.math("MULTIPLY",sp.outputs[0],1.15); dz=t.math("MULTIPLY",t.math("SUBTRACT",sp.outputs[2],1.9),.8); d=t.math("ADD",t.math("SQRT",t.math("ADD",t.math("MULTIPLY",dx,dx),t.math("MULTIPLY",dz,dz))),t.math("MULTIPLY",nz.outputs["Fac"],1.1))
-    bp=t.n("ShaderNodeBump"); bp.inputs["Distance"].default_value=.03; t.l.new(t.math("MULTIPLY",pulp,.18),bp.inputs["Strength"]); t.l.new(t.math("SINE",t.math("MULTIPLY",d,48.)),bp.inputs["Height"]); t.l.new(bp.outputs[0],b.inputs["Normal"]); return M,W
+    bp=t.n("ShaderNodeBump"); bp.inputs["Distance"].default_value=.03; t.l.new(t.math("MULTIPLY",pulp,.12),bp.inputs["Strength"]); t.l.new(t.math("SINE",t.math("MULTIPLY",d,30.)),bp.inputs["Height"]); t.l.new(bp.outputs[0],b.inputs["Normal"]); return M,W
 mNAIL=mat("nail","#F3C9BC",.12,0,1,.05)
 def finger(name,seed=1,parent=None,loc=(0,0,0),nt=256,L=10.,cz=0.):
     p0,p1,g,cr,z,th,n=fgrid(seed,L,nt=nt); N=len(z); M,W=fmat("mf"+name); o=pyd("fg"+name,p0.reshape(-1,3).tolist(),gfaces(N,nt),M,parent,loc)

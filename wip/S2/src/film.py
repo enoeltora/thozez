@@ -10,8 +10,9 @@ def lab(name,s,loc,a,b,to,m,h=.2):
 A=empty("A"); WL=4.7
 FA=finger("A",3,A,nt=320)
 wb=cube("wbx",(16,.01,7.4),mWA,A,(0,-2.6,WL-4.3+.6),0); wsf=pyd("wsf",[(-8,-2.6,0),(8,-2.6,0),(8,3.4,0),(-8,3.4,0)],[(0,1,2,3)],mWS,A,(0,0,WL)); cube("wln",(16,.05,.05),mWG,A,(0,-2.62,WL),0)
-cube("flr",(16,6,.5),mRED,A,(0,.4,-2.35),.08); cube("flr2",(16,6.1,.12),mCHR,A,(0,.38,-2.02),.04)
-RNG=[(torus(f"rg{i}",1,.022,mWG,A,(0,0,WL+.03)),i) for i in range(4)]
+cube('flr',(16,6,.5),mRED,A,(0,.4,-2.2),.08)
+mRG=mat("rgm","#FFFFFF",.4,e=2.0); mRG.shadow_method="NONE"
+RNG=[(torus(f"rg{i}",1,.022,mRG,A,(0,0,WL+.03)),i) for i in range(4)]
 DRO=[]
 for i in range(56): a=rg.random()*6.28; DRO.append((sphere(f"dr{i}",rg.uniform(.04,.15),mDRP,A,seg=12),a,rg.uniform(1.0,3.2),rg.uniform(4,9.5),rg.uniform(1.5,1.9)))
 BUB=[]
@@ -29,7 +30,7 @@ for k,x in enumerate((-2.0,2.0)):
         for j in range(7):
             for z0,s in ((8.0,1),(9.5,-1)): a=j*.9; lathe("fry",[(0,0),(.035,0),(.03,.35+.1*(j%3)),(0,.4+.1*(j%3))],mCHR,e,(.13*math.cos(a),.13*math.sin(a),z0),(s*.35*math.sin(a)+(0 if s>0 else math.pi),.35*math.cos(a),0),n=8)
     for j in range(4): PUL.append((torus(f"pu{k}{j}",.30,.12,mWG if k==0 else mRED,e,n=32),k,j))
-fw('t1','SARAF SEHAT',.27,mRED,(BX-2.0,-1.9,-1.95),4.6,7.3,depth=.05); fw('t2','SARAF RUSAK',.27,mINK,(BX+2.0,-1.9,-1.95),5.2,7.3,depth=.05)
+fw('t1','SARAF SEHAT',.235,mRED,(BX-1.9,-1.9,-1.95),4.6,7.3,depth=.05); fw('t2','SARAF RUSAK',.235,mINK,(BX+1.9,-1.9,-1.95),5.2,7.3,depth=.05)
 # ---------- C: cutaway ----------
 C=empty("C",(CX,0,0)); sm=lambda x,a,b:(lambda u:u*u*(3-2*u))(np.clip((x-a)/(b-a),0,1))
 def outline(L=8.5,M=520):
@@ -98,7 +99,7 @@ for i,(x,y,mt) in enumerate(((-2.1,.4,mINK),(2.0,.7,mCHR),(1.9,-1.1,mRED),(-1.75
 MB=sphere("MB",.95,mRED,D); torus("mbb",.93,.05,mCHR,MB,rot=(math.pi/2-.3,.3,0)); FD=[]
 for k,s in enumerate((1,-1)):
     e=empty(f"pg{k}",(0,0,0),G); e2=empty(f"pr{k}",(0,0,0),e,(0,0,s*math.pi/2)); e2.scale=(SC,)*3; F=finger(f"D{k}",21+k,e2,(0,1.50,-1.75),nt=200); lathe(f"sl{k}",[(1.7,7.5),(1.95,7.7),(2.2,16)],mRED,F[0]); FD.append((F,e,s))
-DD=[(sphere(f"dd{i}",rg.uniform(.05,.12),mDRP,D,seg=12),rg.uniform(-1.3,1.3),rg.random(),rg.uniform(-.9,.2)) for i in range(26)]; DR2=[(torus(f"r2{i}",1,.02,mWG,D,(0,0,-.31)),i) for i in range(3)]
+DD=[(sphere(f"dd{i}",rg.uniform(.05,.12),mDRP,D,seg=12),rg.uniform(-1.3,1.3),rg.random(),rg.uniform(-.9,.2)) for i in range(26)]; DR2=[(torus(f"r2{i}",1,.02,mRG,D,(0,0,-.31)),i) for i in range(3)]
 fw("licin","LICIN!",.58,mRED,(DX,-1.6,3.0),20.05,21.2,depth=.16)
 # ---------- world, light ----------
 exec(open(P+"world.py").read())
@@ -179,6 +180,6 @@ def hide(o,rngs):
         for q in [o]+list(o.children_recursive): q.hide_render=h; q.keyframe_insert("hide_render",frame=round(t*FPS) if t>=0 else -1)
 hide(A,[(-2,4.6),(24.7,99)]); hide(B,[(3.7,8.0)]); hide(C,[(7.2,18.7)]); hide(D,[(17.85,25.6)])
 e=sc.eevee; sc.render.engine="BLENDER_EEVEE"; sc.render.resolution_x,sc.render.resolution_y=1080,1920; sc.render.fps=FPS; sc.frame_start,sc.frame_end=0,NF-1
-e.taa_render_samples=12; e.use_gtao=True; e.gtao_distance=.5; e.gtao_factor=1.2; e.use_soft_shadows=True; e.shadow_cascade_size="2048"; e.use_motion_blur=True; e.motion_blur_shutter=.5; e.motion_blur_steps=1; e.motion_blur_max=40; e.use_bloom=True; e.bloom_intensity=.045; e.bloom_threshold=.95; e.bloom_radius=5.5
+e.taa_render_samples=12; e.use_gtao=False; e.gtao_distance=.5; e.gtao_factor=1.2; e.use_soft_shadows=False; e.shadow_cascade_size="1024"; e.use_motion_blur=True; e.motion_blur_shutter=.5; e.motion_blur_steps=1; e.motion_blur_max=40; e.use_bloom=True; e.bloom_intensity=.045; e.bloom_threshold=.95; e.bloom_radius=5.5
 sc.view_settings.view_transform="Standard"; sc.render.image_settings.file_format="JPEG"; sc.render.image_settings.quality=96; sc.render.use_persistent_data=True
 bpy.ops.file.pack_all(); bpy.ops.wm.save_as_mainfile(filepath=P+"film.blend"); print("SAVED",len(bpy.data.objects))

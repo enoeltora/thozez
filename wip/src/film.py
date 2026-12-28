@@ -1,7 +1,7 @@
 exec(open("/home/claude/lift/base.py").read())
 eout=lambda x:1-(1-clamp(x))**3
 src=open("/home/claude/thozez/kit/indo-diorama-shorts/scripts/world_film/ex31_nyamuk/film.py").read(); exec(src[src.index("class MB_"):src.index("def build(hi")])   # MB_ + crv
-mSTL=mat("stl","#B9BDC6",.24,1.,0,.10); mDRK=mat("drk","#3A3840",.3,.9,.2,.02); mWAL=mat("wal","#C9CCD3",.33,.75,.1,.12); mBLU=mat("ruk","#1C1015",.4,.3,.2,.05); mSKN=mat("skn","#F6E9E2",.3,0,.5,.10); mLIT=mat("lit","#FFFFFF",.4,e=1.7); mSPK=mat("spk","#FFB45A",.4,e=5.); mDOOR=mat("door","#F7F5F2",.35,0,.3,.05); mROP=mat("rop","#CFD3DB",.22,1.,0,.22)
+mSTL=mat("stl","#B9BDC6",.24,1.,0,.10); mDRK=mat("drk","#3A3840",.3,.9,.2,.02); mWAL=mat("wal","#C9CCD3",.33,.75,.1,.12); mBLU=mat("ruk","#1C1015",.4,.3,.2,.05); mSKN=mat("skn","#F6E9E2",.3,0,.5,.10); mLIT=mat("lit","#FFFFFF",.4,e=1.7); mSPK=mat("spk","#FFB45A",.4,e=5.); mDOOR=mat("door","#231C24",.30,0,.6,.02); mFLO=mat("flo","#C9CBD2",.45,0,.2,.0); mROP=mat("rop","#CFD3DB",.22,1.,0,.22)
 RX,GX,GY,GZ=3.0,-4.6,-.55,17.0; DW=26.
 def prism(name,pts,y0,y1,m,parent=None,loc=(0,0,0),bev=.04):
     n=len(pts); a=sum(pts[i][0]*pts[(i+1)%n][1]-pts[(i+1)%n][0]*pts[i][1] for i in range(n)); pts=pts if a>0 else pts[::-1]
@@ -118,7 +118,7 @@ cube("jbr",(1.9,.22,.34),mDRK,GV,(-1.9,.42,JZ),.05); tubeo("jpt",[(-1.0,.45,JZ),
 for d in (-1,1): e=empty(f"jw{d}",(-1.9,0,JZ),GV); cube(f"jb{d}",(.46,.62,.78),mRED,e,(d*.23,0,0),.06); [cube(f"jt{d}{q}",(.05,.5,.07),mINK,e,(d*.0,0,-.27+.18*q),0) for q in range(4)]; tubeo(f"ja{d}",[(d*.46,0,0),(d*.80,0,0)],.09,mCHR,e); JAW.append((e,d))
 LV=empty("lv",(-2.75,-.52,-.55),GV); tubeo("lvo",[(0,0,.85),(0,0,-1.2)],[.10,.08],mSIL,LV); sphere("lvs",.17,mRED,LV,(0,0,.85),24); sphere("lvc",.14,mCHR,LV,(0,0,0),24); tubeo("lvp",[(0,.05,0),(0,.95,0)],.07,mDRK,LV); cube("lvb",(1.0,.16,.2),mDRK,GV,(-2.35,.42,-.55),.03)
 # ---------- door + wedge ----------
-DR=empty("dr",(DW,0,0)); cube("fl_",(30,14,.4),mWHT,DR,(0,3,-.2),0); DO=empty("do",(0,0,0),DR)
+DR=empty("dr",(DW,0,0)); cube("fl_",(30,14,.4),mFLO,DR,(0,3,-.2),0); DO=empty("do",(0,0,0),DR)
 prism("dw",[(0,.02),(3.4,.02),(3.4,1.10),(3.25,1.16),(0,.10)],-.62,.62,mRED,DR,bev=.05); WD=col.objects["dw"]
 for i in range(5): cube(f"gv{i}",(.09,1.1,.05),mINK,DR,(1.75+.32*i,0,.60+.32*.327*i+.03),0,(0,-.317,0))
 cube("dor",(.46,4.6,9),mDOOR,DO,(-.23,1.35,4.93),.05); cube("dop",(.06,3.4,2.6),mWAL,DO,(.02,1.35,2.6),.03); cube("dop2",(.06,3.4,3.4),mWAL,DO,(.02,1.35,6.3),.03); lathe("knb",[(0,0),(.12,0),(.12,.35),(.30,.42),(.34,.55),(.28,.70),(0,.74)],mCHR,DO,(0,-.55,4.45),(0,math.pi/2,0),40); cube("dre",(.48,.05,9),mSIL,DO,(-.23,-.97,4.93),.01)
@@ -134,9 +134,9 @@ W=[]
 def fw(name,s,h,m,loc,a,b,**k): e=text(name,s,h,m,None,loc,**k); W.append((e,a,b)); return e
 def lab(name,s,loc,a,b,to,m,h=.2):
     e=text(name,s,h,m,None,loc,depth=.03); W.append((e,a,b)); d=Vector(to)-Vector(loc); p0=Vector((0,0,-h*.9 if d.z<0 else h*.9)); v=d-p0; o=lathe("ln"+name,[(0,0),(.018,0),(.018,v.length),(0,v.length)],m,e,p0,n=10); o.rotation_mode="QUATERNION"; o.rotation_quaternion=v.to_track_quat("Z","Y"); sphere("dt"+name,.06,mRED,e,v+p0,16)
-lab("lp","PEMBERAT",(-1.55,-1.7,19.75),9.0,11.3,(-2.35,-1.3,18.05),mWHT,.27); lab("lt","TALI PENGAMAN",(-3.05,-1.9,13.15),11.75,13.5,(-4.55,-.75,14.0),mWHT,.27)
-lab("lr","TUAS REM",(-2.35,-1.9,-4.0),16.35,18.2,(-2.0,-.70,-2.5),mWHT,.27); lab("lb","BAJI",(-1.55,-1.9,-3.9),18.4,20.9,(-2.55,-.45,-2.1),mWHT,.27); lab("ll","REL",(-1.75,-1.9,.55),19.45,20.9,(-2.95,-.35,.05),mWHT,.27)
-fw("t48","4-8 TALI",.72,mSIL,(0,-3.0,-1.3),30.55,32.85,depth=.16)
+lab("lp","PEMBERAT",(-2.5,-1.7,19.7),9.0,11.3,(-2.6,-1.3,18.1),mWHT,.27); lab("lt","TALI PENGAMAN",(-3.05,-1.9,13.15),11.75,13.5,(-4.55,-.75,14.0),mWHT,.27)
+lab("lr","TUAS REM",(-2.35,-1.9,-4.0),16.35,18.2,(-2.0,-.70,-2.5),mWHT,.27); lab("lb","BAJI",(-2.35,-1.9,-3.9),18.4,20.9,(-2.55,-.45,-2.1),mWHT,.27); lab("ll","REL",(-3.85,-1.9,.75),19.45,20.9,(-3.05,-.35,.1),mWHT,.27)
+fw("t48","4-8 TALI",.80,mWHT,(0,-3.4,-1.45),30.55,32.85,depth=.16)
 exec(open(P+"world.py").read())
 BG=[(0,"#A8141F","#0A0608"),(4.2,"#A8141F","#0A0608"),(5.0,"#7A0F19","#080507"),(13.6,"#7A0F19","#080507"),(14.4,"#6A0E18","#080507"),(20.7,"#6A0E18","#080507"),(21.35,"#FFFFFF","#C4C7CF"),(24.85,"#FFFFFF","#C4C7CF"),(25.6,"#A8141F","#0A0608"),(TOTAL,"#A8141F","#0A0608")]
 for t,a,b in BG:
@@ -145,11 +145,11 @@ def light(n,typ,loc,e,size,c=(1,1,1)):
     d=bpy.data.lights.new(n,typ); d.energy=e; d.color=c; d.angle=size; o=bpy.data.objects.new(n,d); col.objects.link(o); o.location=loc; o.rotation_euler=(-Vector(loc)).to_track_quat("-Z","Y").to_euler(); return o
 light("key","SUN",(-4,-9,7),1.8,math.radians(6)).data.use_shadow=True; light("rim","SUN",(6,8,5),1.9,.1,(1,.72,.72)).data.use_shadow=False; light("fill","SUN",(7,-6,1),.6,.1).data.use_shadow=False
 g_=lambda x,y,z:(-3.05+x,y,16.1+z); d_=lambda x,y,z:(DW+x,y,z)
-CAM=[(0,(1.6,-16.6,6.6),(0,0,3.9),40),(1.6,(.2,-15.2,5.2),(0,0,3.8),40),(3.0,(-1.0,-13.2,3.6),(0,0,3.3),40),(4.1,(-1.2,-12.6,3.6),(0,0,3.5),40),
-(5.1,g_(2.6,-13.4,.6),g_(.1,0,.1),40),(7.4,g_(1.0,-12.6,.2),g_(.1,0,.1),40),(9.4,g_(-.6,-11.2,.5),g_(.2,0,.35),40),(11.6,g_(-1.0,-11.0,.2),g_(.0,0,0),40),(13.4,g_(-1.5,-10.2,-1.0),g_(-.4,0,-.9),40),
+CAM=[(0,(1.4,-14.6,6.0),(0,0,3.75),40),(1.6,(.2,-14.0,4.8),(0,0,3.6),40),(3.0,(-1.0,-13.2,3.6),(0,0,3.3),40),(4.1,(-1.2,-12.6,3.6),(0,0,3.5),40),
+(5.1,g_(2.6,-13.4,.6),g_(.1,0,.1),40),(7.4,g_(1.2,-13.4,.2),g_(.35,0,.1),40),(9.4,g_(.2,-12.8,.5),g_(.45,0,.3),40),(11.6,g_(-.2,-12.8,.2),g_(.4,0,0),40),(13.4,g_(-.8,-11.6,-1.0),g_(0,0,-.8),40),
 (14.5,(-1.6,-12.2,-.8),(-3.0,0,-1.5),40),(16.4,(-2.3,-11.0,-1.2),(-3.05,0,-1.7),40),(19.0,(-3.4,-9.8,-1.6),(-3.0,0,-1.75),40),(20.6,(-4.0,-10.4,-1.2),(-3.0,0,-1.55),40),
 (21.6,d_(6.4,-10.8,2.6),d_(1.0,0,1.9),40),(23.2,d_(5.4,-10.2,2.1),d_(1.0,0,1.7),40),(24.7,d_(4.4,-9.6,1.7),d_(1.0,0,1.5),40),
-(25.9,(1.8,-17.2,3.2),(0,0,2.5),40),(28.0,(.4,-17.2,3.6),(0,0,2.5),40),(29.6,(-1.0,-17.6,4.6),(0,0,3.2),40),(32.6,(-.4,-18.4,5.6),(0,0,3.7),40),(TOTAL,(1.6,-16.6,6.6),(0,0,3.9),40)]
+(25.9,(1.8,-17.2,3.2),(0,0,2.5),40),(28.0,(.4,-17.2,3.6),(0,0,2.5),40),(29.6,(-1.0,-17.6,4.6),(0,0,3.2),40),(32.6,(-.4,-18.4,5.6),(0,0,3.7),40),(TOTAL,(1.4,-14.6,6.0),(0,0,3.75),40)]
 exec(open(P+"camk.py").read())
 kf=lambda o,p,f:o.keyframe_insert(p,frame=f)
 def show(o,s,f): s=max(s,1e-4); o.scale=(s,s,s); kf(o,"scale",f)
@@ -169,8 +169,7 @@ def sc_(t): return S[int(clamp(t*120,0,len(S)-1))]
 endoff=(0-sc_(TOTAL))%3
 def scr(t):
     s=sc_(t)
-    if t<9: return s-30
-    if t<23: return s-sc_(9)
+    if t<23: return s-30
     return s-sc_(23)+((-30-(sc_(TOTAL)-sc_(23)))%3)-30
 def spin(t):   # wheel speed rad/s
     if t<4.0 or t>13.6: return 0
@@ -206,7 +205,7 @@ for f in range(-1,NF+1):
         dn=ss((t-30.15-.10*i)/.45); up=ss((t-32.85-.04*abs(i-3))/.5) if i!=3 else ss((t-TOTAL+.6)/.35); o.location=(HX[i],0,5.7+26*(1-dn)+26*up); kf(o,"location",f)
     for i,o in enumerate(RED_): u=ss((t-28.0)/.9)*(1-ss((t-30.0)/.35)); o.scale=(1 if u>0 else 1e-4,1 if u>0 else 1e-4,max(1e-4,24*u)); kf(o,"scale",f)
     # passenger: floats in free fall, stands after the stop
-    fl=1 if t<14 else (0 if t<TOTAL-.5 else ss((t-TOTAL+.5)/.5)); ph=2*math.pi*t/TOTAL
+    fl=1-ss((t-19.45)/.3) if t<21 else (0 if t<TOTAL-.5 else ss((t-TOTAL+.5)/.5)); ph=2*math.pi*t/TOTAL
     DL.location=(.10*math.sin(ph*9)*fl,-.25,fl*(.62+.16*math.sin(ph*11))); DL.rotation_euler=(-.10*fl,fl*(.13*math.sin(ph*10+.6)),fl*.25*math.sin(ph*6)+(1-fl)*0); kf(DL,"location",f); kf(DL,"rotation_euler",f)
     cheer=ss((t-26.0)/.5)*(1-ss((t-29.2)/.6))
     for e,sd in ARM: e.rotation_euler=(-.15*fl,-sd*(fl*(2.25+.45*math.sin(ph*24+sd))+(1-fl)*(.12+.02*math.sin(t*2)+(cheer*2.2 if sd>0 else 0)+(.25*math.sin(t*9)*cheer if sd>0 else 0))),0); kf(e,"rotation_euler",f)

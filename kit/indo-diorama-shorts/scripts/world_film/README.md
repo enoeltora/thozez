@@ -1,5 +1,20 @@
 # world_film: the DEFAULT style (person, Dec 24-25, 2026). Example: #29 "Kamu diam? Salah." (44.4 s)
 
+## HERO MACHINE QUALITY: the modelling standard for EVERY video (person, Dec 28 23:50: "the 3d modeling quality, color, style, make sure you improve")
+From the references of that night: @machinesnextdoor impact wrench (6.5M views, 19 s), foldable-phone hinge (2.2M, 24 s), @nucleus.dispatch truck built piece by piece (27 s), @4rchive.md helicopter. Tools: `mech.py` (exec look.py, motion.py, mech.py). Working example: `ex_cooker/` (cooker.py = model, demo.py = assembly, dark stage, click; r.py = stills and frames). Principles only, never their scenes, words or logos.
+1. ONE REAL OBJECT, MODELLED WITH ITS INSIDES. At least 25 separate parts: shell with thickness, bolts, springs, seams, handles, coils. `cutturn()` makes a true cutaway with solid cut faces; `grains()` fills rice, coins, sand. Look up photos and diagrams first; the mechanism must be right. Animals and body parts get the same care: joints, layers, hair, wet highlights.
+2. PAINT, NOT PLASTIC. `paint()` gives face + bright worn edge + cut colour; `edged()` puts the edge colour on every bevel. That thin light outline is what makes the reference look drawn and expensive. No flat single-colour primitives in a hero shot.
+3. COLOUR = MEANING. Red, black, white, silver lead. One part, one colour, for the whole video (cooker: magnet RED, ferrite GOLD), and the caption word uses the same colour. Extra colours only on parts that need them.
+4. TWO STAGES, ONE CAMERA. `stage(dark=[(t0, t1, .035)])`: bright photo studio for the whole object, then the room goes black while the machine stays lit, and the camera pushes into the mechanism. At the end pull back to the real object working.
+5. ASSEMBLY OPENING. `assemble()`: parts fly in with motion blur and snap into place, one every .3-.45 s, each with a soft click. Great for the first 3 s of "Cara Kerja" videos. The first part must already be moving on frame 0.
+6. SAY IT WITH SLOW MOTION. Normal speed -> slow motion of one cycle -> full speed again. A tiny true readout (hits per second, degrees) may show the speed.
+7. SOUND FROM THE MACHINE. Every contact has its own soft mechanical sound locked to the frame (click, tick, spring); the rhythm of the machine carries the video under the voice.
+8. TOP TITLE: small white line + one big coloured word (3-5 words in all), then short captions of 3-5 words. Tiny part labels with a thin line.
+9. END = FRAME 0, so it loops. Aim for 19-26 s. One mechanism per video.
+10. One small question the video leaves open brings comments ("how does it come back?"), and that answer is the next part.
+TEST: 3 stills at 40% (whole object, close-up, the moment it acts). Compare them with ex_cooker. If the model looks simpler than the cooker, add parts before rendering.
+CRASH "Illegal instruction" in EEVEE = stale shader cache from another CPU: move ~/.cache/mesa_shader_cache* away and run again.
+
 ## TURN VIEWS INTO FOLLOWERS (Dec 28 finding; applies to EVERY video from Dec 29)
 29 posts gave about 61,000 views on the three platforms but only 16 followers. Not one TikTok or Instagram caption had asked for a follow, and the world films ended without a reason to come back. All 7 follows that TikTok credits to a video came from SERIES videos (nyamuk 5, mata 2). So:
 1. SERIES FIRST. At least 2 of the day's 3 videos are a numbered part of a running series: "Nyamuk", "Matamu / Tubuhmu", "Cara Kerja" (machines). The third may be a free topic that could start a new series. A small, clean "PART N" label shows in the first 2 s.

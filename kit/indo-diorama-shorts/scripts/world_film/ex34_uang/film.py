@@ -119,7 +119,7 @@ def rad(t): return RS-1.02*ss((t-13.8)/.8)*(1-ss((t-23.9)/.8))      # everybody 
 for f in FR:
     t=f/FPS; tl=t if t<12 else t-T
     c,g_,ln=camk(t); key(cam,"location",c); key(cam,"rotation_quaternion",(g_-c).to_track_quat("-Z","Y"))
-    r=rad(t); tray=ss((t-16.65)/.75)*(1-ss((t-23.95)/.6)); tz=.2+(TZ-.2)*tray; key(TRAY,"location",(0,0,tz-.06)); S(TRAY,1 if tray>.01 else 0)
+    r=rad(t); tray=ss((t-16.65)/.75)*(1-ss((t-23.95)/.6)); tz=.2+(TZ-.2)*tray; key(TRAY,"location",(0,0,tz-.06)); S(TRAY,ss((tz-1.9)/1.6))
     fp=[]
     for i,o in enumerate(FIG):
         a=ANG[i]; z=0; sq=0; lean=0

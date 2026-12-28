@@ -19,7 +19,7 @@ def M(n,col,rough=.5,metal=0.,coat=0.,trans=0.,sss=0.,emit=0.,bump=None,smudge=0
     if sss: I["Subsurface Weight"].default_value=sss; I["Subsurface Radius"].default_value=(.2,.08,.05); I["Subsurface Scale"].default_value=.2
     if trans: I["Transmission Weight"].default_value=trans; m.use_screen_refraction=True; I["IOR"].default_value=1.3
     if alpha is not None: # thin clear shell: strong at the rim, clear in the middle
-        lw=N("ShaderNodeLayerWeight"); lw.inputs[0].default_value=.35; mr=N("ShaderNodeMapRange"); mr.inputs[3].default_value=alpha; mr.inputs[4].default_value=.75; L(lw.outputs["Facing"],mr.inputs[0]); L(mr.outputs[0],I["Alpha"]); m.blend_method="BLEND"; m.shadow_method="NONE"; m.show_transparent_back=False
+        lw=N("ShaderNodeLayerWeight"); lw.inputs[0].default_value=.35; mr=N("ShaderNodeMapRange"); mr.inputs[3].default_value=alpha; mr.inputs[4].default_value=.55; L(lw.outputs["Facing"],mr.inputs[0]); L(mr.outputs[0],I["Alpha"]); m.blend_method="BLEND"; m.shadow_method="NONE"; m.show_transparent_back=False
     if smudge: # uneven polish, breaks the perfect CG look
         no=N("ShaderNodeTexNoise"); no.inputs["Scale"].default_value=6; no.inputs["Detail"].default_value=6; mr=N("ShaderNodeMapRange"); mr.inputs[1].default_value=.35; mr.inputs[2].default_value=.7; mr.inputs[3].default_value=max(.02,rough-smudge); mr.inputs[4].default_value=rough+smudge; L(tc.outputs["Object"],no.inputs[0]); L(no.outputs[0],mr.inputs[0]); L(mr.outputs[0],I["Roughness"])
     if edge: # rim darkening: deep colour at the sides like real lacquer

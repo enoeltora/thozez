@@ -67,7 +67,7 @@ def cmask(txt, serif, s):
     return _CM[k]
 def ctext(img, txt, serif, s, x, y, a, blur=0, dy=0, dark=False):
     m, ox, oy, _ = cmask(txt, serif, s)
-    if not dark: sh = m.filter(ImageFilter.GaussianBlur(9)); img.paste((20, 2, 3), (int(x + ox), int(y + oy + dy + 3)), mul(sh, 0.75 * a))
+    if not dark: sh = m.filter(ImageFilter.GaussianBlur(4)); s2 = m.filter(ImageFilter.GaussianBlur(14)); img.paste((40, 2, 5), (int(x + ox), int(y + oy + dy + 2)), mul(s2, 0.95 * a)); img.paste((40, 2, 5), (int(x + ox), int(y + oy + dy + 2)), mul(sh, 0.8 * a))
     if blur > 0.4: m = m.filter(ImageFilter.GaussianBlur(blur))
     img.paste((70, 4, 9) if dark else (252, 248, 245), (int(x + ox), int(y + oy + dy)), mul(m, a))
 CH = []; cur = []
@@ -79,7 +79,7 @@ _DK = {}
 def is_dark(k, a0, a1, cy):
     """dark text when the picture behind the caption is bright"""
     if k not in _DK:
-        try: b = np.asarray(Image.open(f"{FR}/f_{int((a0 * 0.4 + a1 * 0.6) * FPS):05d}.png").convert("L").resize((108, 192)))[int(cy / 10) - 7:int(cy / 10) + 3, 26:82]; _DK[k] = b.mean() > 150
+        try: b = np.asarray(Image.open(f"{FR}/f_{int((a0 * 0.4 + a1 * 0.6) * FPS):05d}.png").convert("L").resize((108, 192)))[int(cy / 10) - 7:int(cy / 10) + 3, 26:82]; _DK[k] = np.percentile(b, 12) > 165
         except Exception: _DK[k] = False
     return _DK[k]
 def caption(img, t, CY=1500, S=60):

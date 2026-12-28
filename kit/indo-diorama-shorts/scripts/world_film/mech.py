@@ -19,22 +19,24 @@ def cutturn(name, prof, mats, parent=None, loc=(0, 0, 0), rot=(0, 0, 0), keep=(-
     me = bpy.data.meshes.new(name); me.from_pydata(vs, [], fs); o = _add(name, me, mats[0], parent, loc, rot, 32); me.materials.clear(); [me.materials.append(x) for x in mats]
     for p, x in zip(me.polygons, mi): p.material_index = x; p.use_smooth = x != 2
     import bmesh; b = bmesh.new(); b.from_mesh(me); bmesh.ops.recalc_face_normals(b, faces=b.faces); b.to_mesh(me); b.free(); return o
-def assemble(items, fps=30, d=.42, far=5.5, seed=3):
-    """items = [(object, t_land, direction or None)]: the part flies in fast (motion blur), overshoots a little and snaps. Every landing is a sound cue; returns the times."""
+def assemble(items, fps=30, d=.72, far=5.0, seed=3, start=True):
+    """items = [(object, t_land, direction or None)]: each part glides in on a minimum-jerk curve and settles with a small soft overshoot (never a dead stop).
+    Overlap the parts: land one every .3-.4 s while the next is already flying. Returns the landing times for the sound: use sfx_assemble(times)."""
     g = random.Random(seed); out = []
     for o, t, v in items:
-        v = Vector(v or (g.uniform(-1, 1), g.uniform(-.6, .4), 1.1)).normalized(); L = o.location.copy(); R = o.rotation_euler.copy(); w = [g.uniform(-1.1, 1.1) for _ in range(3)]
-        for f in range(int((t - d) * fps) - 1, int((t + .24) * fps) + 1):
-            u = min(1, max(0, (f / fps - (t - d)) / d)); e = 1 - u ** 1.7 if u < 1 else 0; s = max(0, f / fps - t); r = -.035 * math.sin(s * 26) * math.exp(-s * 15) if u >= 1 else 0
-            o.location = L + v * (far * e + r); o.rotation_euler = [a + b * e for a, b in zip(R, w)]; o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_euler", frame=f)
-        for q in [x for x in family(o)]:
-            for f, h in ((0, True), (int((t - d) * fps), False)): q.hide_render = h; q.keyframe_insert("hide_render", frame=f)
+        v = Vector(v or (g.uniform(-.8, .8), g.uniform(-.5, .3), 1.1)).normalized(); L = o.location.copy(); R = o.rotation_euler.copy(); w = [g.uniform(-.7, .7) for _ in range(3)]; a = t - d
+        for f in range(max(0, int(a * fps) - 1), int((t + .6) * fps) + 1):
+            x = f / fps; u = (x - a) / d; e = 1 - minjerk(max(0, u) ** .82); s = max(0., x - (t - .10)); r = -.022 * math.sin(TAU * 2.4 * s) * math.exp(-s * 7.5) * minjerk(s / .16)
+            o.location = L + v * (far * e + r); o.rotation_euler = [p + b * e for p, b in zip(R, w)]; o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_euler", frame=f)
+        if a > 0:
+            for q in family(o):
+                for f, h in ((0, True), (int(a * fps), False)): q.hide_render = h; q.keyframe_insert("hide_render", frame=f)
         o.location = L; o.rotation_euler = R; out.append(t)
     return out
-def lift(items, t0, d=.8, up=4.2, fps=30, gap=.10):                               # exploded view: parts glide up out of frame, one after another
+def lift(items, t0, d=1.15, up=5.2, fps=30, gap=.12):                              # exploded view: parts glide up out of frame, one after another, slow start and slow stop
     for i, o in enumerate(items):
-        L = o.location.copy()
-        for f in range(int((t0 + i * gap) * fps), int((t0 + i * gap + d) * fps) + 1): u = (f / fps - t0 - i * gap) / d; o.location = L + Vector((0, 0, up * u ** 3)); o.keyframe_insert("location", frame=f)
+        L = o.location.copy(); a = t0 + i * gap
+        for f in range(int(a * fps), int((a + d) * fps) + 2): o.location = L + Vector((0, 0, up * minjerk((f / fps - a) / d))); o.keyframe_insert("location", frame=f)
 def stage(floor="#1D1E2B", dark=(), fps=30, warm=(1., .93, .86), key=2600., night="#040409", white=False, amb=.5):
     """curved photo studio. dark = [(t0, t1, level)]: the light fades between t0 and t1 (white world -> black X-ray world) with red and cool rims staying on."""
     sc = bpy.context.scene; w = bpy.data.worlds.new("st"); sc.world = w; w.use_nodes = True; w.node_tree.nodes.clear(); t = N(w.node_tree); g = t.n("ShaderNodeTexCoord").outputs["Generated"]; s = t.n("ShaderNodeSeparateXYZ"); t.l.new(g, s.inputs[0]); x, y, z = s.outputs; az = t.m("DIVIDE", t.m("ARCTAN2", y, x), TAU)

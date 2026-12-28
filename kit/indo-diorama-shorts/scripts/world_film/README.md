@@ -1,5 +1,16 @@
 # world_film: the DEFAULT style (person, Dec 24-25, 2026). Example: #29 "Kamu diam? Salah." (44.4 s)
 
+## SMOOTH MOTION + SMOOTH SOUND (person, Dec 29 02:03: "make sure the motions are smooth also with the sfx smooth"). Measured rules, for every video.
+MOTION
+- Camera: only `path_cam()` (now one continuous curve: it never slows to zero at a key, never shakes). 3-6 keys per video, at least .8 s apart except a whip (.45-.6 s). A hit gets at most `shake=[(t, .03)]`, a slow soft nudge.
+- Objects: `minjerk(u)` for travel, `spring_to(t, hz, z)` for anything that snaps or drops, `assemble()` / `lift()` for parts. Never a plain linear or u**3 move that stops dead, never a sine faster than about 4 Hz (at 30 fps it flickers).
+- Something always drifts slowly: no fully frozen picture, no two fast moves at once. Keep motion blur on.
+- TEST before the full render: `blender -b scene.blend -P smooth_check.py -- <names of the main moving objects>`. PASS: camera amax < 15, camera jerk < 300, camera aim jerk < 4000, parts jerk < 1500 (before the fix: 72, 3,222, 53,159 and 16,006).
+SOUND
+- Sound follows the motion: a whoosh is longest and softest, with its peak where the object is FASTEST, and `land` (felt thud + quiet wooden note in key) when it settles. `from sound import sfx_assemble` makes both from the times that `assemble()` returns.
+- Every effect fades in (8 ms or more) and out; nothing above about 5 kHz; `FX_DB = -5.0` in cues.py; no more than one effect every .3 s; the voice always leads.
+- Clips without narration: `python3 sound.py cues.py none out.wav`. NEVER pass a silent wav as the voice: it was boosted into loud hiss (Dec 28-29 test clips). CHECK the final mix: energy above 3 kHz should be at least 10 dB under the whole mix.
+
 ## COLOUR STANDARD (person, Dec 29 00:00: "take a look the colors on the references, study it, improve it"). Overrides older colour and light notes.
 Measured on their frames against ours. The reference machine hits: median brightness (L, 0-100) 3-16, darkest 5% at 0-2, highlights 61-81, strong colour on only 7-22% of the picture, warm against cool. Ours before: median 51-85, whites burnt at 92-99, almost one hue. That grey, pale look is why ours felt weaker.
 - NEAR-BLACK, SLIGHTLY COLD ROOM; the object is the light. `stage()` now does this by default (warm key spot, cool blue fill, red rim right, ice rim left). White studio (`white=True`) only when the topic needs it, with real blacks and deep wine reds in it, never pale grey.

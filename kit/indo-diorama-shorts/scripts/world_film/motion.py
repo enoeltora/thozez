@@ -73,14 +73,29 @@ def draw_solid(root, f0, wire_d=.5, hold=.25, solid_d=.35, thick=.010, fps=30, c
     def ky(v, seq):
         for fr, q in seq: v.outputs[0].default_value = q; v.outputs[0].keyframe_insert("default_value", frame=fr)
     ky(v1, ((f0, z0), (f1, z1))); ky(v2, ((f2, z0), (f3, z1))); [ky(v, ((f0 - 1, z0 - 9), (f2 - 1, z0 - 9), (f2, z0), (f3, z1))) for v in vs]; return f3
-def path_cam(cam, keys, fps=30, total=None, shake=()):                                      # keys = [(t, camera, target, lens)] smooth; two keys close together = whip
-    T = [k[0] for k in keys]
+def minjerk(u): u = min(1., max(0., u)); return u * u * u * (10 - 15 * u + 6 * u * u)          # the smoothest possible start and stop
+def spring_to(t, hz=3.2, z=.62):                                                            # 0 -> 1 with weight: quick, one small soft overshoot, no buzzing
+    if t <= 0: return 0.
+    w = TAU * hz; wd = w * math.sqrt(1 - z * z); return 1 - math.exp(-z * w * t) * (math.cos(wd * t) + z * w / wd * math.sin(wd * t))
+def path_cam(cam, keys, fps=30, total=None, shake=(), soft=.11):                            # keys = [(t, camera, target, lens)]; two keys close together = whip
+    """one continuous curve through all keys (velocity never drops to zero at a key), then a Gaussian of `soft` seconds. shake = [(t, amount)]: a slow soft nudge."""
+    T = [k[0] for k in keys]; Y = [[*k[1], *k[2], k[3]] for k in keys]; n = len(T); q_ = 7; S = [[(Y[i + 1][c] - Y[i][c]) / (T[i + 1] - T[i]) for c in range(q_)] for i in range(n - 1)]; V = [[0.] * q_ for _ in range(n)]
+    for i in range(1, n - 1):
+        h0, h1 = T[i] - T[i - 1], T[i + 1] - T[i]
+        for c in range(q_):
+            a, b = S[i - 1][c], S[i][c]; V[i][c] = 0. if a * b <= 0 else 3 * (h0 + h1) / ((2 * h1 + h0) / a + (h1 + 2 * h0) / b)   # no overshoot
+    V[0] = [.6 * x for x in S[0]]; V[-1] = [.35 * x for x in S[-1]]                         # starts moving, ends still drifting: loops well
     def at(t):
-        t = clamp(t, T[0], T[-1]); i = max(j for j in range(len(T) - 1) if T[j] <= t); u = (t - T[i]) / (T[i + 1] - T[i]); e = smm(u) if T[i + 1] - T[i] < .7 else (.5 * u + .5 * sm(u)); a, b = keys[i], keys[i + 1]; return Vector(a[1]).lerp(Vector(b[1]), e), Vector(a[2]).lerp(Vector(b[2]), e), a[3] + (b[3] - a[3]) * e
-    cam.rotation_mode = "QUATERNION"; pq = None
+        if t <= T[0]: return [y + v * (t - T[0]) for y, v in zip(Y[0], V[0])]
+        if t >= T[-1]: return [y + v * (t - T[-1]) for y, v in zip(Y[-1], V[-1])]
+        i = max(j for j in range(n - 1) if T[j] <= t); h = T[i + 1] - T[i]; u = (t - T[i]) / h; a, b, c, e = 2 * u ** 3 - 3 * u * u + 1, u ** 3 - 2 * u * u + u, -2 * u ** 3 + 3 * u * u, u ** 3 - u * u
+        return [a * Y[i][k] + b * h * V[i][k] + c * Y[i + 1][k] + e * h * V[i + 1][k] for k in range(q_)]
+    W = [(o / 60, math.exp(-.5 * (o / 60 / soft) ** 2)) for o in range(-int(soft * 180), int(soft * 180) + 1)]; sw = sum(w for _, w in W); cam.rotation_mode = "QUATERNION"; pq = None
     for f in range(-1, int((total or T[-1]) * fps) + 2):
-        t = f / fps; c, g, ln = at(t)
-        for ts, am in shake: d = t - ts; c = c + Vector((math.sin(d * 61), 0, math.sin(d * 47 + 1))) * am * math.exp(-d * 9) if d > 0 else c
+        t = f / fps; P = [0.] * q_
+        for o, w in W: y = at(t + o); P = [p + w * v / sw for p, v in zip(P, y)]
+        c, g, ln = Vector(P[:3]), Vector(P[3:6]), P[6]
+        for ts, am in shake: x = t - ts; c = c + Vector((0, 0, -.6 * am)) * math.sin(TAU * 1.9 * x) * math.exp(-x * 5) * minjerk(x / .12) if x > 0 else c
         q = (g - c).to_track_quat("-Z", "Y"); q = -q if pq and q.dot(pq) < 0 else q; pq = q; kf(cam, "location", c, f); kf(cam, "rotation_quaternion", q, f); cam.data.lens = ln; cam.data.keyframe_insert("lens", frame=f)
 def linear():
     for a in bpy.data.actions:

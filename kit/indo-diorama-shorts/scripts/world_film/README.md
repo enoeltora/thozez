@@ -1,4 +1,17 @@
 # world_film: the DEFAULT style (person, Dec 24-25, 2026). Example: #29 "Kamu diam? Salah." (44.4 s)
+
+## PREMIUM MOTION: the target look for EVERY video (person, Dec 28: "i want the quality and production is like in this reference", the video on the screen of DhRyjK1Ov8K)
+Tools: `motion.py` (exec `look.py` first, then `motion.py`, with `LOOK_DIR` = this folder; font MontBold.ttf). Working example: `motion_demo.py` + `motion_demo_rend.py` (6 s, tested). Principles only: never copy its scenes, words or logos.
+1. ONE SATURATED COLOUR WORLD PER SCENE, `world(c, edge)`: deep red, black, white/silver are ours; a warm or other colour only when the object needs it. `recolour()` during a whip changes the world. 3-5 worlds per video, each about 4-7 s.
+2. THE FLOOR REACTS: glossy tiles (`Tiles`, `.hit()`) ripple when something lands. Make it wide (nx >= 110) so no edge shows. Every impact needs a cause.
+3. ONE HUGE 3D WORD rises from the floor (`letters` + `rise`), 1 word or a number, at most once per world. Near-white letters, fully inside the frame (width_max about 5.0 at 9.5 m, 40 mm), never covered by the object when it rests.
+4. WHIP CAMERA between worlds (`path_cam`: two keys about .4-.5 s apart, motion blur on), then a slow drift. No cuts. Keep the worlds about 46 m apart.
+5. DRAW, THEN SOLID (`draw_solid`): the hero object appears as white wireframe, then fills with material. Best for "how does it work" topics; then use `focus()` from look.py for the parts.
+6. STRIPED WINDOW LIGHT (`slats` + `sun`) in a warm or white world. Direct light, real shadows, bevels on everything.
+7. SMALL CAPTIONS. The picture carries the scene; the caption stays small and clean in its safe zone.
+8. SQUASH, OVERSHOOT, SETTLE on every object that moves. Nothing floats or stops dead.
+The topic still comes first: frame 0 is the concrete object in action, and each world makes one point. Keep EEVEE at 67%. If time is short, use fewer worlds, not a plainer look.
+CHECK 5 stills before the full render: word readable and uncovered, floor edge hidden, not overexposed, colours ours, no object that can be misread.
 One post a day, so spend the effort on this one. Read this file, not the older example_shots notes.
 
 LOOK: black / red #E01A2A / white worlds as the dominant project colours; silver, chrome and glass accents; other colours ONLY on objects that need them (Earth, Sun, water, sky). No laptop/monitor frame. Everything modelled, lit and animated in Blender. A chrome ball with a red band leads the camera from world to world: camera moves only, never cuts; last frame = first frame. Chunky silver/red 3D words and numbers stand in front of the hero object. All SFX soft (rounded attack, low-passed, light reverb).

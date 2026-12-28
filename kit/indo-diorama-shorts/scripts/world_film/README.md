@@ -14,6 +14,13 @@ PARTICLE MORPH (Dec 25 reference, 32K likes and 4,647 shares in 1 day; rules 29-
 - When the topic allows, let ONE particle cloud (10-50k points, instanced icospheres on a single mesh, positions blended between target shapes with a small swirl) flow from shape to shape: white/silver, red for the key group, on black. Fly the camera through it.
 - Each dot stands for something real and the count is true ("1 titik = 1.000 orang"). No fake dashboards or decorative HUD text: the show must explain the answer.
 
+REALISTIC 3D: look.py (Dec 28; person: "make it better", helicopter reference). USE IT for every machine/technology video and for metal, glass-frame or hardware props in any video. look_demo.py shows it.
+- `exec(open(".../look.py").read()); M = init()` gives MAT: steel, polish, dark, black, rubber, white, red, brass, with brushing and uneven roughness. Parts with real edges: turn, disc, plate (outline + drilled holes), box, rounded, gear, tube, spring, bolt / bolts, bearing (returns outer, inner, balls to spin), rod (link with eye ends), dial (engraved base).
+- focus({"gear": [obj]}, [("gear", t0, t1)], [root]): the part turns red and everything else fades to grey clay for that time (rule 34). Say its name in the voice at t0.
+- studio() = softboxes for the metal + dark red-black backdrop; camera(lens, fstop, focus_obj) sets the render look and depth of field (f/4 wide, f/2-2.8 for close-ups; parent focus_obj to the part being explained).
+- Detail beats size: bolts on every flange, washers, chamfers, a cable or pipe, small text plates. Nothing floating, no part cutting through another. Fill 60-75% of the frame with the machine.
+- BEFORE RENDERING, look at the first frame as a stranger would: is the object recognisable in 1 second, and could the shape be mistaken for something rude or gross? Body parts need clear cues (a finger shows its nail and joint, or the whole hand). Fix it if in doubt (happened with #33).
+
 MACHINE EXPLAINER (Dec 27 reference @4rchive.md; rules 33-38 in claude/references.md). Use for "how does this work" topics about machines and technology:
 - One real machine modelled in detail (Sculta or Blender: bolts, bearings, rods, bevels) stays on screen; the camera orbits and dives into its parts.
 - The part being explained turns RED while everything else fades to plain grey clay (animate a mix factor per material), then the metal returns.

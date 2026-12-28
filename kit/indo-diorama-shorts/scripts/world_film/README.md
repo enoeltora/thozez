@@ -1,5 +1,14 @@
 # world_film: the DEFAULT style (person, Dec 24-25, 2026). Example: #29 "Kamu diam? Salah." (44.4 s)
 
+## TURN VIEWS INTO FOLLOWERS (Dec 28 finding; applies to EVERY video from Dec 29)
+29 posts gave about 61,000 views on the three platforms but only 16 followers. Not one TikTok or Instagram caption had asked for a follow, and the world films ended without a reason to come back. All 7 follows that TikTok credits to a video came from SERIES videos (nyamuk 5, mata 2). So:
+1. SERIES FIRST. At least 2 of the day's 3 videos are a numbered part of a running series: "Nyamuk", "Matamu / Tubuhmu", "Cara Kerja" (machines). The third may be a free topic that could start a new series. A small, clean "PART N" label shows in the first 2 s.
+2. THE LAST 2-3 SECONDS GIVE A REASON TO FOLLOW, spoken by jon and shown as a caption, after the point has landed and over a teaser image of the next part: "Part 8: kenapa ... Follow biar nggak ketinggalan." One short sentence, no begging, inside the 24-28 s.
+3. KEEP THE PROMISE. Only announce a part that is written under "Next parts" in claude/growth-log.md, and make it within 2 days.
+4. CAPTION ORDER: hook line, 2-3 arrow points, "Follow @thozez.id, besok: <next part>", one easy question, 3-5 hashtags. The follow line replaces the share line. YouTube text: "Subscribe, besok: <next part>".
+5. OPEN LIKE #31 (78% still watching at 3 s): a character in trouble, already mid-action on frame 0, and a turn within 0.6 s.
+Measure: followers gained per 1,000 views (now about 0.3). Log it every day; if it is not above 1 after 6 videos, change the ending.
+
 ## PREMIUM MOTION: the target look for EVERY video (person, Dec 28: "i want the quality and production is like in this reference", the video on the screen of DhRyjK1Ov8K)
 Tools: `motion.py` (exec `look.py` first, then `motion.py`, with `LOOK_DIR` = this folder; font MontBold.ttf). Working example: `motion_demo.py` + `motion_demo_rend.py` (6 s, tested). Principles only: never copy its scenes, words or logos.
 1. ONE SATURATED COLOUR WORLD PER SCENE, `world(c, edge)`: deep red, black, white/silver are ours; a warm or other colour only when the object needs it. `recolour()` during a whip changes the world. 3-5 worlds per video, each about 4-7 s.

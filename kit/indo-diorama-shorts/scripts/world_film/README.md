@@ -1,5 +1,7 @@
 # world_film: the DEFAULT style (person, Dec 24-25, 2026). Example: #29 "Kamu diam? Salah." (44.4 s)
 
+THE SECTIONS "SMOOTH", "COLOUR STANDARD", "HERO MACHINE" AND "TURN VIEWS INTO FOLLOWERS" ARE THE PERSON'S NEWEST WISHES (Dec 28-29). Where the task prompt gives older numbers, use these: 60% resolution, 8 samples (`fast()`), 19-24 s (longer only if the point would not land), near-black colour stage, follow line instead of the share line.
+
 ## SMOOTH MOTION + SMOOTH SOUND (person, Dec 29 02:03: "make sure the motions are smooth also with the sfx smooth"). Measured rules, for every video.
 MOTION
 - Camera: only `path_cam()` (now one continuous curve: it never slows to zero at a key, never shakes). 3-6 keys per video, at least .8 s apart except a whip (.45-.6 s). A hit gets at most `shake=[(t, .03)]`, a slow soft nudge.

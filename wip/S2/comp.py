@@ -26,9 +26,9 @@ def labels(im,i):
         r=cp[Y:Y+h,X:X+w].astype(np.float32); m=p[...,3:]/255.; cp[Y:Y+h,X:X+w]=(r*(1-m)+p[...,2::-1]*m).astype(np.uint8); im=cv2.addWeighted(cp,o,im,1-o,0)
     return im
 def layer(lines,col,small,acc):
-    im=Image.new("RGBA",(W,420),(0,0,0,0)); d=ImageDraw.Draw(im); y=10
+    im=Image.new("RGBA",(W,420),(0,0,0,0)); d=ImageDraw.Draw(im); y=94 if 'KLIK' in lines[0] else 10
     for ln in lines:
-        s=70
+        s=150 if 'KLIK' in ln else 70
         while True:
             seg=[(m[1] or m[2] or m[3],1 if m[1] else 2 if m[2] else 0) for m in __import__("re").finditer(r"\*([^*]+)\*|_([^_]+)_|([^*_]+)",ln)]; ws=[d.textlength(p,font=font(s,850 if b else 550)) for p,b in seg]
             if sum(ws)<=930: break

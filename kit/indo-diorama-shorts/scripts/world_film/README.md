@@ -11,6 +11,7 @@ Tools: `motion.py` (exec `look.py` first, then `motion.py`, with `LOOK_DIR` = th
 7. SMALL CAPTIONS. The picture carries the scene; the caption stays small and clean in its safe zone.
 8. SQUASH, OVERSHOOT, SETTLE on every object that moves. Nothing floats or stops dead.
 The topic still comes first: frame 0 is the concrete object in action, and each world makes one point. Keep EEVEE at 67%. If time is short, use fewer worlds, not a plainer look.
+KNOWN FLAW in the demo: the cooker panel (two lamps above a lever) looks like a face. Never place two dots above a bar; put lamps in a vertical row beside the lever.
 CHECK 5 stills before the full render: word readable and uncovered, floor edge hidden, not overexposed, colours ours, no object that can be misread.
 One post a day, so spend the effort on this one. Read this file, not the older example_shots notes.
 

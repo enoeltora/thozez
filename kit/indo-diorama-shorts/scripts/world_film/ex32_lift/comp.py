@@ -9,7 +9,7 @@ CAP=[(-1,1.98,["Tali lift *putus semua.*"],C,None),(1.98,2.98,["*Kamu ikut jatuh
 (4.4,7.35,["Di atas, ada *roda*","yang *ikut berputar.*"],C,None),
 (7.5,9.05,["Kalau turunnya","*terlalu cepat,*"],C,None),(9.2,11.5,["*terlempar keluar,*"],C,None),(11.6,13.4,["lalu *menjepit*","*tali pengaman.*"],C,None),
 (13.53,14.6,["Talinya *berhenti,*"],C,None),(14.8,16.3,["kabinnya *masih turun.*"],C,"gerak lambat"),(16.45,18.15,["Tuas remnya","*pun tertarik.*"],C,None),
-(18.3,20.9,["*Dua baji baja*","langsung *menjepit relnya.*"],C,None),
+(18.3,19.35,["*Dua baji baja*"],C,None),(19.4,20.9,["langsung *menjepit relnya.*"],C,None),
 (21.1,22.6,["Mirip *ganjal pintu.*"],D,None),(22.85,23.9,["Makin *didorong,*"],D,None),(23.95,25.05,["makin *menjepit.*"],D,None),
 (25.25,28.0,["Yang menahan kamu","*bukan cuma tali,*"],C,None),(28.05,29.85,["tapi juga *rel*","*di samping lift.*"],C,None),
 (29.96,32.75,["Lagi pula, talinya","*empat sampai delapan.*"],C,"umumnya"),(32.95,34.15,["*Satu saja* sudah kuat."],C,None),(34.15,40,["Tali lift *putus semua.*"],C,None)]

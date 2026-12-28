@@ -5,14 +5,13 @@ def font(s,w=700):
     f=ImageFont.truetype(F+"montserrat/Montserrat[wght].ttf",s); f.set_variation_by_axes([w]); return f
 D="#17131A"; C="#FFFFFF"
 # start, end, lines (*bold*), colour, small line
-CAP=[(-1,1.32,["Nyamuk yang gagal","*kamu tepuk...*"],C,None),(1.32,3.4,["bisa *ingat baumu.*"],C,None),
-(3.6,4.5,["*Kok bisa?*"],C,None),
-(4.7,7.75,["Nyamuk dikasih","*bau tubuh manusia,*"],D,None),(7.85,9.3,["lalu *diguncang.*"],D,None),(9.3,11.0,["Mirip tepukan","yang *meleset.*"],D,None),
-(11.55,14.1,["Besoknya, *disuruh pilih jalan.*"],D,"tes 24 jam kemudian"),
-(14.2,17.4,["Nyamuk biasa","*mengejar bau manusia.*"],D,"ilustrasi hasil uji lab"),(17.6,20.3,["Yang diguncang","*nggak tertarik lagi.*"],D,"Vinauger dkk., Current Biology 2018"),
-(20.75,23.6,["*Dopamin* di otaknya","menyambungkan bau itu..."],C,None),(23.6,24.9,["dengan *bahaya.*"],C,None),
-(25.1,27.05,["Jadi, walaupun *meleset,*"],C,None),(27.05,28.85,["tepukanmu *bisa jadi pelajaran.*"],C,"belum diuji di rumah"),
-(28.95,31.5,["Bau kamu *= bahaya.*"],C,None),(31.62,40,["Nyamuk yang gagal","*kamu tepuk...*"],C,None)]
+CAP=[(-1,2.6,["Gimana kalau semua orang","dikasih *1 miliar?*"],C,None),(2.65,3.45,["Kaya semua?"],C,None),(3.45,4.4,["*Belum tentu.*"],C,None),
+(4.65,6.2,["Bayangkan,","*10 orang*"],D,None),(6.2,7.4,["dan *10 telur.*"],D,None),
+(7.43,9.2,["1 orang, *1 koin.*"],D,None),(9.2,11.3,["Tiap telur *laku 1 koin.*"],D,None),
+(11.42,13.7,["Sekarang, *uangnya*","*dikali 10.*"],D,None),(13.77,14.85,["Semua *rebutan...*"],D,None),(14.85,16.7,["tapi telurnya","*nggak nambah.*"],D,None),
+(16.81,20.0,["Akhirnya, *harga 1 telur*","*naik terus.*"],D,None),
+(20.16,21.15,["Uangnya *nambah,*"],D,None),(21.15,22.05,["barangnya *nggak.*"],D,None),(22.05,23.9,["Yang naik,","*cuma harganya.*"],D,"model sederhana"),
+(24.4,25.55,["Semua jadi *miliarder.*"],C,None),(25.55,27.2,["Telurnya *tetap 10.*"],C,None),(27.3,40,["Gimana kalau semua orang","dikasih *1 miliar?*"],C,None)]
 def layer(lines,col,small,acc):
     im=Image.new("RGBA",(W,420),(0,0,0,0)); d=ImageDraw.Draw(im); y=10
     for ln in lines:
@@ -27,8 +26,8 @@ def layer(lines,col,small,acc):
     if small: f=font(32,550); d.text(((W-d.textlength(small,font=f))/2,y+22),small,font=f,fill=col)
     a=np.array(im); return a[...,2::-1].astype(np.float32),a[...,3:].astype(np.float32)/255
 def shad(rgb,al,c):
-    m=cv2.dilate(al[...,0],np.ones((25,45),np.uint8)); m=cv2.GaussianBlur(np.pad(m,((60,0),(0,0))),(0,0),26)[60:]; return (m*(.80 if c==C else .86))[...,None]
-LY=[(a,b)+layer(l,c,s,"#FF4A58" if c==C else "#E01A2A") for a,b,l,c,s in CAP]; LY=[x+(shad(x[2],x[3],q[3]),0 if q[3]==C else 236.) for x,q in zip(LY,CAP)]; Y0=118
+    m=cv2.dilate(al[...,0],np.ones((25,45),np.uint8)); m=cv2.GaussianBlur(np.pad(m,((60,0),(0,0))),(0,0),26)[60:]; return (m*(.92 if c==C else .86))[...,None]
+LY=[(a,b)+layer(l,c,s,"#FFFFFF" if c==C else "#E01A2A") for a,b,l,c,s in CAP]; LY=[x+(shad(x[2],x[3],q[3]),0 if q[3]==C else 236.) for x,q in zip(LY,CAP)]; Y0=118
 hd=Image.new("RGBA",(W,80),(0,0,0,0)); d=ImageDraw.Draw(hd); f=font(30,650)
 sys.path.insert(0,"/home/claude/uang"); FH,FW=240,135; fy,fx=np.mgrid[0:FH,0:FW].astype(np.float32); fx/=FW; fy/=FH
 def flow(t):
@@ -47,6 +46,6 @@ if __name__=="__main__":
     if len(sys.argv)>1:
         for x in sys.argv[1:]: cv2.imwrite(f"test/c_{int(x):04d}.jpg",frame(int(x)))
     else:
-        p=subprocess.Popen("ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 30 -i - -i final.wav -c:v libx264 -preset veryfast -crf 17 -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart -t 32.0 31.mp4".split(),stdin=subprocess.PIPE)
-        for i in range(960): p.stdin.write(cv2.cvtColor(frame(i),cv2.COLOR_BGR2RGB).tobytes())
+        p=subprocess.Popen("ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 30 -i - -i final.wav -c:v libx264 -preset veryfast -crf 17 -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart -t 27.6 34.mp4".split(),stdin=subprocess.PIPE)
+        for i in range(828): p.stdin.write(cv2.cvtColor(frame(i),cv2.COLOR_BGR2RGB).tobytes())
         p.stdin.close(); print(p.wait())

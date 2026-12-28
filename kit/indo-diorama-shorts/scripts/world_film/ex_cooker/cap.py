@@ -1,7 +1,7 @@
 import cv2, numpy as np, glob, subprocess
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + "/.."); from grade import grade
 from PIL import Image, ImageDraw, ImageFont
-W, H = 1080, 1920; F = __import__("os").path.dirname(__import__("os").path.abspath(__file__)) + "/../MontBold.ttf"; RED, GD, WH, DK = "#E3121F", "#F0A422", "#FFFFFF", "#1A1A1F"
+W, H = 1080, 1920; F = os.path.dirname(os.path.abspath(__file__)) + "/../MontBold.ttf"; RED, GD, WH, DK = "#E3121F", "#F0A422", "#FFFFFF", "#1A1A1F"
 def txt(lines, y, sh=0):                 # lines = [(text, size, colour)]
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     for t, s, c in lines: f = ImageFont.truetype(F, s); d.text(((W - d.textlength(t, font=f)) / 2, y), t, font=f, fill=c); y += int(s * 1.12)

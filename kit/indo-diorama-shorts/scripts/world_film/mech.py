@@ -44,13 +44,13 @@ def stage(floor="#1D1E2B", dark=(), fps=30, warm=(1., .93, .86), key=2600., nigh
     ft = fl.data.materials[0].node_tree; fb = ft.nodes["Principled BSDF"]; src = fb.inputs["Base Color"].links[0].from_socket; F = N(ft); nv = F.n("ShaderNodeValue", name="night"); F.l.new(F.mix(nv.outputs[0], src, lin(night)), fb.inputs["Base Color"]); nv = nv.outputs[0]; nv.default_value = 0.   # only the room goes black, the machine stays lit
     ls = []
     if white: key = 2.1 if key > 50 else key
-    L = bpy.data.lights.new("key", "SUN" if white else "SPOT"); L.energy = key; L.color = warm; L.use_contact_shadow = True
+    L = bpy.data.lights.new("key", "SUN" if white else "SPOT"); L.energy = key; L.color = warm; L.use_contact_shadow = False
     if white: L.angle = math.radians(7); L.shadow_cascade_max_distance = 45
     else: L.spot_size = math.radians(34); L.spot_blend = 1.; L.shadow_soft_size = .7; L.shadow_buffer_clip_start = 1.
     q = bpy.data.objects.new("key", L); sc.collection.objects.link(q); q.location = (-4.6, -5.6, 8.4); q.rotation_euler = (Vector((0, 0, .7)) - q.location).to_track_quat("-Z", "Y").to_euler(); ls.append((L, key))
     L = bpy.data.lights.new("fill", "SUN"); L.energy = .55; L.angle = math.radians(25); L.color = (.38, .52, 1.); L.use_shadow = False; q = bpy.data.objects.new("fill", L); sc.collection.objects.link(q); q.rotation_euler = (-Vector((6, -5, 2.2))).to_track_quat("-Z", "Y").to_euler(); ls.append((L, .55))   # cool shadows against the warm key
     for n, loc, e, c in (("rimR", (4.5, 3.2, 3.4), 260, (1, .16, .06)), ("rimW", (-4.4, 2.8, 4.2), 420, (.45, .72, 1))):
-        L = bpy.data.lights.new(n, "AREA"); L.energy = abs(e) * .55; L.size = 2.2; L.color = c; q = bpy.data.objects.new(n, L); sc.collection.objects.link(q); q.location = loc; q.rotation_euler = (Vector((0, 0, 1)) - q.location).to_track_quat("-Z", "Y").to_euler(); ls.append((L, -e))
+        L = bpy.data.lights.new(n, "AREA"); L.energy = abs(e) * .55; L.use_shadow = False; L.size = 2.2; L.color = c; q = bpy.data.objects.new(n, L); sc.collection.objects.link(q); q.location = loc; q.rotation_euler = (Vector((0, 0, 1)) - q.location).to_track_quat("-Z", "Y").to_euler(); ls.append((L, -e))
     v = mul.outputs[0]
     for t0, t1, lv in dark:
         for tt_, a in ((t0, 0.), (t1, 1.)):
@@ -71,3 +71,5 @@ def grains(name, n, m, parent, r, z, keep=(-45, 225), s=.045, seed=1, face=None)
 # ---------- colour: measured on the reference hits (Dec 29) ----------
 PAL = dict(red=("#C4060F", "#FF6A3A"), gold=("#F0940C", "#FFE28C"), ice=("#4FB4DC", "#D6F5FF"), white=("#EFE9DF", "#FFFFFF"), silver=("#AEB8CC", "#F2F8FF"), steel=("#262B3C", "#8496C8"), black=("#0D0E15", "#56648C"))
 def pal(k, rough=.3, metal=0., coat=.6): a, b = PAL[k]; return paint(k + "P", a, b, rough, metal, coat)   # edges shift in HUE (red -> orange, steel -> blue), not only lighter
+def fast(samples=8):                                                         # call last, after camera() and colour_render(): same look, about 1/3 less time (measured 21.5 -> 14.7 s a frame)
+    e = bpy.context.scene.eevee; e.taa_render_samples = samples; e.motion_blur_steps = 1; e.use_ssr_halfres = True

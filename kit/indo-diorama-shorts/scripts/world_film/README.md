@@ -23,6 +23,8 @@ From the references of that night: @machinesnextdoor impact wrench (6.5M views, 
 9. END = FRAME 0, so it loops. Aim for 19-26 s. One mechanism per video.
 10. One small question the video leaves open brings comments ("how does it come back?"), and that answer is the next part.
 TEST: 3 stills at 40% (whole object, close-up, the moment it acts). Compare them with ex_cooker. If the model looks simpler than the cooker, add parts before rendering.
+SPEED: call `fast()` last (8 samples), render at 60% with two processes: about 4-5 frames a minute here, so a 20 s video takes about 2 h. Aim for 19-22 s, and set up 3 test stills before anything else.
+FRAME 0 FLAW in ex_cooker/demo.py: its first frame is an almost empty dark room. In a real video open with the finished object already in action (rice cooker steaming, lever snapping), or with the biggest part 80% landed. Never an empty first frame.
 CRASH "Illegal instruction" in EEVEE = stale shader cache from another CPU: move ~/.cache/mesa_shader_cache* away and run again.
 
 ## TURN VIEWS INTO FOLLOWERS (Dec 28 finding; applies to EVERY video from Dec 29)

@@ -1,6 +1,7 @@
 exec(open("/home/claude/angin/base.py").read())
 from air import BX,CX,PX,zA,zB,zP
 eout=lambda x:1-(1-clamp(x))**3
+mj=lambda x:(lambda u:u*u*u*(10-15*u+6*u*u))(clamp(x))
 SRC=open("/home/claude/idn/kit/indo-diorama-shorts/scripts/world_film/ex31_nyamuk/film.py").read()
 # ---- materials: edges change hue ----
 def rimmat(name,c,rim,r=.3,coat=.5,p=2.2,em=.5,face=0.,bump=0.):
@@ -66,13 +67,13 @@ def paddle(k,m,holes):
     lathe(f"hb{k}",[(0,.02),(.42,.02),(.46,.08),(.46,.24),(.36,.32),(.22,.40),(.20,.75),(0,.75)],mDRK,h,n=48); torus(f"hg{k}",.30,.05,mGOL,h,(0,0,.33))
     for i in range(6): a=i*math.pi/3; lathe(f"bt{k}{i}",[(0,.13),(.05,.13),(.055,.10),(.055,.05),(0,.05)],mSTL,h,(.60*math.cos(a),.60*math.sin(a),0),n=6)
     for i in range(3): a=i*2*math.pi/3+.5; d=Vector((math.cos(a),math.sin(a),0)); p0,p1=d*.3+Vector((0,0,.3)),d*1.55+Vector((0,0,.08)); o=lathe(f"st{k}{i}",[(0,0),(.04,0),(.04,(p1-p0).length),(0,(p1-p0).length)],mSTL,h,p0,n=10); o.rotation_mode="QUATERNION"; o.rotation_quaternion=(p1-p0).to_track_quat("Z","Y")
-    lathe(f"rd{k}",[(0,.2),(.13,.2),(.13,9),(0,9)],mSTL,r,n=24); lathe(f"rs{k}",[(.0,1.5),(.22,1.5),(.25,1.55),(.25,2.6),(.22,2.65),(0,2.65)],mDRK,r,n=32); torus(f"rg{k}",.25,.035,mGOL if not holes else mPRF,r,(0,0,1.75),n=48); return r
+    lathe(f"rd{k}",[(0,.2),(.13,.2),(.13,15),(0,15)],mSTL,r,n=24); lathe(f"rs{k}",[(.0,1.5),(.22,1.5),(.25,1.55),(.25,2.6),(.22,2.65),(0,2.65)],mDRK,r,n=32); torus(f"rg{k}",.25,.035,mGOL if not holes else mPRF,r,(0,0,1.75),n=48); return r
 PT=math.radians(-24); PD=[paddle(0,mSOL,False),paddle(1,mPRF,True)]
 W=[]
 def fw(name,s,h,m,loc,a,b,**k): e=text(name,s,h,m,None,loc,**k); W.append((e,a,b)); return e
 mTWH=mat("twh","#E9EEF6",.25,0,.6,.35); mTRD=mat("trd","#FF1F2E",.25,0,.7,.55)
 fw("l0","RAPAT",.27,mTWH,(CX+PX[0],-2.2,-.70),14.0,20.5,depth=.05); fw("l1","BERLUBANG",.27,mTRD,(CX+PX[1],-2.2,-.70),14.15,20.5,depth=.05); fw("x2","2x",1.05,mTRD,(CX+PX[1]+.05,-2.6,.55),18.75,20.5,depth=.16)
-HIT=[torus(f"ht{i}",1,.03,mTWH,None,(CX+PX[1],-.6,2.2),(math.pi/2,0,0)) for i in range(2)]
+HIT=[torus(f"ht{i}",1,.03,mTWH,None,(CX+PX[1],-.6,2.45),(math.pi/2,0,0)) for i in range(2)]
 # surf trail: a thin gold line behind the mosquito
 def trail(n,fn,t0,t1,k=70):
     c=bpy.data.curves.new(n,"CURVE"); c.dimensions="3D"; s=c.splines.new("POLY"); s.points.add(k-1); c.bevel_depth=.022
@@ -91,7 +92,7 @@ light("key","SUN",(-5,-8,3.5),2.3,math.radians(6),(1,.90,.80),True); light("ice"
 # ---- motion paths ----
 def pA(t):       # mosquito in world A
     w=Vector((.07*math.sin(t*3.1),.06*math.sin(t*2.3+1),.09*math.sin(t*3.7)))
-    if t<3.6: u=eout((t-.10)/.85); return Vector((-.55,-.9,3.55)).lerp(Vector((-1.35,-2.2,1.35)),u)+Vector((.0,0,-.10*max(0,t-.9)))+w*ss(t/.6)
+    if t<3.6: u=mj((t+.05)/.95); return Vector((-.55,-.9,3.55)).lerp(Vector((-1.35,-2.2,1.35)),u)+Vector((.0,0,-.10*max(0,t-.9)))+w*ss(t/.6)
     if t<27.3:
         z=zA(t); a=Vector((-.3,-1.0,3.7)); 
         u=ss((t-21.9)/1.7); p=a.lerp(Vector((-1.7,-2.0,1.0)),u); p.x+=.7*math.sin(math.pi*u); 
@@ -99,35 +100,36 @@ def pA(t):       # mosquito in world A
     u=ss((t-27.3)/1.02); return Vector((-.45,-2.0,2.55)).lerp(Vector((-.55,-.9,3.55)),u)+w*(1-u)
 def pB(t):       # hovers, feels the air, turns, surfs in front of the palm, slips away to the side
     w=Vector((.06*math.sin(t*3.1),.05*math.sin(t*2.3+1),.08*math.sin(t*3.7))); p=Vector((BX-.4,-1.0,.3)); s=ss((t-6.9)/1.6); lead=zB(t)-2.35; z=p.z+(min(p.z,lead)-p.z) if t>6 else p.z
-    d=max(0,t-9.0); z=-math.log(math.exp(-p.z*2.2)+math.exp(-lead*2.2))/2.2; x=p.x-.35*s+.9*ss(d/1.6)-2.7*ss((t-10.9)/2.4); y=p.y-.9*ss(d/2.5); jit=.10*s*(1-ss(d/1.))*math.sin(t*27); return Vector((x+jit,y,z))+w
+    d=max(0,t-9.0); z=-math.log(math.exp(-p.z*2.2)+math.exp(-lead*2.2))/2.2; x=p.x-.35*s+.9*ss(d/1.6)-2.7*ss((t-10.9)/2.4); y=p.y-.9*ss(d/2.5); jit=.10*s*(1-ss(d/1.))*math.sin(t*19); return Vector((x+jit,y,z))+w
 def pP(k,t):
     x=CX+PX[k]; z0=1.6; w=Vector((.05*math.sin(t*3.3+k),.04*math.sin(t*2.6),.06*math.sin(t*3.9+k)))
     if k==0: z=zP(0,t); u=ss((t-15.05)/.95); return Vector((x,-.9,z0)).lerp(Vector((x-1.0,-2.3,.55)),u)+w
-    h=zP(1,t)-.42; p=Vector((x-.1,-.75,z0+.55)); u=ss((t-18.05)/.7); p.z-=.12*u; return Vector((p.x,p.y,min(p.z,h)))+w*(1-ss((t-18.3)/.3))
+    h=zP(1,t)-.42; p=Vector((x-.1,-.75,z0+1.0)); u=ss((t-17.8)/.7); p.z-=.12*u; return Vector((p.x,p.y,min(p.z,h)))+w*(1-ss((t-18.2)/.4))
 TB,TC=trail("tb",pB,8.8,13.4),trail("tc",pA,21.9,23.9)
 v3=lambda x,y,z:(x,y,z); b_=lambda x,y,z:(BX+x,y,z); c_=lambda x,y,z:(CX+x,y,z)
-CAM=[(0,(.9,-14.6,1.9),(0,0,4.35),40),(1.0,(.5,-14.0,1.8),(0,0,3.9),40),(2.8,(-.9,-13.2,1.9),(0,0,3.3),40),
-(3.75,b_(1.6,-15.6,4.2),b_(0,0,5.6),40),(5.8,b_(.8,-14.8,1.6),b_(0,0,3.6),40),(8.7,b_(-.2,-14.0,-.8),b_(0,0,1.4),40),(11.0,b_(-1.0,-13.8,-3.6),b_(0,0,-1.1),40),(13.3,b_(-1.6,-14.6,-5.8),b_(-.2,0,-3.4),40),
-(14.3,c_(.9,-17.2,.6),c_(0,0,3.9),40),(17.0,c_(.1,-16.6,.8),c_(0,0,3.8),40),(20.3,c_(-.8,-16.0,1.0),c_(0,0,3.7),40),
-(21.2,(-1.2,-15.4,1.6),(0,0,4.3),40),(23.7,(.3,-14.2,1.4),(0,0,3.2),40),(24.9,(.6,-10.2,3.2),(.25,0,4.65),40),(27.0,(-.2,-9.6,3.4),(.25,0,4.7),40),(TOTAL,(.9,-14.6,1.9),(0,0,4.35),40)]
+CAM=[(0,(.9,-14.6,1.9),(0,0,4.35),40),(1.0,(.5,-14.0,1.8),(0,0,3.9),40),(2.6,(-.9,-13.2,1.9),(0,0,3.3),40),
+(3.85,b_(1.6,-15.6,4.2),b_(0,0,5.6),40),(5.8,b_(.8,-14.8,1.6),b_(0,0,3.6),40),(8.7,b_(-.2,-14.0,-.8),b_(0,0,1.4),40),(11.0,b_(-1.0,-13.8,-3.6),b_(0,0,-1.1),40),(13.1,b_(-1.6,-14.6,-5.8),b_(-.2,0,-3.4),40),
+(14.45,c_(.9,-17.2,.6),c_(0,0,3.9),40),(17.0,c_(.1,-16.6,.8),c_(0,0,3.8),40),(20.15,c_(-.8,-16.0,1.0),c_(0,0,3.7),40),
+(21.4,(-1.2,-15.4,1.6),(0,0,4.3),40),(23.7,(.3,-14.2,1.4),(0,0,3.2),40),(24.9,(.6,-10.2,3.2),(.25,0,4.65),40),(27.0,(-.2,-9.6,3.4),(.25,0,4.7),40),(TOTAL,(.9,-14.6,1.9),(0,0,4.35),40)]
 exec(open(P+"camk.py").read())
+RAW=[camk(((f%NF)+.0)/FPS) for f in range(NF)]; RA=np.array([[*a,*b] for a,b,_ in RAW]); gk=np.exp(-.5*(np.arange(-15,16)/4.5)**2); gk/=gk.sum(); SM=np.stack([np.convolve(np.pad(RA[:,k],15,mode="wrap"),gk,"valid") for k in range(6)],1)
 def yawto(d): return math.atan2(d.y,d.x)
 for f in range(-1,NF+1):
-    t=f/FPS; c,g_,ln_=camk(t); cam.location=c; cam.rotation_quaternion=(g_-c).to_track_quat("-Z","Y"); cd.lens=ln_.x; kf(cam,"location",f); kf(cam,"rotation_quaternion",f)
+    t=f/FPS; c,g_=Vector(SM[f%NF][:3]),Vector(SM[f%NF][3:]); ln_=Vector((40,0,0)); cam.location=c; cam.rotation_quaternion=(g_-c).to_track_quat("-Z","Y"); cd.lens=ln_.x; kf(cam,"location",f); kf(cam,"rotation_quaternion",f)
     op=ss((t-23.9)/1.)*(1-ss((t-27.2)/.7)); putHand(HA,.35,zA(t),math.radians(30+42*op),-.10*(1-op)+.03*math.sin(t*1.3),f,.4*op); putHand(HB,BX+.35,zB(t),math.radians(28),-.06+.03*math.sin(t*1.1),f)
     for r,fn in ((MA,pA),(MB,pB),(M0,lambda t:pP(0,t)),(M1,lambda t:pP(1,t))):
         p=fn(t); r.location=p; d=(fn(t+.1)-fn(t-.1))/.2; k=ss(d.length/1.6)
         base=look(math.radians(-150),.05); go=look(yawto(d)*.35+math.radians(-150)*.65,.45,0); q=base.slerp(go,k); rl=-.9*k*clamp(d.x/1.5,-1,1)
-        if r is M1: h=ss((t-18.35)/.12); q=q@Quaternion((1,0,0),2.6*h)@Quaternion((0,0,1),.4*h)
-        if r is MB: q=q@Quaternion((1,0,0),.22*ss((t-6.9)/1)*(1-ss((t-9)/1))*math.sin(t*21))
+        if r is M1: h=ss((t-18.55)/.4); q=q@Quaternion((1,0,0),2.6*h)@Quaternion((0,0,1),.4*h)
+        if r is MB: q=q@Quaternion((1,0,0),.22*ss((t-6.9)/1)*(1-ss((t-9)/1))*math.sin(t*17))
         r.rotation_quaternion=q@Quaternion((1,0,0),rl); kf(r,"location",f); kf(r,"rotation_quaternion",f)
     for k in (0,1): PD[k].location=(CX+PX[k],0,zP(k,t)); kf(PD[k],"location",f)
     for o,a,b in W: show(o,pop(t,a,b),f)
-    for i,o in enumerate(HIT): u=(t-18.36-.14*i)/.55; s=.4+1.5*eout(u); o.scale=(s,s,max(1e-4,1-u)*s) if 0<u<1 else (1e-4,)*3; kf(o,"scale",f)
+    for i,o in enumerate(HIT): u=(t-18.6-.14*i)/.6; s=.4+1.5*eout(u); o.scale=(s,s,max(1e-4,1-u)*s) if 0<u<1 else (1e-4,)*3; kf(o,"scale",f)
     for (o,c),a,b in ((TB,8.8,13.4),(TC,21.9,23.9)): e=clamp((t-a)/(b-a)); c.bevel_factor_end=e; c.bevel_factor_start=max(0,e-.45); c.keyframe_insert("bevel_factor_end",frame=f); c.keyframe_insert("bevel_factor_start",frame=f)
     show(BMP,back((t-24.45)/.5)*(1+.06*math.sin(t*7))*(1-ss((t-27.3)/.5)),f)
     for r,w,ph in MOS:
-        dead=ss((t-18.4)/.2) if r is M1 else 0; a=.22+.62*math.sin(2*math.pi*(11.7*t+ph))*(1-dead)
+        dead=ss((t-18.6)/.2) if r is M1 else 0; a=.22+.62*math.sin(2*math.pi*(11.7*t+ph))*(1-dead)
         for o,y in w: o.rotation_euler=(y*a,.12*math.cos(2*math.pi*(11.7*t+ph)),y*.28); kf(o,"rotation_euler",f)
 for a in bpy.data.actions:
     for fc in a.fcurves:

@@ -4,13 +4,13 @@ FPS=30; T=28.4; NF=round(T*FPS); ss=lambda x:(lambda u:u*u*(3-2*u))(np.clip(x,0,
 BX,CX=11.,-11.; PX=(-1.98,1.98)
 # hand heights: A world (0..3.4, 20.3..end), B world (3..14)
 def zA(t):
-    if t<5:  u=cl((t+.45)/.95); return 9.2-5.0*u**1.5 if t<.5 else 4.2-1.0*(1-np.exp(-(t-.5)*1.1))
+    if t<5:  u=cl((t+.45)/.95); return 9.2-5.0*u**1.5 if t<.5 else 4.2-.95*(1-np.exp(-(t-.5)*8.3))-.05*(t-.5)
     if t<24: u=cl((t-20.9)/2.7); return 8.8-5.6*ss(u)**1.0
-    if t<27.2: return 3.2+2.2*ss((t-23.9)/1.0)
+    if t<27.2: return 3.2+2.2*ss((t-24.0)/1.1)
     a=9.2-5.0*(.45/.95)**1.5; u=(t-27.2)/1.2; hi=9.3; return 5.4+(hi-5.4)*ss(u/.62) if u<.62 else hi+(a-hi)*((u-.62)/.38)**1.9
 def zB(t): u=t-3.3; return 9.-1.18*np.clip(u,0,99)*1.0+0
 def zP(k,t):          # swatters: 0 solid, 1 with holes
-    t0,d=((14.0,1.9),(17.0,1.9))[k]; return 6.9-4.3*cl((t-t0)/d)**1.35
+    t0,d=((13.9,1.9),(16.75,1.9))[k]; u=cl((t-t0)/(d+.45)); return 6.9-4.3*u*u*u*(10-15*u+6*u*u)
 def sheet(hx,hy,n=9,m=5): X,Y=np.meshgrid(np.linspace(-hx,hx,n),np.linspace(-hy,hy,m)); return np.stack([X.ravel(),Y.ravel()],1)
 def disc(R,n=48): i=np.arange(n)+.5; r=R*np.sqrt(i/n); a=i*2.39996; return np.stack([r*np.cos(a),r*np.sin(a)],1)
 def field(p,c,pts,U,dl=1.3,e=.45,k=1.):     # velocity at p; plate centre c, moving with U along -z (U>0 = down)

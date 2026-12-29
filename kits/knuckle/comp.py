@@ -89,9 +89,10 @@ def caption(img, t, CY=1500, S=60):
         end = c[0][1] > 20.1
         if end: S, CY = 46, 235
         sp = FI(HEAD, S).getlength(" "); it = [(w[0], w[0].strip(".,?:").lower() in EMPH) for w in c]; ws = [cmask(x, e, S)[3] for x, e in it]; tot = sum(ws) + sp * (len(ws) - 1); x = 500 if end else (W - tot) / 2; out = 1 - ease((t - a1 + 0.12) / 0.12)
+        if not end: pa_ = eout((t - a0) / .22) * out; img.paste((14, 10, 12), (int(x - 34), CY - 66), mul(rrect_mask(int(tot + 68), 98, 28), .66 * pa_))
         for (tx, e), wd, w in zip(it, ws, c):
             u = eout((t - w[1] + 0.08) / 0.28)
-            if u > 0.01: ctext(img, tx, e, S, x, CY, u * out, (1 - u) * 7, (1 - u) * 12, False if end else is_dark(k, a0, a1, CY))
+            if u > 0.01: ctext(img, tx, e, S, x, CY, u * out, (1 - u) * 7, (1 - u) * 12, False)
             x += wd + sp
 def title(img, t):
     small, big, t1 = TITLE; o = ease((t - t1 + 0.4) / 0.4)

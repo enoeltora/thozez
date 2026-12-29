@@ -86,12 +86,12 @@ for f in F:
 # ---------- teaser: molten drop, first pulse makes a pancake, second a bright star ----------
 Q = Vector((-3.5, 1.0, 1.15)); H1, H2 = 22.55, 23.15; D = emp("dz", Q); tin = bpy.data.materials.new("tin"); tin.use_nodes = True; q = tin.node_tree.nodes["Principled BSDF"]; q.inputs["Base Color"].default_value = (.75, .72, .70, 1); q.inputs["Metallic"].default_value = 1; q.inputs["Roughness"].default_value = .10; q.inputs["Emission Color"].default_value = (1, .22, .03, 1); q.inputs["Emission Strength"].default_value = .22
 prof = [(math.sin(math.pi * i / 40), -math.cos(math.pi * i / 40)) for i in range(41)]
-for i in range(-3, 4):
+for i in range(-1, 1):
     o = turn(f"dp{i}", prof, tin, D, n=64); 
     for f in range(int(21.0 * FPS), NF + 1):
         t_ = f / FPS; z = -(t_ - H1) * 2.3 + i * 4.8; s = .20
         if i == 0:
-            z = -2.3 * (t_ - H1) if t_ < H1 else -.10 * dyn.mj((t_ - H1) / .5); p_ = mj((t_ - H1) / .45); g_ = 1 - mj((t_ - H2) / .12); sc_ = (s * (1 - .82 * p_) * g_ + 1e-4, s * (1 + 1.7 * p_) * g_ + 1e-4, s * (1 + 1.7 * p_) * g_ + 1e-4)
+            z = -1.5 * (t_ - H1) if t_ < H1 else -.10 * dyn.mj((t_ - H1) / .5); p_ = mj((t_ - H1) / .45); g_ = 1 - mj((t_ - H2) / .12); sc_ = (s * (1 - .82 * p_) * g_ + 1e-4, s * (1 + 1.7 * p_) * g_ + 1e-4, s * (1 + 1.7 * p_) * g_ + 1e-4)
         else: sc_ = (s,) * 3
         kf(o, "location", (0, 0, z), f); kf(o, "scale", sc_, f)
     if i == 0: o.rotation_euler = (0, 0, -.75)
@@ -99,9 +99,10 @@ def emis(name, col, st): m = bpy.data.materials.new(name); m.use_nodes = True; t
 bm = turn("beam", [(0, 0), (.034, 0), (.034, 6), (0, 6)], emis("beamm", "#FF1420", 9.), D, (-.03, 0, 0), (0, -math.pi / 2, 0), n=16)
 for f in range(int(21 * FPS), NF + 1): t_ = f / FPS; w = max(math.exp(-((t_ - H1) / .07) ** 2) * .8, math.exp(-((t_ - H2) / .10) ** 2) * 2.4); kf(bm, "scale", (w + 1e-4, w + 1e-4, 1 if w > .15 else 1e-4), f)
 core = turn("core", prof, emis("corem", "#FFE9D8", 7.), D, n=48); hl = bpy.data.materials.new("halo"); hl.use_nodes = True; t = N(hl.node_tree); hl.node_tree.nodes.clear(); hl.blend_method = "BLEND"; hl.shadow_method = "NONE"; ln = t.n("ShaderNodeVectorMath", operation="LENGTH"); t.l.new(t.n("ShaderNodeTexCoord").outputs["Object"], ln.inputs[0]); e = t.n("ShaderNodeEmission"); e.inputs[0].default_value = (1, .10, .035, 1); t.l.new(t.m("MULTIPLY", t.m("POWER", t.rng(ln.outputs["Value"], 0., 1., 1., 0.), 2.4), t.m("MULTIPLY", t.n("ShaderNodeAttribute", attribute_type="OBJECT", attribute_name="k").outputs["Fac"], 1.15)), e.inputs[1]); a1 = t.n("ShaderNodeAddShader"); t.l.new(t.n("ShaderNodeBsdfTransparent").outputs[0], a1.inputs[0]); t.l.new(e.outputs[0], a1.inputs[1]); o = t.n("ShaderNodeOutputMaterial"); t.l.new(a1.outputs[0], o.inputs[0])
-me = bpy.data.meshes.new("hq"); me.from_pydata([(-1, 0, -1), (1, 0, -1), (1, 0, 1), (-1, 0, 1)], [], [(0, 1, 2, 3)]); ho = _add("halo", me, hl, D, (0, -.05, 0), (0, 0, 0)); ld = bpy.data.lights.new("fl", "POINT"); ld.color = (1, .45, .25); ld.shadow_soft_size = .3; lo_ = bpy.data.objects.new("fl", ld); bpy.context.scene.collection.objects.link(lo_); lo_.parent = D; lo_.location = (0, -.3, 0); g = random.Random(4); SH = []
+me = bpy.data.meshes.new("hq"); me.from_pydata([(-1, 0, -1), (1, 0, -1), (1, 0, 1), (-1, 0, 1)], [], [(0, 1, 2, 3)]); ho = _add("halo", me, hl, D, (0, -.05, 0), (0, 0, 0)); ld = bpy.data.lights.new("fl", "POINT"); ld.color = (1, .45, .25); ld.shadow_soft_size = .3; lo_ = bpy.data.objects.new("fl", ld); bpy.context.scene.collection.objects.link(lo_); lo_.parent = D; lo_.location = (0, -.3, 0); g = random.Random(4); SH = []; import bmesh; ICO = []
+for mm in (bpy.data.materials["corem"], tin): bq = bmesh.new(); bmesh.ops.create_icosphere(bq, subdivisions=2, radius=1.); mi = bpy.data.meshes.new("ico"); bq.to_mesh(mi); bq.free(); mi.materials.append(mm); ICO.append(mi)
 for i in range(90):
-    a, b_, r_ = g.uniform(0, TAU), math.acos(g.uniform(-1, 1)), g.uniform(.5, 1.7); SH.append((turn(f"sh{i}", prof[::5], bpy.data.materials["corem"] if i % 3 else tin, D, n=10), Vector((math.sin(b_) * math.cos(a) * .8, math.sin(b_) * math.sin(a), math.cos(b_))) * r_, g.uniform(.008, .028)))
+    a, b_, r_ = g.uniform(0, TAU), math.acos(g.uniform(-1, 1)), g.uniform(.5, 1.7); SH.append((_add(f"sh{i}", ICO[i % 3 == 0], None, D, (0, 0, 0), (0, 0, 0)), Vector((math.sin(b_) * math.cos(a) * .8, math.sin(b_) * math.sin(a), math.cos(b_))) * r_, g.uniform(.008, .028)))
 for f in range(int(21 * FPS), NF + 1):
     t_ = f / FPS; u = t_ - H2; b_ = mj(u / .16) * math.exp(-max(0, u - .1) * .7); kf(core, "scale", (.20 * b_ + 1e-4,) * 3, f); ho["k"] = b_ + .25 * math.exp(-((t_ - H1) / .1) ** 2); ho.keyframe_insert('["k"]', frame=f); kf(ho, "scale", (.6 + 1.6 * b_,) * 3, f); ld.energy = 260 * b_; ld.keyframe_insert("energy", frame=f)
     for o, v_, s in SH: k_ = 1 - math.exp(-max(0, u) * 1.7); kf(o, "location", v_ * k_, f); kf(o, "scale", (s * (u > 0) * max(0, 1 - u / 2.6) + 1e-5,) * 3, f)

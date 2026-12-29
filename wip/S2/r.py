@@ -1,6 +1,7 @@
 import bpy,sys,os,time,numpy as np
 sys.path.insert(0,"/home/claude/hp"); import dyn
 a=sys.argv[sys.argv.index("--")+1:]; sc=bpy.context.scene; sc.render.resolution_percentage=int(a[1]); t=a[0]=="t"; os.makedirs("test",exist_ok=True); os.makedirs("frames",exist_ok=True)
+sc.eevee.taa_render_samples=8
 Z=np.load("/home/claude/hp/wires.npz"); UT=np.load("/home/claude/hp/trail.npy"); D=lambda n:bpy.data.objects[n].data
 def put(m,e,r,v=None):
     if v is not None: m.vertices.foreach_set("co",v.astype(np.float32).ravel())

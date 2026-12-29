@@ -8,6 +8,7 @@ Tools: `real.py` (exec look, motion, mech, real). Working example: `ex_engine/` 
 4. CUTAWAY: cut faces in the red `Rcut` material with fine machining marks, everything else bare metal.
 5. MACRO: at least one shot fills the frame with the mechanism (60 mm or longer, f/4), so the surface detail is seen.
 6. NON-MACHINES get the same treatment: skin with pores, fine hairs, oil sheen and warm translucency; eyes and insects wet and glassy; food with crumbs, oil, steam; buildings with dirt, seams, lit windows. Real photo references first; no toy or doll look except for simple crowds or diagrams.
+   CAPTIONS over bright metal need a soft dark fade behind them (multiply the picture down to about .15 under the text, 260 px soft edge), or free space planned in the frame.
 7. REALISM IS NOT THE HOOK. On that account most reels got 700-5,500 views (best 52.3K), while a clear "why does it...?" machine story got 6.5M. So: our question, series, voice and explanation stay in front; this look makes them believable.
 Coloured `pal()` paint from the section below stays allowed for parts that must be told apart in an explanation; the surrounding machine uses real metals. The `check()` target "some cool" does not apply here.
 

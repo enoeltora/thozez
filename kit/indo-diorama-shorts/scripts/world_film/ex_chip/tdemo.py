@@ -1,0 +1,6 @@
+import sys, os; exec(open(os.path.dirname(os.path.abspath(sys.argv[sys.argv.index("-P") + 1])) + "/chip.py").read())
+for f in range(int(TOTAL * FPS) + 1): t = f / FPS; u = minjerk((t - 2.0) / 1.5); kf(lid, "location", (0, 2.6 * u ** 2, 1.9 * u), f); kf(lid, "rotation_euler", (-.75 * u, 0, 0), f)
+power(tr, [(0, .55), (1.8, .8), (3.8, .8), (4.6, 1.), (TOTAL, 1.)]); power(die, [(0, 0), (3.6, 0), (5.0, 1.), (TOTAL, 1.)]); run(TOTAL)
+darkroom(.36); T = emp("tg", (0, 0, .2)); c = camera(50, 2.8, T); colour_render(); fast()
+path_cam(c, [(0, (3.0, -4.6, 1.5), (.35, .2, .15), 50), (1.9, (1.4, -5.0, 2.6), (0, .1, .2), 50), (3.6, (-.5, -3.6, 2.7), (0, .05, .2), 50), (5.0, (-.9, -1.75, 1.35), (0, .0, .17), 50), (TOTAL, (.15, -1.55, 1.25), (.05, .05, .17), 50)], FPS, TOTAL)
+linear(); sc = bpy.context.scene; sc.render.fps = FPS; sc.frame_start = 0; sc.frame_end = int(TOTAL * FPS) - 1; bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath("chip.blend")); print("SAVED")

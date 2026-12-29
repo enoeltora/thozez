@@ -1,5 +1,15 @@
 # world_film: the DEFAULT style (person, Dec 24-25, 2026). Example: #29 "Kamu diam? Salah." (44.4 s)
 
+## HIGH TECH (person, Dec 29 18:34: "let's add more high tech"): topics AND look
+TOPICS: from Dec 30, at least one of the day's three videos is high tech (chips, phones, sensors, satellites, lasers, robots, AI, internet cables), always through something the viewer owns or does today ("HP-mu", "mukamu", "peta di HP-mu"), and always with one physical mechanism to watch. Ready topics with checked sources: claude/growth-log.md, "High-tech topics".
+LOOK: `tech.py` (exec look, motion, mech, real, tech). Working example `ex_chip/` (chip.py = circuit board with a processor, tdemo.py, cues.py, r.py).
+- `board()`, `bus()` + `traces()` + `signal()`: copper traces with light pulses that really travel along them (`power(obj, [(t, 0-1)])` switches the current on; call `run(TOTAL)` once at the end so the clock moves). Red = the signal explained, ice white = everything else.
+- `smd()`, `package()`: hundreds of small real components. A board needs 200+ to look real.
+- `silicon()`: a bare chip with a true floor plan (memory, logic, buses); it wakes block by block.
+- Glow only where energy or data really is, on a dark scene; most of the frame stays dark metal. No fake HUD, no random numbers, no floating windows. A thin scan line or a dot grid is fine when the machine really does that (face scan, lidar).
+- Opening move that works: glide low over the board, the lid lifts, the camera dives into the chip, the blocks light up.
+- Never show a real brand's logo or copy a real product's design; name companies only in words, when the fact needs it.
+
 ## REALISTIC, HIGH-PRODUCTION 3D: the default for every video (person, Dec 29 12:49-12:53: "make 3d modeling like high production, make it more realistic like from the reference", @anatomy.of.objects engine and car)
 Tools: `real.py` (exec look, motion, mech, real). Working example: `ex_engine/` (engine.py = cutaway motorbike engine with exact slider-crank motion, edemo.py, cues.py, r.py). Measured on their frames: median brightness 5-13, almost 0% vivid colour. The METAL and the LIGHT carry the picture; colour is one accent. Ours is RED (cut faces, the explained part) plus a warm glow where energy really is (fire, heat, current).
 1. MATERIALS `metals()`: steel, ground, forged, alu (sand cast), dark, chrome, black, red, copper, brass, ceramic, rubber, heat (tinted pipe). `real(name, hex, rough, kind)` makes new ones: lathe grooves, brushed, cast grain, polish, paint, rubber, with dirt in corners and worn bright edges. At least 5 different finishes in one hero object; neighbouring parts never share a finish.
@@ -12,7 +22,7 @@ Tools: `real.py` (exec look, motion, mech, real). Working example: `ex_engine/` 
 7. REALISM IS NOT THE HOOK. On that account most reels got 700-5,500 views (best 52.3K), while a clear "why does it...?" machine story got 6.5M. So: our question, series, voice and explanation stay in front; this look makes them believable.
 Coloured `pal()` paint from the section below stays allowed for parts that must be told apart in an explanation; the surrounding machine uses real metals. The `check()` target "some cool" does not apply here.
 
-THE SECTIONS "REALISTIC", "SMOOTH", "COLOUR STANDARD", "HERO MACHINE" AND "TURN VIEWS INTO FOLLOWERS" ARE THE PERSON'S NEWEST WISHES (Dec 28-29). Where the task prompt gives older numbers, use these: 60% resolution, 8 samples (`fast()`), 19-24 s (longer only if the point would not land), near-black colour stage, follow line instead of the share line.
+THE SECTIONS "HIGH TECH", "REALISTIC", "SMOOTH", "COLOUR STANDARD", "HERO MACHINE" AND "TURN VIEWS INTO FOLLOWERS" ARE THE PERSON'S NEWEST WISHES (Dec 28-29). Where the task prompt gives older numbers, use these: 60% resolution, 8 samples (`fast()`), 19-24 s (longer only if the point would not land), near-black colour stage, follow line instead of the share line.
 
 ## SMOOTH MOTION + SMOOTH SOUND (person, Dec 29 02:03: "make sure the motions are smooth also with the sfx smooth"). Measured rules, for every video.
 MOTION

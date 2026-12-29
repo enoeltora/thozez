@@ -53,7 +53,7 @@ BRN=[[nT,(1.45,-.45,-2.35),(1.0,-.45,-1.95),tuple(END[0])],[nT,(1.85,-.45,-2.2),
 nx,nz=300,260; X=np.linspace(-13,13,nx) if 0 else sx_(nx,13,1.4); Z=-14*np.linspace(0,1,nz)**1.35; GX,GZ=np.meshgrid(X,Z,indexing="ij"); wo_=.13*np.sin(GX*2.9)+.09*np.sin(GX*6.7+1)+.05*np.sin(GX*13+2); dep=GZ-wo_*np.clip(-GZ/.8,0,1)
 yy=.05*np.sin(GX*2.1+GZ*3)+.04*np.sin(GX*5.3-GZ*4.1); chan=lambda d,w,h:h*(lambda u:u*u*(3-2*u))(np.clip(1.35-d/w,0,1))
 yy=yy+np.maximum(chan(abs(GZ-zv(GX)),1.0,1.15),np.maximum.reduce([chan(np.hypot(GX-c[0],GZ-c[2]),k*1.12,1.2) for c,k in CELLS])); yy[:,0]=0; yy+=np.clip(-GZ-.05,0,.12)*.0
-V=np.stack([GX,yy,GZ+hz(GX,0)*np.exp(GZ)],-1).reshape(-1,3); mCUT=mat("cut","#4A0E16",.42,0,.35); t=NT(mCUT.node_tree); b=mCUT.node_tree.nodes["Principled BSDF"]; tc=t.n("ShaderNodeTexCoord").outputs["Object"]; D=at("dep")
+V=np.stack([GX,yy,GZ+hz(GX,0)*np.exp(GZ)],-1).reshape(-1,3); mCUT=mat("cut","#4A0E16",.42,0,0.); t=NT(mCUT.node_tree); b=mCUT.node_tree.nodes["Principled BSDF"]; tc=t.n("ShaderNodeTexCoord").outputs["Object"]; D=at("dep")
 mp=t.n("ShaderNodeMapping"); mp.inputs["Scale"].default_value=(.55,1,3.2); t.l.new(tc,mp.inputs["Vector"]); fib=noise(t,mp.outputs[0],2.4,5.); ce=t.srange(voro(t,tc,6.5,"DISTANCE_TO_EDGE"),0,.09,1.,0.); fe=t.srange(voro(t,tc,1.15,"DISTANCE_TO_EDGE"),0,.12,1.,0.)
 der=t.mix(t.srange(fib,.38,.66),lin("#2E060C"),lin("#7C1A24")); epi=t.mix(t.math("MULTIPLY",ce,.75),t.mix(t.srange(D,-.95,-.2),lin("#7E2A20"),lin("#C06A48")),lin("#4A130E")); cor=lin("#E0B48C"); fat=t.mix(fe,t.mix(noise(t,tc,1.3),lin("#A86A1E"),lin("#D69A3C")),lin("#3E1408"))
 c=t.mix(t.srange(D,-1.02,-.93),der,epi); c=t.mix(t.srange(D,-.20,-.15),c,cor); c=t.mix(t.srange(D,-8.3,-8.5),c,fat); c=t.mix(t.math("MULTIPLY",t.srange(D,-1.12,-1.0),t.srange(D,-.90,-.98)),c,lin("#1C0406")); DD=t.n("ShaderNodeSeparateXYZ"); t.l.new(tc,DD.inputs[0]); c=t.mix(t.srange(DD.outputs[1],.2,1.0),c,lin("#140206")); t.l.new(c,b.inputs["Base Color"])
@@ -114,16 +114,16 @@ Lc,Qs,Nz=[],[],[]
 for t_ in TT:
     p=mpos(t_); d_=(mpos(t_+.1)-mpos(t_-.1))/.2; k=ss(d_.length/3)*(1-sit(t_)); tz=ss((t_-22.6)/.6)*(1-ss((t_-25.5)/.7)); q=QS.slerp(look(YAW,.12,-.5*clamp(d_.x/4,-1,1)),k); q=q.slerp(look(math.radians(-78)+.18*math.sin(t_*2.1),.10,.10*math.sin(t_*2.7)),tz); Lc.append(p); Qs.append(q); tw=p+q@tipL; Nz.append((*(tw+Vector((0,-.05,.06))),max(1e-3,ndep(t_))))
 for a,b_ in zip(Qs,Qs[1:]): b_.make_compatible(a)
-anim(MA,"location",Lc); anim(MA,"rotation_quaternion",Qs); Nz=np.array(Nz); anim(NE,"location",Nz[:,:3]); anim(NE,"scale",np.stack([np.where(Nz[:,3]>.02,1,1e-3)]*2+[Nz[:,3]],1)); NE.rotation_euler=(.045,0,0)
+anim(MA,"location",Lc); anim(MA,"rotation_quaternion",Qs); Nz=np.array(Nz); anim(NE,"location",Nz[:,:3]); anim(NE,"scale",np.stack([np.where(Nz[:,3]>.02,1,1e-3)]*2+[Nz[:,3]],1)); NE.rotation_euler=(-.11,0,0)
 for r_,w_,h_ in MOS:
     for o,y in w_:
         rot=[]
         for x in TT: s_=sit(x); a=(.22+.62*math.sin(2*math.pi*(11.7*x+h_)))*(1-s_)+.10*s_; rot.append((y*a,.12*math.cos(2*math.pi*(11.7*x+h_))*(1-s_),y*(.28+.90*s_)))
         anim(o,"rotation_euler",rot)
 # ---- buzz rings
-mRNG=mat("rng","#BFE4FF",.4,0,0,1.6)
+mRNG=mat("rng","#6FB0E0",.4,0,0,.75)
 for i in range(6):
-    o=torus(f"rg{i}",1,.016,mRNG,None,(0,0,0),(math.pi/2,0,0)); s_=[]; l_=[]
+    o=torus(f"rg{i}",1,.010,mRNG,None,(0,0,0),(math.pi/2,0,0)); s_=[]; l_=[]
     for x in TT:
         t0=23.55+.36*i; u=(x-t0)/1.05; p=mpos(t0); s_.append((.7+2.3*u,)*2+((1-u)*(.7+2.3*u),) if 0<u<1 else (1e-3,)*3); l_.append(tuple(p+Vector((0,.35,.1))))
     anim(o,"scale",s_); anim(o,"location",l_)
@@ -134,7 +134,7 @@ fg=[o for o in b_l.objects if o.name.startswith("FINGER")][0]; FS=.62; fg.scale=
 az=Vector((.50,.34,.79)).normalized(); ny=Vector((-.62,-.70,.42)); ny=(ny-az*ny.dot(az)).normalized(); nxv=ny.cross(az); fg.rotation_quaternion=Matrix((nxv,ny,az)).transposed().to_quaternion()
 FT=empty("ftip"); fg.parent=FT; Lf=[]
 for x in TT:
-    u=mj((x-15.2)/.8)*(1-mj((x-19.05)/1.0)); s_=math.sin(2*math.pi*2.1*(x-16.0))*ss((x-16.)/.25)*(1-ss((x-18.7)/.35)); px=.10+.62*s_; Lf.append((px+4.6*(1-u),.30+1.2*(1-u),surf(x,px,.3)-.06+6.8*(1-u)+.05*abs(s_)))
+    u=mj((x-15.2)/.8)*(1-mj((x-19.05)/1.0)); s_=math.sin(2*math.pi*1.8*(x-16.0))*ss((x-16.)/.25)*(1-ss((x-18.7)/.35)); px=.10+.52*s_; Lf.append((px+4.6*(1-u),.30+1.2*(1-u),surf(x,px,.3)-.06+6.8*(1-u)+.05*abs(s_)))
 anim(FT,"location",Lf)
 for a_ in (fg,):
     for m in a_.data.materials:
@@ -160,7 +160,7 @@ b2.inputs[1].default_value=.40
 def light(n,typ,loc,e,size,c=(1,1,1),sh=False):
     d=bpy.data.lights.new(n,typ); d.energy=e; d.color=c; d.angle=size; d.use_shadow=sh; o=bpy.data.objects.new(n,d); col.objects.link(o); o.rotation_euler=(-Vector(loc)).to_track_quat("-Z","Y").to_euler(); return d
 light("key","SUN",(-6,-7,6.5),2.1,math.radians(6),(1,.90,.80),True); light("ice","SUN",(6,5,6),2.2,.1,(.35,.62,1)); light("red","SUN",(7,1,-2),.8,.1,(1,.13,.08)); light("fill","SUN",(3,-8,-3),.35,.1,(.5,.65,1))
-CAM=[(0,(1.7,-13.6,3.3),(-.35,0,1.15),40),(1.3,(1.2,-13.0,2.9),(-.1,0,.95),40),(2.7,(.4,-12.0,1.9),(0,0,.35),40),(4.3,(-.1,-10.4,-.8),(0,0,-1.45),40),(5.9,(-.8,-9.2,-1.6),(-.6,0,-1.95),40),(7.3,(-2.1,-6.9,-2.0),(-2.1,0,-2.25),40),(8.9,(-1.7,-7.4,-2.3),(-1.75,0,-2.45),40),(10.5,(-.1,-8.6,-3.5),(-.2,0,-4.0),40),(11.6,(.3,-10.4,-1.8),(0,0,-2.4),40),(12.5,(.6,-11.4,.2),(.2,0,-.9),40),(13.7,(1.9,-8.2,-1.2),(1.9,0,-1.7),40),(15.0,(2.7,-9.4,-2.0),(2.3,0,-2.7),40),(16.3,(.8,-13.2,1.6),(.25,0,-.3),40),(19.0,(-.5,-12.8,1.6),(0,0,-.7),40),(20.9,(-1.0,-14.4,2.2),(0,0,-1.0),40),(22.5,(-.4,-14.0,3.0),(0,0,.6),40),(23.9,(.3,-13.0,3.9),(0,0,3.6),40),(25.3,(1.0,-13.2,3.9),(-.05,0,3.2),40),(TOTAL,(1.7,-13.6,3.3),(-.35,0,1.15),40)]
+CAM=[(0,(1.4,-9.4,2.9),(-.45,0,1.55),40),(1.3,(1.1,-9.7,2.6),(-.15,0,1.45),40),(2.7,(.4,-10.2,1.9),(0,0,.75),40),(4.3,(-.1,-10.4,.4),(0,0,-.1),40),(5.7,(-.6,-10.0,-.4),(-.35,0,-.75),40),(7.3,(-2.1,-6.9,-2.0),(-2.1,0,-2.25),40),(8.9,(-1.7,-7.4,-2.3),(-1.75,0,-2.45),40),(10.5,(-.1,-8.6,-3.5),(-.2,0,-4.0),40),(11.6,(.3,-10.4,-1.8),(0,0,-2.4),40),(12.5,(.6,-11.4,.2),(.2,0,-.9),40),(13.7,(1.9,-8.2,-1.2),(1.9,0,-1.7),40),(15.0,(2.7,-9.4,-2.0),(2.3,0,-2.7),40),(16.3,(.8,-13.2,1.6),(.25,0,-.3),40),(19.0,(-.5,-12.8,1.6),(0,0,-.7),40),(20.9,(-1.0,-14.4,2.2),(0,0,-1.0),40),(22.5,(-.4,-14.0,3.0),(0,0,.6),40),(23.9,(.3,-13.0,3.9),(0,0,3.6),40),(25.3,(1.0,-13.2,3.9),(-.05,0,3.2),40),(TOTAL,(1.4,-9.4,2.9),(-.45,0,1.55),40)]
 exec(open(P+"camk.py").read()); RA=np.array([[*a,*b_] for a,b_,_ in [camk((f%NF)/FPS) for f in range(NF)]]); gk_=np.exp(-.5*(np.arange(-15,16)/5.)**2); gk_/=gk_.sum(); SM=np.stack([np.convolve(np.pad(RA[:,k],15,mode="wrap"),gk_,"valid") for k in range(6)],1); cd.lens=40; cq=[]; cl=[]
 for f in range(-1,NF+1): c,g_=Vector(SM[f%NF][:3]),Vector(SM[f%NF][3:]); cl.append(c); cq.append((g_-c).to_track_quat("-Z","Y"))
 for a,b_ in zip(cq,cq[1:]): b_.make_compatible(a)
@@ -168,7 +168,7 @@ anim(cam,"location",cl); anim(cam,"rotation_quaternion",cq)
 def hide(o,rngs):
     for q in [o]+list(o.children_recursive):
         for t_ in [-1/30]+[x for r_ in rngs for x in r_ if x>=0]: q.hide_render=not any(a<=t_<b_ for a,b_ in rngs); q.keyframe_insert("hide_render",frame=round(t_*FPS))
-hide(MA,[(-1,2.6),(2.75,8),(21.9,99)]); hide(NE,[(-1,.75),(3.7,6.5),(26.5,99)]); hide(FT,[(15.1,20.2)])
+hide(MA,[(-1,2.6),(2.95,8),(21.9,99)]); hide(NE,[(-1,.75),(3.7,6.5),(26.5,99)]); hide(FT,[(15.1,20.2)])
 e=sc.eevee; sc.render.engine="BLENDER_EEVEE"; sc.render.resolution_x,sc.render.resolution_y=1080,1920; sc.render.fps=FPS; sc.frame_start,sc.frame_end=0,NF-1
 e.taa_render_samples=8; e.use_gtao=True; e.gtao_distance=.8; e.use_soft_shadows=True; e.shadow_cascade_size="2048"; e.use_motion_blur=True; e.motion_blur_shutter=.5; e.motion_blur_steps=1; e.motion_blur_max=40; e.use_bloom=True; e.bloom_intensity=.05; e.bloom_threshold=.9; e.bloom_radius=5.5
 sc.view_settings.view_transform="Standard"; sc.render.image_settings.file_format="JPEG"; sc.render.image_settings.quality=96; sc.render.use_persistent_data=True

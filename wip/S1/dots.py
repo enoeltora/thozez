@@ -25,7 +25,7 @@ tv=np.stack([xv,-.12-.80*np.abs(np.sin(ang+.5)),zv(xv)+.95*np.cos(ang*.9)],1); e
 up=np.stack([r.uniform(-3,3,NH),r.uniform(-.75,-.25,NH),r.uniform(-4.3,-1.2,NH)],1); T2=np.where((gk==0)[:,None],tv,np.where((gk==1)[:,None],tn,up)); go=np.where(gk==0,9.1+1.2*r.random(NH),np.where(gk==1,10.8+2.0*r.random(NH),rel+.5+.5*r.random(NH))); dur=np.where(gk==1,1.9,1.5); hR=r.uniform(.045,.078,NH)
 def his(t):
     u=mj((t-rel)/.75)[:,None]; p=h0*(1-u)+h1*u; v=mj((t-go)/dur)[:,None]*(rel<90)[:,None]; p=p*(1-v)+T2*v+np.sin(np.pi*v)*np.array([0,-.35,.3]); p=p+wob(t,hP)*(.012+.05*u)
-    fade=1-ss((t-(20.2+2.2*hP[:,1]))/.7)*(rel<90); back=ss((t-24.2-hP[:,2])/1.); R=hR*fade
+    fade=(1-ss((t-(20.2+2.2*hP[:,1]))/.7)*(rel<90))*(1-ss((t-(11.6+1.6*hP[:,1]))/.6)*((gk==0)&(hP[:,2]<.72))); back=ss((t-24.2-hP[:,2])/1.); R=hR*fade
     k=(t>24.1)&(rel<90); p=np.where(k[:,None],h0+wob(t,hP)*.012,p); R=np.where(k,hR*back,R); return p,R
 # ---- plasma leaking out of the vessel
 NP=420; pT=10.75+1.9*r.random(NP); pP=r.random((NP,3)); x0=r.uniform(-2.4,2.4,NP); pA=np.stack([x0,-.25-.4*pP[:,0],zv(x0)+.45],1); x1=x0*.75+r.normal(size=NP)*.35; pB=np.stack([x1,-.22-.35*pP[:,1],-4.0+3.35*pP[:,2]*np.exp(-(x1/2.2)**2)],1); pR=r.uniform(.03,.06,NP)

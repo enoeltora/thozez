@@ -48,7 +48,7 @@ def finger(name,seed=1,parent=None,loc=(0,0,0),nt=256,L=10.,cz=0.):
     for i in zi:
         for j in tj:
             u=(z[i]-.22)/2.53; v=(th[j]-math.pi)/.82; e_=min(1,(1-abs(v)**6)*(1-abs(2*u-1)**10)*3); vs.append(p0[i,j]+n[i,j]*(-.04+.12*max(0,e_)))
-    w=len(tj); pyd("nl"+name,vs,[(a*w+b,a*w+b+1,(a+1)*w+b+1,(a+1)*w+b) for a in range(len(zi)-1) for b in range(w-1)],mNAIL,o)
+    w=len(tj); pyd("nl"+name,vs,[(a*w+b,a*w+b+1,(a+1)*w+b+1,(a+1)*w+b) for a in range(len(zi)-1) for b in range(w-1) if abs((b+.5)/(w-1)*2-1)**5+abs(((a+.5)/(len(zi)-1)*2-1))**3.2<1.02],mNAIL,o)
     lathe("cf"+name,[(1.4,6.9),(1.86,6.85),(1.92,6.95),(1.92,7.5),(1.86,7.6),(1.4,7.6)],mSIL,o,(0,0,cz),n=96); lathe("cr"+name,[(1.93,7.1),(1.97,7.12),(1.97,7.32),(1.93,7.34)],mRED,o,(0,0,cz),n=96)
     return o,K,W
 def setw(F,w,f): o,K,W=F; K.value=w; K.keyframe_insert("value",frame=f); W.outputs[0].default_value=w; W.outputs[0].keyframe_insert("default_value",frame=f)

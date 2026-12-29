@@ -89,7 +89,7 @@ def caption(img, t, CY=1500, S=60):
         end = False
         if end: S, CY = 46, 235
         sp = FI(HEAD, S).getlength(" "); it = [(w[0], w[0].strip(".,?:").lower() in EMPH) for w in c]; ws = [cmask(x, e, S)[3] for x, e in it]; tot = sum(ws) + sp * (len(ws) - 1); x = 500 if end else (W - tot) / 2; out = 1 - ease((t - a1 + 0.12) / 0.12)
-        if False: pa_ = eout((t - a0) / .22) * out; img.paste((14, 10, 12), (int(x - 34), CY - 66), mul(rrect_mask(int(tot + 68), 98, 28), .66 * pa_))
+        if True: pa_ = eout((t - a0) / .22) * out; img.paste((14, 10, 12), (int(x - 34), CY - 66), mul(rrect_mask(int(tot + 68), 98, 28), .58 * pa_))
         for (tx, e), wd, w in zip(it, ws, c):
             u = eout((t - w[1] + 0.08) / 0.28)
             if u > 0.01: ctext(img, tx, e, S, x, CY, u * out, (1 - u) * 7, (1 - u) * 12, False)
@@ -97,8 +97,8 @@ def caption(img, t, CY=1500, S=60):
 def title(img, t):
     small, big, t1 = TITLE; o = ease((t - t1 + 0.4) / 0.4)
     if o >= 1: return
-    for i, ln in enumerate(small): ctext(img, ln, False, 96, 72, 236 + i * 104, 1 - o, o * 8, -o * 20)
-    ctext(img, big, True, 200, 64, 236 + len(small) * 104 + 66, 1 - o, o * 9, -o * 26)
+    for i, ln in enumerate(small): ctext(img, ln, False, 96, 72, 278 + i * 104, 1 - o, o * 8, -o * 20)
+    ctext(img, big, True, 185, 64, 278 + len(small) * 104 + 62, 1 - o, o * 9, -o * 26)
 def callouts(img, t):
     """thin line and small name beside the part, follows it"""
     for key, name, a0, a1, side in CALL:
@@ -130,7 +130,7 @@ _cache = {}
 def ld(j):
     j = max(0, min(j, NF - 1))
     if j not in _cache:
-        if len(_cache) > 4: _cache.clear()
+        if len(_cache) > 6: _cache.clear()
         _cache[j] = Image.open(f"{FR}/f_{j:05d}.png").convert("RGB")
     return _cache[j]
 y_, x_ = np.mgrid[0:H, 0:W]; dd = np.sqrt(((x_ - W / 2) / (W / 2)) ** 2 + ((y_ - H / 2) / (H / 2)) ** 2)
@@ -143,6 +143,7 @@ TOPB = Image.fromarray((np.repeat(np.clip(0.7 * np.clip(1 - np.abs(_yy - 290) / 
 BOTB = Image.fromarray((np.repeat(np.clip(0.72 * np.clip((_yy - 1180) / 420, 0, 1) ** 1.3, 0, 0.75), W, 1) * 255).astype(np.uint8), "L")
 import cv2
 from film import film
+from tden import tden
 def mblur(im, v):
     """camera motion blur along the on-screen motion (180-degree shutter)"""
     vx, vy = v[0] * 0.5 * 720 / 1080, v[1] * 0.5 * 720 / 1080; L = math.hypot(vx, vy)
@@ -155,7 +156,7 @@ def frame(fi):
     t = fi / FPS
     try: v = json.load(open(f"{AN}/a_{min(fi, NF - 1):05d}.json"))["v"]
     except Exception: v = (0, 0)
-    img = Image.fromarray(film(np.asarray(ld(fi))[..., ::-1], fi)[..., ::-1])
+    img = Image.fromarray(film(tden(*[np.ascontiguousarray(np.asarray(ld(j))[..., ::-1]) if 0 <= j < NF else None for j in (fi - 1, fi, fi + 1)]), fi)[..., ::-1])
     label(img, t); callouts(img, t); title(img, t); caption(img, t); end_cta(img, t)
     put_text(img, "Illustration", 40, 1862, 22, "Medium", (255, 255, 255) if np.asarray(img.crop((30, 1830, 190, 1880)).convert("L")).mean() < 150 else (60, 54, 58), 0.65)
     return img
@@ -166,6 +167,6 @@ if __name__ == "__main__":
     else:
         a, b, out = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
         ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                              "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "19", "-preset", "medium", out], stdin=subprocess.PIPE)
+                              "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "21", "-preset", "medium", out], stdin=subprocess.PIPE)
         for fi in range(a, b): ff.stdin.write(frame(fi).tobytes())
         ff.stdin.close(); ff.wait()

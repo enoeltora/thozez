@@ -1,6 +1,17 @@
 # world_film: the DEFAULT style (person, Dec 24-25, 2026). Example: #29 "Kamu diam? Salah." (44.4 s)
 
-THE SECTIONS "SMOOTH", "COLOUR STANDARD", "HERO MACHINE" AND "TURN VIEWS INTO FOLLOWERS" ARE THE PERSON'S NEWEST WISHES (Dec 28-29). Where the task prompt gives older numbers, use these: 60% resolution, 8 samples (`fast()`), 19-24 s (longer only if the point would not land), near-black colour stage, follow line instead of the share line.
+## REALISTIC, HIGH-PRODUCTION 3D: the default for every video (person, Dec 29 12:49-12:53: "make 3d modeling like high production, make it more realistic like from the reference", @anatomy.of.objects engine and car)
+Tools: `real.py` (exec look, motion, mech, real). Working example: `ex_engine/` (engine.py = cutaway motorbike engine with exact slider-crank motion, edemo.py, cues.py, r.py). Measured on their frames: median brightness 5-13, almost 0% vivid colour. The METAL and the LIGHT carry the picture; colour is one accent. Ours is RED (cut faces, the explained part) plus a warm glow where energy really is (fire, heat, current).
+1. MATERIALS `metals()`: steel, ground, forged, alu (sand cast), dark, chrome, black, red, copper, brass, ceramic, rubber, heat (tinted pipe). `real(name, hex, rough, kind)` makes new ones: lathe grooves, brushed, cast grain, polish, paint, rubber, with dirt in corners and worn bright edges. At least 5 different finishes in one hero object; neighbouring parts never share a finish.
+2. LIGHT `darkroom()`: long strip lights in a painted panorama, dark blue room, faint red corner. No floor needed: the object floats. If something burns out, lower `power` (default .42), don't grey it. Point lights only for real sources (spark, lamp, screen).
+3. MODELLING: build from the real thing, with real proportions. Every part has a chamfer, a groove, a bolt, a hole or a lip. Thin parts have thickness. Round things use 96+ segments and smooth profiles. Mechanisms move by exact geometry (see `pose()`), never by eye.
+4. CUTAWAY: cut faces in the red `Rcut` material with fine machining marks, everything else bare metal.
+5. MACRO: at least one shot fills the frame with the mechanism (60 mm or longer, f/4), so the surface detail is seen.
+6. NON-MACHINES get the same treatment: skin with pores, fine hairs, oil sheen and warm translucency; eyes and insects wet and glassy; food with crumbs, oil, steam; buildings with dirt, seams, lit windows. Real photo references first; no toy or doll look except for simple crowds or diagrams.
+7. REALISM IS NOT THE HOOK. On that account most reels got 700-5,500 views (best 52.3K), while a clear "why does it...?" machine story got 6.5M. So: our question, series, voice and explanation stay in front; this look makes them believable.
+Coloured `pal()` paint from the section below stays allowed for parts that must be told apart in an explanation; the surrounding machine uses real metals. The `check()` target "some cool" does not apply here.
+
+THE SECTIONS "REALISTIC", "SMOOTH", "COLOUR STANDARD", "HERO MACHINE" AND "TURN VIEWS INTO FOLLOWERS" ARE THE PERSON'S NEWEST WISHES (Dec 28-29). Where the task prompt gives older numbers, use these: 60% resolution, 8 samples (`fast()`), 19-24 s (longer only if the point would not land), near-black colour stage, follow line instead of the share line.
 
 ## SMOOTH MOTION + SMOOTH SOUND (person, Dec 29 02:03: "make sure the motions are smooth also with the sfx smooth"). Measured rules, for every video.
 MOTION

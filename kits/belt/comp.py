@@ -79,17 +79,19 @@ _DK = {}
 def is_dark(k, a0, a1, cy):
     """dark text when the picture behind the caption is bright"""
     if k not in _DK:
-        try: b = np.asarray(Image.open(f"{FR}/f_{int((a0 * 0.4 + a1 * 0.6) * FPS):05d}.png").convert("L").resize((108, 192)))[int(cy / 10) - 7:int(cy / 10) + 3, 26:82]; _DK[k] = np.percentile(b, 12) > 138
+        try: b = np.asarray(Image.open(f"{FR}/f_{int((a0 * 0.4 + a1 * 0.6) * FPS):05d}.png").convert("L").resize((108, 192)))[int(cy / 10) - 7:int(cy / 10) + 3, 26:82]; _DK[k] = np.median(b) > 128
         except Exception: _DK[k] = False
     return _DK[k]
 def caption(img, t, CY=1500, S=60):
     for k, c in enumerate(CH):
         a0 = c[0][1] - 0.06; a1 = CH[k + 1][0][1] - 0.06 if k + 1 < len(CH) else TOTAL
         if not a0 <= t < a1 or t < TITLE[2]: continue
-        sp = FI(HEAD, S).getlength(" "); it = [(w[0], w[0].strip(".,?:").lower() in EMPH) for w in c]; ws = [cmask(x, e, S)[3] for x, e in it]; tot = sum(ws) + sp * (len(ws) - 1); x = (W - tot) / 2; out = 1 - ease((t - a1 + 0.12) / 0.12)
+        end = c[0][1] > 18.0
+        if end: S, CY = 54, 430
+        sp = FI(HEAD, S).getlength(" "); it = [(w[0], w[0].strip(".,?:").lower() in EMPH) for w in c]; ws = [cmask(x, e, S)[3] for x, e in it]; tot = sum(ws) + sp * (len(ws) - 1); x = 72 if end else (W - tot) / 2; out = 1 - ease((t - a1 + 0.12) / 0.12)
         for (tx, e), wd, w in zip(it, ws, c):
             u = eout((t - w[1] + 0.08) / 0.28)
-            if u > 0.01: ctext(img, tx, e, S, x, CY, u * out, (1 - u) * 7, (1 - u) * 12, is_dark(k, a0, a1, CY))
+            if u > 0.01: ctext(img, tx, e, S, x, CY, u * out, (1 - u) * 7, (1 - u) * 12, True if end else is_dark(k, a0, a1, CY))
             x += wd + sp
 def title(img, t):
     small, big, t1 = TITLE; o = ease((t - t1 + 0.4) / 0.4)
@@ -113,7 +115,7 @@ def label(img, t):
     l = Image.new("L", (W, 60), 0); ImageDraw.Draw(l).text((64, 40), f"Thozez  /  {NUMBER}   \u00b7   {LABEL}", font=f, fill=255, anchor="ls"); img.paste((255, 246, 242) if BR(img) < 150 else (40, 34, 38), (0, 128), mul(l, 0.85))
 def end_cta(img, t):
     a = eout((t - (TOTAL - 1.35)) / 0.5)
-    if a > 0.01: w1 = cmask("Follow for ", False, 42)[3]; w2 = cmask("more", True, 42)[3]; x = (W - w1 - w2) / 2; dk = is_dark('e', TOTAL - 1.2, TOTAL - .2, 1590); ctext(img, "Follow for ", False, 42, x, 1590, a, (1 - a) * 5, dark=dk); ctext(img, "more", True, 42, x + w1, 1590, a, (1 - a) * 5, dark=dk)
+    if a > 0.01: w1 = cmask("Follow for ", False, 42)[3]; w2 = cmask("more", True, 42)[3]; x = 72; dk = True; ctext(img, "Follow for ", False, 42, x, 505, a, (1 - a) * 5, dark=dk); ctext(img, "more", True, 42, x + w1, 505, a, (1 - a) * 5, dark=dk)
 _cache = {}
 def ld(j):
     j = max(0, min(j, NF - 1))

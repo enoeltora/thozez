@@ -88,7 +88,6 @@ def caption(img, t, CY=1500, S=60):
         if not a0 <= t < a1 or t < TITLE[2]: continue
         end = c[0][1] > 22.2
         if end: S, CY = 60, 420
-        if end: S, CY = 46, 235
         sp = FI(HEAD, S).getlength(" "); it = [(w[0], w[0].strip(".,?:").lower() in EMPH) for w in c]; ws = [cmask(x, e, S)[3] for x, e in it]; tot = sum(ws) + sp * (len(ws) - 1); x = (W - tot) / 2; out = 1 - ease((t - a1 + 0.12) / 0.12)
         if True: pa_ = eout((t - a0) / .22) * out; img.paste((14, 10, 12), (int(x - 34), CY - 66), mul(rrect_mask(int(tot + 68), 98, 28), .58 * pa_))
         for (tx, e), wd, w in zip(it, ws, c):

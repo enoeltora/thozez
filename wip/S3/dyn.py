@@ -3,7 +3,7 @@ import numpy as np, math
 T=27.5; Q=np.array([0.,0.,1.2]); D=2.6; R0=.42; CC=4.; AA=6.2; BB=math.sqrt(AA*AA-CC*CC); F2=Q+np.array([2*CC,0,0])
 def mj(u): u=min(1.,max(0.,u)); return u*u*u*(10-15*u+6*u*u)
 def nmj(u): u=np.clip(u,0,1); return u**3*(10-15*u+6*u*u)
-EV=[(.12,.95)]+[(h-.16,h) for h in (2.95,3.4,3.85,4.3)]+[(6.75,8.95)]+[(13.+.45*i-.16,13.+.45*i) for i in range(22)]; EV.append((T+.12,T+.95)); NE=len(EV); SLOW=5
+EV=[(.03,.95)]+[(h-.16,h) for h in (2.95,3.4,3.85,4.3)]+[(6.75,8.95)]+[(13.+.45*i-.16,13.+.45*i) for i in range(22)]; EV.append((T+.03,T+.95)); NE=len(EV); SLOW=5
 KT=[-.6,0.]; KS=[-.75,-.45]
 for k,(a,b) in enumerate(EV):
     if k==SLOW: KT+=[5.6,a]; KS+=[k*D-.80,k*D-.26]
@@ -28,14 +28,14 @@ def drop(t):                                       # hero drop: ball -> pancake 
     X=x*R0*(1+(.15-1)*p)*(1+p*1.5*rad**7); sp=(1+(gr-1)*p)*(1+p*rad**3*(.035*np.sin(7*ph+.6)+.022*np.sin(12*ph-1.1*u)+.015*np.sin(19*ph)))
     X+=p*.018*np.sin(rad*17-max(0,u)*7)*math.exp(-max(0,u)*.35)*np.sign(x); X+=p*.10*(1-rad**2)                       # the pulse pushes the middle forward
     w=1+.035*math.sin(6.5*t)*(1-min(1,abs(p))); k2=1-mj((t-b)/.12); V=np.stack([X*k2,y*R0*sp*k2/w,zz*R0*sp*k2*w+z],1)
-    heat=(math.exp(-(max(0,u)/.5))*mj(u/.08) if u>0 else 0); e=.05+2.2*heat*np.clip(-x+.25,0,1)*np.exp(-(rad/.6)**2)+.35*mj((t-b+.12)/.12)+.10*max(0,p); return V+Q,e*np.ones(len(x)),np.ones(len(x))*.9
+    heat=(math.exp(-(max(0,u)/.5))*mj(u/.08) if u>0 else 0); e=.004+1.6*heat*np.clip(-x+.25,0,1)*np.exp(-(rad/.6)**2)+.25*mj((t-b+.12)/.12)+.05*max(0,p)*np.exp(-(rad/.5)**2); return V+Q,e*np.ones(len(x)),np.ones(len(x))*.9
 def others(t):                                     # heights of the drops still above
     k=alive(t); return [Q[2]+(k+i)*D-fall(t) for i in (1,2)]
 def beam(t):                                       # laser: length 0-1, strength
     L=S=0.
     for k,(a,b) in enumerate(EV):
         sl=k in (0,SLOW,NE-1)
-        for h,s,w in ((a,.55,.26 if sl else .07),(b,1.,.34 if sl else .12)):
+        for h,s,w in ((a,.55,.42 if sl else .07),(b,1.,.34 if sl else .12)):
             u=t-h; pre=.16 if sl else .06
             if -pre<=u<w: q=s*(1-mj((u-.35*w)/(.65*w))); L,S=max(L,mj((u+pre)/pre)),max(S,q)
     return L,S
@@ -46,7 +46,7 @@ def sparks(t,ico):
         k=max([j for j,(a,b) in enumerate(EV) if t>=b and j%2==gp] or [-1])
         if k<0: V[GRP==gp]=Q; continue
         u=t-EV[k][1]; sl=k==SLOW; life=3.6 if sl else 1.0; q=(1-np.exp(-u*(1.1 if sl else 3.)))/1.; m=GRP==gp; f=max(0,1-u/life)
-        P=DIR[m]*(SPD[m]*q)[:,None]; P[:,2]-=.10*u*u*(.3 if sl else 1); s=SZ[m]*min(1,f*1.8)*(u>0); V[m]=Q+P[:,None]+ico[None]*s[:,None,None]; E[m]=(1.2+4*HOT[m])*f
+        P=DIR[m]*(SPD[m]*q)[:,None]; P[:,2]-=.10*u*u*(.3 if sl else 1); s=SZ[m]*min(1,f*1.8)*(u>0)+2e-4; V[m]=Q+P[:,None]+ico[None]*s[:,None,None]; E[m]=(1.2+4*HOT[m])*f
     return V.reshape(-1,3),np.repeat(E,len(ico)),np.repeat(HOT,len(ico))
 # ---- light: blast -> collector -> focus (all paths have the same length 2a), then mirrors to the wafer
 def ell(r): return Q[0]+CC-AA*math.sqrt(1-(r/BB)**2)
@@ -56,7 +56,7 @@ def tfaces(n,k): return [((i*k+j)*4+q,(i*k+j)*4+(q+1)%4,(i*k+j)*4+4+(q+1)%4,(i*k
 RY=[]
 for r,n in ((.75,8),(1.4,14),(2.05,20),(2.65,26)):
     for i in range(n): q=2*math.pi*(i+.5*(n%3))/n; m=np.array([ell(r),Q[1]+r*math.cos(q),Q[2]+r*math.sin(q)]); RY.append(np.concatenate([np.linspace(Q,m,14),np.linspace(m,F2,34)[1:]]))
-RY=np.array(RY); RL=np.concatenate([np.zeros((len(RY),1)),np.cumsum(np.linalg.norm(np.diff(RY,axis=1),axis=2),1)],1); RT=tubes(RY,np.full(RY.shape[:2],.011)); LEN=2*AA
+RY=np.array(RY); RL=np.concatenate([np.zeros((len(RY),1)),np.cumsum(np.linalg.norm(np.diff(RY,axis=1),axis=2),1)],1); RT=tubes(RY,np.full(RY.shape[:2],.0075)); LEN=2*AA
 def lit(t):                                        # 0-1 fades for the two times the light is explained
     return mj((t-12.5)/.3)*(1-mj((t-17.0)/.5))+mj((t-21.3)/.5)*(1-mj((t-23.5)/.5))
 def rays(t):
@@ -71,18 +71,18 @@ BL=poly(BP); BS=np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(BL,axis=0),
 def front(t): return mj((t-14.45)/2.0)*BLEN*1.02 if t<20 else 99.
 NS=12
 def light(t):
-    d=np.gradient(BL,axis=0); d/=np.linalg.norm(d,axis=1)[:,None]; y=np.array([0,1.,0]); c=np.cross(d,y); a=np.arange(NS)*2*np.pi/NS; f=front(t); on=nmj((f-BS)/.25)*(1-mj((t-22)/.5)); r=(.060+.016*np.sin(BS*5-t*13))*on+1e-5
+    d=np.gradient(BL,axis=0); d/=np.linalg.norm(d,axis=1)[:,None]; y=np.array([0,1.,0]); c=np.cross(d,y); a=np.arange(NS)*2*np.pi/NS; f=front(t); on=nmj((f-BS)/.25)*(1-mj((t-18.45)/.4)); r=(.060+.016*np.sin(BS*5-t*13))*on+1e-5
     V=BL[:,None]+(np.cos(a)[None,:,None]*y+np.sin(a)[None,:,None]*c[:,None])*r[:,None,None]; e=on*(1.5+1.3*np.exp(-(((BS-t*7)%2.4-1.2)/.3)**2)); return V.reshape(-1,3),np.repeat(e,NS),np.zeros(len(BS)*NS)
 # ---- wafer: the stage moves, the light stays; dies are drawn one by one
-PX,PY=.46,.54; DIES=[(i,j) for j in range(-4,5) for i in range(-4,5) if (abs(i*PX)+PX/2)**2+(abs(j*PY)+PY/2)**2<2.02**2]; SEQ=[(i,-j) for j,row in ((0,1),(1,-1)) for i in ([-3,-2,-1,0,1,2,3] if row>0 else [3,2,1,0,-1,-2,-3])]; TE=16.35; DT=.27
+PX,PY=.46,.54; DIES=[(i,j) for j in range(-4,5) for i in range(-4,5) if (abs(i*PX)+PX/2)**2+(abs(j*PY)+PY/2)**2<2.02**2]; SEQ=[(i,-j) for j,row in ((0,1),(1,-1)) for i in ([-3,-2,-1,0,1,2,3] if row>0 else [3,2,1,0,-1,-2,-3])]; TE=16.35; DT=.30
 def stage(t):
-    x=(t-TE)/DT; k=int(math.floor(x)); u=mj((x-k)/.45-0.) if k>=0 else 1.; k=min(max(k,0),len(SEQ)-1); a=np.array(SEQ[max(0,k-1)],float); b=np.array(SEQ[k],float); p=a+(b-a)*u; return -p[0]*PX,-p[1]*PY
+    x=(t-TE)/DT; k=int(math.floor(x)); u=mj((x-k)/.72) if 0<=k<len(SEQ) else 1.; k=min(max(k,0),len(SEQ)-1); a=np.array(SEQ[max(0,k-1)],float); b=np.array(SEQ[k],float); p=a+(b-a)*u; return -p[0]*PX,-p[1]*PY
 NR=8
 def dies(t):                                       # r = printed 0-1, e = fresh glow; vertices keep their order: die, row, side
     E=[];RR=[]
     for d in DIES:
-        k=SEQ.index(d) if d in SEQ else (-99 if d[1]>0 else 999); u=(t-TE-k*DT-.10)/.17
-        for q in range(NR+1): v=q/NR; f=u*1.2-.1; pr=float(np.clip((f-v)/.12,0,1)) if k>-90 else 1.; age=(u-1)*.17; RR+=[pr]*2; E+=[(2.2*math.exp(-((v-f)/.14)**2) if 0<=u<=1.2 else 0)+pr*(1.1*math.exp(-max(0,age)/.45) if k>-90 else 0)]*2
+        k=SEQ.index(d) if d in SEQ else (-99 if d[1]>0 else 999); u=(t-TE-k*DT-.17)/.13
+        for q in range(NR+1): v=q/NR; f=u*1.2-.1; pr=float(np.clip((f-v)/.12,0,1)) if k>-90 else 1.; age=(u-1)*.13; RR+=[pr]*2; E+=[(2.2*math.exp(-((v-f)/.14)**2) if 0<=u<=1.2 else 0)+pr*(1.1*math.exp(-max(0,age)/.45) if k>-90 else 0)]*2
     return np.array(E),np.array(RR)
 # ---- comparison: long wave = coarse lines, short wave = fine lines
 SL=np.array([10.,-5.3,-4.2]); X1=[SL[0]-.69+(i-1)*.40 for i in range(3)]; X2=[SL[0]+.69+(i-6.5)*.086 for i in range(14)]; Y0,Y1=SL[1]-1.15,SL[1]+1.15; HW=2.3

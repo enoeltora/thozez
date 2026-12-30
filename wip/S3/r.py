@@ -10,7 +10,7 @@ def go(n,f,x): v,e,r=f(x); put(D(n),e,r,v)
 def upd(x):
     go("drop",dyn.drop,x); v,e,r=dyn.sparks(x,ICO); put(D("sparks"),e,r,v)
     if 12.4<x<24.2: go("rays",dyn.rays,x)
-    if 14.3<x<22.6: go("light",dyn.light,x)
+    if 14.3<x<21.6: go("light",dyn.light,x)
     if 14.3<x<19.6: e,r=dyn.dies(x); put(D("dies"),e,r)
     if 17.9<x<21.5: go("waves",dyn.waves,x)
 for f in ([int(round(float(x)*30)) for x in a[2:]] if t else range(int(a[2]),sc.frame_end+1,int(a[3]))):

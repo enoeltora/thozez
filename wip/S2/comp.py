@@ -16,7 +16,7 @@ import json
 LAB=json.load(open("lab.json"))
 def pill(t,c):
     f=font(38,800); d=ImageDraw.Draw(Image.new("RGBA",(9,9))); w=int(d.textlength(t,font=f))+40; im=Image.new("RGBA",(w,64),(0,0,0,0)); d=ImageDraw.Draw(im); d.rounded_rectangle((0,0,w-1,63),16,fill=(12,12,15,220)); d.text((w/2,32),t,font=f,fill=c,anchor="mm"); return np.array(im)
-PL=[("col",pill("kabel kolom","#CFEFFF"),5.35,6.7,-60,-300,(255,239,207)),("row",pill("kabel baris","#CFEFFF"),5.35,6.7,-60,230,(255,239,207)),("arc",pill("medan listrik","#CFEFFF"),8.5,10.1,-40,-330,(255,239,207)),("low",pill("sinyal turun","#FF5560"),15.5,16.4,-380,260,(96,85,255)),("low",pill("terendah","#FF5560"),17.35,18.3,-420,150,(96,85,255)),("chip",pill("chip pembaca","#FFFFFF"),16.75,18.5,-330,110,(255,255,255))]
+PL=[("col",pill("kabel kolom","#CFEFFF"),5.35,6.7,-60,-300,(255,239,207)),("row",pill("kabel baris","#CFEFFF"),5.35,6.7,-60,230,(255,239,207)),("low",pill("sinyal turun","#FF5560"),15.5,16.4,-380,260,(96,85,255)),("low",pill("terendah","#FF5560"),17.35,18.3,-420,150,(96,85,255)),("chip",pill("chip pembaca","#FFFFFF"),16.75,18.5,-330,110,(255,255,255))]
 def labels(im,i):
     t=i/30
     for k,p,a,b,dx,dy,c in PL:

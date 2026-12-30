@@ -1,6 +1,6 @@
 import bpy,sys,os,time,numpy as np
 sys.path.insert(0,"/home/claude/mot"); import dyn
-a=sys.argv[sys.argv.index("--")+1:]; sc=bpy.context.scene; sc.render.resolution_percentage=int(a[1]); t=a[0]=="t"; os.makedirs("test",exist_ok=True); os.makedirs("frames",exist_ok=True); sc.eevee.taa_render_samples=8
+a=sys.argv[sys.argv.index("--")+1:]; sc=bpy.context.scene; sc.render.resolution_percentage=int(a[1]); t=a[0]=="t"; os.makedirs("test",exist_ok=True); os.makedirs("frames",exist_ok=True); sc.eevee.taa_render_samples=8; sc.camera.data.dof.use_dof=False
 D=lambda n:bpy.data.objects[n].data; ICO=np.load("/home/claude/mot/ico.npy")
 def upd(x):
     m=D("gas"); v,e,r=dyn.gas(x,ICO); m.vertices.foreach_set("co",v.astype(np.float32).ravel()); m.attributes["e"].data.foreach_set("value",e.astype(np.float32)); m.attributes["r"].data.foreach_set("value",r.astype(np.float32)); m.update()

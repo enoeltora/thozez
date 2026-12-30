@@ -15,7 +15,7 @@ import json
 LAB=json.load(open("lab.json"))
 def pill(t,c):
     f=font(38,800); d=ImageDraw.Draw(Image.new("RGBA",(9,9))); w=int(d.textlength(t,font=f))+40; im=Image.new("RGBA",(w,64),(0,0,0,0)); d=ImageDraw.Draw(im); d.rounded_rectangle((0,0,w-1,63),16,fill=(12,12,15,220)); d.text((w/2,32),t,font=f,fill=c,anchor="mm"); return np.array(im)
-PL=[("ret",pill("retina","#FFB02E"),3.45,4.6,-330,420,(46,176,255)),("nrv",pill("saraf mata","#FFFFFF"),8.35,9.1,-160,230,(255,255,255)),("brn",pill("otak","#FFFFFF"),9.45,10.2,-260,-330,(255,255,255)),("brn",pill("otak","#FFFFFF"),15.5,16.4,-260,-330,(255,255,255))]
+PL=[("ret",pill("retina","#FFB02E"),3.45,4.35,-330,420,(46,176,255)),("nrv",pill("saraf mata","#FFFFFF"),8.35,9.1,-160,230,(255,255,255)),("brn",pill("otak","#FFFFFF"),9.45,10.2,-260,-330,(255,255,255)),("brn",pill("otak","#FFFFFF"),15.5,16.4,-260,-330,(255,255,255))]
 def labels(im,i):
     t=i/30
     for k,p,a,b,dx,dy,c in PL:

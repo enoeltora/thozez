@@ -1,5 +1,5 @@
 import subprocess,numpy as np,soundfile as sf
-SR=48000; S=1.17; IDS=list(range(9)); GAP=[.05,.15,.30,.25,.25,.25,.25,.30,.30]; end=0; Y=[]; A=[]
+SR=48000; S=1.17; IDS=list(range(9)); GAP=[.05,.12,.25,.22,.22,.2,.2,.25,.28]; end=0; Y=[]; A=[]
 def sil(y,m):
     e=np.sqrt(np.convolve(y**2,np.ones(1440)/1440,"same"))[::480]; q=e<.02; r=[]; st=None
     for k,v in enumerate(q):

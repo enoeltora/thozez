@@ -6,7 +6,7 @@ def font(s,w=700):
 D="#17131A"; C="#FFFFFF"
 # start, end, lines (*bold*), colour, small line
 CAP=[(-1,1.98,["Mesin motormu","*meledak 50 kali*"],C,None),(2.06,3.08,["setiap *detik*"],C,"1 silinder di 6.000 rpm"),(3.16,4.70,["Kita *pelankan*","satu saja"],C,None),
-(4.80,5.76,["1. *Isap*"],C,None),(5.84,7.75,["_Udara_ dan ~bensin~","masuk"],C,None),(7.88,8.86,["2. *Tekan*"],C,None),(8.94,10.98,["Campurannya dijepit","sampai *sesak*"],C,None),
+(4.80,5.76,["1. *Isap*"],C,None),(5.84,7.75,["_Udara_ dan ~bensin~ masuk"],C,None),(7.88,8.86,["2. *Tekan*"],C,None),(8.94,10.98,["Campurannya dijepit","sampai *sesak*"],C,None),
 (11.08,12.62,["3. Busi *memercik*"],C,None),(12.68,13.52,["*Meledak!*"],C,None),(13.60,15.22,["Ledakan itu","mendorong *piston*"],C,None),(15.28,16.22,["memutar *poros*"],C,None),(16.30,17.20,["lalu *roda*"],C,"skema, tanpa gearbox"),
 (17.29,18.16,["4. *Buang*"],C,None),(18.24,19.68,["Gas panas","*menyembur keluar*"],C,None),(19.76,21.12,["Itulah *suara*","motormu"],C,None),
 (21.20,24.40,["Motormu jalan karena","*ribuan ledakan kecil*"],C,None),(24.53,27.15,["PART 6: kok semua HP","*ganti tahun bareng?*"],C,None),(27.23,28.42,["*Follow*","biar nggak ketinggalan"],C,None),(28.48,40,["Mesin motormu","*meledak 50 kali*"],C,None)]

@@ -136,6 +136,12 @@ dx = lambda *a: tuple(D + np.array(a)); area("d1", dx(-5, -4, 4.4), D + np.array
 area("s1", tuple(S + V3((-4.5, -5., 4.))), S, 420, (1., .95, .88)); area("s2", tuple(S + V3((5., -2., -3.))), S, 130, (.5, .72, 1.))
 v = lambda b_, *a: V3(tuple(b_)) + V3(a); O = np.zeros(3); q0 = (v(O, .9, -17.5, 3.9), v(O, .1, 0, 5.35), 50)
 CK = [(0, *q0), (1.35, v(O, -.2, -16.6, 4.1), v(O, .1, 0, 5.4), 50), (2.62, v(B, -1.6, -13.6, 4.5), v(B, 0, 0, 4.35), 50), (4.6, v(B, -.5, -11.3, 3.7), v(B, 0, 0, 4.1), 50), (6.35, v(B, .5, -10.6, 5.2), v(B, 0, 0, 5.35), 50), (8.2, v(B, .7, -9.0, 4.2), v(B, 0, 0, 4.5), 50), (10.7, v(B, -.7, -17.0, 5.8), v(B, 0, 0, 6.9), 50), (12.15, v(O, .5, -14.2, -3.6), v(O, 0, 0, -3.7), 50), (13.4, v(O, .2, -11.0, -3.0), v(O, 0, 0, -2.6), 50), (15.3, v(O, -.3, -7.6, .1), v(O, 0, 0, .25), 50), (17.2, v(O, -.4, -8.6, 2.0), v(O, 0, 0, 2.0), 50), (18.45, v(D, .6, -15.0, 4.0), v(D, 0, 0, 3.7), 50), (20.6, v(D, .1, -14.6, 4.0), v(D, .05, 0, 3.9), 50), (21.75, v(D, 0, -15.4, 4.2), v(D, .05, 0, 4.4), 50), (22.95, v(O, -.8, -24.5, 1.6), v(O, 0, 0, 2.3), 50), (24.7, v(O, .5, -26.5, 1.8), v(O, 0, 0, 2.8), 50), (26.15, S + V3((2.2, -11.4, .9)), S + V3((0, 0, .9)), 50), (27.75, S + V3((1.0, -11.8, .7)), S + V3((0, 0, .9)), 50), (TOTAL, *q0)]
+def lhide(names, seq):                                           # lights only while their station is seen: fewer shadow maps, much faster
+    for n in names:
+        o = bpy.data.objects[n]
+        for t_, h in seq: o.hide_render = h; o.keyframe_insert("hide_render", frame=int(round(t_ * FPS)))
+lhide(["b1", "b2", "b3", "b4"], [(0, True), (1.9, False), (12.0, True)]); lhide(["d1", "d2", "d3", "tl", "tr"], [(0, True), (17.5, False), (22.5, True)]); lhide(["s1", "s2"], [(0, True), (25.2, False), (28.8, True)]); lhide(["moon", "moonL"], [(0, False), (2.6, True), (11.2, False), (18.3, True), (21.9, False), (25.7, True), (28.2, False)]); lhide(["cutL", "gchan", "gcham"], [(0, True), (11.2, False), (18.3, True), (21.9, False), (25.7, True)]); lhide(["glow"], [(0, False), (2.6, True), (21.9, False), (25.7, True), (28.2, False)])
+for n in ("b3", "b4", "d3", "d2", "moonL", "s2"): bpy.data.lights[n].use_shadow = False
 path_cam(c, CK, FPS, TOTAL); run(TOTAL); linear(); sc = bpy.context.scene; sc.render.fps = FPS; sc.frame_start = 0; sc.frame_end = NF - 1
 for a in bpy.data.actions:
     for fc_ in a.fcurves:

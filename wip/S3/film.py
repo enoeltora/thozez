@@ -120,7 +120,7 @@ def hide(ob, seq):
     for o in ob:
         if o.type != "MESH": continue
         for t_, h in seq: o.hide_render = h; o.keyframe_insert("hide_render", frame=int(round(t_ * FPS)))
-hide(family(IN), [(0, True), (3.3, False), (10.4, True)]); hide(family(CL) + [o2], [(0, True), (12.9, False), (19.2, True)]); hide(family(SA) + [bpy.data.objects[n] for n in ("earth", "atmo", "stars")], [(0, True), (24.35, False), (27.95, True)])
+XT = family(bpy.data.objects['xt0']) + family(bpy.data.objects['xt1']); hide([o for o in family(IN) if o not in XT], [(0, True), (3.3, False), (10.4, True)]); hide(XT, [(0, True), (3.65, False), (9.5, True)]); hide(family(CL) + [o2], [(0, True), (12.9, False), (19.2, True)]); hide(family(SA) + [bpy.data.objects[n] for n in ("earth", "atmo", "stars")], [(0, True), (24.35, False), (27.95, True)])
 cen = {(i, j) for i in (-1, 0, 1) for j in (-1, 0, 1)}
 hide([o for c in dyn.COL for o in family(bpy.data.objects[f"ph{c[0]}{c[1]}"]) if c != (0, 0)], [(0, False), (5.6, True), (8.9, False), (14.5, True), (17.5, False), (25.6, True), (26.2, False)])
 # ---------- light and camera ----------

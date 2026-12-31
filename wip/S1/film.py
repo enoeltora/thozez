@@ -21,7 +21,7 @@ def skinobj(n,v,f,m,it=12,k=.10,extra={}):
 def skin(name,sc_=1.):
     M=rimmat(name,"#94583F","#E08A66",.47,.12,3.0,.08); t=NT(M.node_tree); b=M.node_tree.nodes["Principled BSDF"]; tc=t.n("ShaderNodeTexCoord").outputs["Object"]; at=lambda n:t.n("ShaderNodeAttribute",attribute_name=n).outputs["Fac"]
     c=t.mix(t.srange(noise(t,tc,.35),.35,.7),lin("#8A5440"),lin("#B07A60")); c=t.mix(t.math("MULTIPLY",t.srange(noise(t,tc,1.1),.45,.75),.35),c,lin("#A04A3E")); po=t.srange(voro(t,tc,7.*sc_),.02,.16,1.,0.); c=t.mix(t.math("MULTIPLY",po,.35),c,lin("#5A2416")); c=t.mix(t.math("MULTIPLY",at("cav"),.7),c,lin("#3A0E0A")); c=t.mix(t.math("MULTIPLY",at("lip"),.6),c,lin("#8E2E2C")); c=t.mix(t.math("MULTIPLY",at("hair"),.93),c,lin("#0B0708")); c=t.mix(t.math("MULTIPLY",at("nail"),.6),c,lin("#E8B8A4")); t.l.new(c,b.inputs["Base Color"])
-    ln=t.srange(voro(t,tc,2.6*sc_,"DISTANCE_TO_EDGE"),0.,.08,1.,0.); h=t.math("SUBTRACT",t.math("MULTIPLY",noise(t,tc,9.),.35),t.math("ADD",t.math("MULTIPLY",ln,.35),po)); t.l.new(bmpn(t,h,.35,.03),b.inputs["Normal"])
+    ln=t.srange(voro(t,tc,2.6*sc_,"DISTANCE_TO_EDGE"),0.,.08,1.,0.); h=t.math("SUBTRACT",t.math("MULTIPLY",noise(t,tc,9.),.35),t.math("ADD",t.math("MULTIPLY",ln,.07),t.math("MULTIPLY",po,.7))); t.l.new(bmpn(t,h,.35,.03),b.inputs["Normal"])
     old=b.inputs["Emission Color"].links[0].from_socket; hot=t.n("ShaderNodeValue",name="HOT"); hot.outputs[0].default_value=0
     e=t.mix(t.math("MULTIPLY",at("thin"),.35),old,lin("#FF2A12")); e=t.mix(t.math("MULTIPLY",at("canal"),hot.outputs[0]),e,lin("#7CC8FF")); t.l.new(e,b.inputs["Emission Color"]); t.l.new(t.math("ADD",.10,t.math("ADD",t.math("MULTIPLY",at("thin"),.03),t.math("MULTIPLY",t.math("MULTIPLY",at("canal"),hot.outputs[0]),1.1))),b.inputs["Emission Strength"]); return M
 mSKN=skin("skn")
@@ -31,14 +31,14 @@ E0=np.array([0,-6.55,0])
 hv,hf=load("head",(0,0,0),lambda v:~((np.abs(v[:,0]-.2)<2.85)&(np.abs(v[:,2])<3.75)&(v[:,1]<-3)))
 lip=np.exp(-(((hv[:,0]+10.2)/1.1)**2+((hv[:,2]+5.35)/.95)**2+(hv[:,1]/2.3)**4))
 HD=skinobj("head",hv,hf,mSKN,12,.10,dict(lip=lip,hair=hairw(hv)))
-ev,ef=load("ear",E0,lambda v:(np.abs(v[:,0]-.2)<3.3)&(np.abs(v[:,2])<4.2)&(v[:,1]<-3.5)); el=ev-E0; w_=-(el[:,1]+.0)
+ev,ef=load("ear",E0,lambda v:(np.abs(v[:,0]-.2)<3.3)&(np.abs(v[:,2])<4.2)&(v[:,1]<-3.5)); el=ev-E0; ev[:,1]+=.03*Y.ss(np.maximum((np.abs(ev[:,0]-.2)-2.1)/.75,(np.abs(ev[:,2])-3.0)/.75)); w_=-(el[:,1]+.0)
 EA=skinobj("ear",ev,ef,mSKN,40,.09,dict(thin=np.clip((w_-.75-.25*(el[:,0]))/.55,0,1)*(np.hypot(el[:,0]-.3,(el[:,2]-.3)*.75)>1.15),canal=np.exp(-(((el[:,0]+.05)/1.15)**2+((el[:,2]+.35)/1.25)**2)**1.4)*(w_<1.05),hair=hairw(ev)*(w_<.15)))
 anim(mSKN.node_tree,'nodes["HOT"].outputs[0].default_value',[max(ss((t-.45)/.3)*(1-ss((t-1.5)/.5)),ss((t-15.5)/.4)*(1-ss((t-17.1)/.6)),ss((t-28.4)/.3))*(.62+.38*math.sin(2*math.pi*t/.32)) if t<28 else 0. for t in TT],0)
 fv,ff=load("foot",(0,0,Y.FZ)); fl=fv-np.array([0,0,Y.FZ]); nl=sum(np.exp(-((((fl[:,0]-x1-.55)/(r_*.75))**2+((fl[:,1]-y)/(r_*.72))**2)**2))*(fl[:,2]>r_*1.25) for y,x1,r_ in ((-2.25,-14.2,1.12),(-.35,-14.5,.78),(1.05,-13.7,.72),(2.25,-12.6,.68),(3.3,-11.3,.64)))
 mSKF=skin("sknf",.9); FO=skinobj("foot",fv,ff,mSKF,12,.10,dict(nail=np.clip(nl,0,1)))
 f2=obj("foot2",FO.data,None,None,(3.5,15,2*0)); f2.scale=(1,-1,1)
 bv,bf=load("body",(0,0,0)); mTEE=rimmat("tee","#0C0E16","#5A78A8",.8,0,2.6,.20); t=NT(mTEE.node_tree); b=mTEE.node_tree.nodes["Principled BSDF"]; tc=t.n("ShaderNodeTexCoord").outputs["Object"]; t.l.new(bmpn(t,noise(t,tc,6.),.35,.06),b.inputs["Normal"]); skinobj("body",bv,bf,mTEE)
-torus("collar",5.95,.28,mTEE,None,(2.75,0,-17.9),(0,-.10,0))
+torus("collar",5.75,.42,mTEE,None,(2.75,0,-18.0),(0,-.10,0)); torus("collar2",6.0,.75,mTEE,None,(2.8,0,-18.75),(0,-.10,0))
 for y in (-7.5,8): lathe(f"leg{y}",[(5.3,Y.FZ+13),(5.6,Y.FZ+12.8),(5.75,Y.FZ+13.2),(5.7,Y.FZ+15),(6.2,Y.FZ+30),(8.6,-55),(9.,-48)],mTEE,None,(3.2 if y<0 else 6.7,0 if y<0 else 15,0),n=64)
 flr=lathe("floor",[(0,0),(260,0)],mat("flr","#0A0C12",.30,0,.6),None,(0,0,Y.FZ-.02),n=64)
 # ---- hair, brows, lashes
@@ -51,14 +51,14 @@ def strands(name,roots,dirs,L,rad,lift,m=mHAR,seg=4):
 okf=((-(ev[:,1]+6.55)<.15)&((np.abs(ev[:,0]-.2)<2.85)&(np.abs(ev[:,2])<3.75)))[ef].all(1); tri=np.concatenate([hv[hf],ev[ef[okf]]]); nrm=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0]); ar=np.linalg.norm(nrm,axis=1); nrm/=ar[:,None]+1e-9
 pr=ar*(hairw(tri.mean(1))>.35)*(tri.mean(1)[:,1]<2.5); pr*=1; pr/=pr.sum(); NH=14000; q=rng.choice(len(tri),NH,p=pr); u=rng.random((NH,2)); u=np.where(u.sum(1)[:,None]>1,1-u,u); ro=tri[q,0]+(tri[q,1]-tri[q,0])*u[:,:1]+(tri[q,2]-tri[q,0])*u[:,1:]; nn=nrm[q]
 if (nn*(ro-np.array([1,0,3]))).sum()<0: nn=-nn
-cr=np.array([3.4,0,10.8]); tan=ro-cr; tan=tan*np.array([.5,.8,1])+np.array([.9,0,-1.2]); tan=np.where((ro[:,2]>8.)[:,None],np.array([-1.0,-.35,.1])*np.clip((3.5-ro[:,:1])*.4,-1,1),tan); tan+=rng.normal(size=(NH,3))*.45*np.linalg.norm(tan,axis=1)[:,None]*.55; tan-=nn*(tan*nn).sum(1)[:,None]; tan/=np.linalg.norm(tan,axis=1)[:,None]+1e-9
+cr=np.array([3.4,0,10.8]); tan=ro-cr; tan=tan*np.array([.5,.8,1])+np.array([.9,0,-1.2]); kz=Y.ss((ro[:,2:]-6.5)/6.5); tan=tan/np.linalg.norm(tan,axis=1)[:,None]*(1-kz)+np.array([-.75,-.55,-.1])*kz; tan+=rng.normal(size=(NH,3))*.45*np.linalg.norm(tan,axis=1)[:,None]*.55; tan-=nn*(tan*nn).sum(1)[:,None]; tan/=np.linalg.norm(tan,axis=1)[:,None]+1e-9
 Lh=np.interp(ro[:,2],[-6,-1,5,10],[.35,.55,1.2,2.3])*rng.uniform(.7,1.2,NH)*np.clip(hairw(ro),.4,1); strands("hair",ro,(tan,nn),Lh,.042,.42)
 def onhead(p): c,n_,_,_=tree.find_nearest(Vector(p)); return np.array(c),np.array(n_)*(1 if n_.dot(Vector(p)-Vector((0,0,2)))>0 else -1)
 R_=[];N_=[];T_=[]
 for i in range(420): k=rng.random(); p=np.array([-10.2,-1.0,3.75])*(1-k)+np.array([-7.4,-5.4,4.05])*k+np.array([-.6,-.5,.55*math.sin(math.pi*k)+rng.normal(0,.17)*(1.2-.8*k)]); c,n_=onhead(p); R_.append(c); N_.append(n_); d=np.array([.62,-.75,.28-.35*k])+rng.normal(0,.16,3); d-=n_*d.dot(n_); T_.append(d/np.linalg.norm(d))
 strands("brow",np.array(R_),(np.array(T_),np.array(N_)),rng.uniform(.5,.85,420),.032,.25)
 R_=[];N_=[];T_=[]
-for i in range(80): k=i/79; c,n_=onhead(np.array([-9.3,-2.0,.95])*(1-k)+np.array([-8.4,-4.5,1.2])*k); R_.append(c); N_.append(np.array([0,0,1.])); d=np.array([-.85,-.45-.4*k,-.38])+rng.normal(0,.07,3); T_.append(d/np.linalg.norm(d))
+for i in range(80): k=.16+.84*i/79; c,n_=onhead(np.array([-9.3,-2.0,.95])*(1-k)+np.array([-8.4,-4.5,1.2])*k); R_.append(c); N_.append(np.array([0,0,1.])); d=np.array([-.85,-.45-.4*k,-.38])+rng.normal(0,.07,3); T_.append(d/np.linalg.norm(d))
 strands("lash",np.array(R_),(np.array(T_),np.array(N_)),rng.uniform(.55,.8,80),.026,-.18)
 # ---- mosquitoes
 MOS.clear(); MA=mosquito("ma",MHI,None,1.); MB=mosquito("mb",MHI,None,1.)

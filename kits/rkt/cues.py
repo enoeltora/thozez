@@ -5,7 +5,7 @@ FALL = w("it", 1) - .55; IGN = w("lights") - .05; ERL = w("too") - .35; LATE = w
 DUR = 24.5; NUMBER = 62; LABEL = "How a rocket lands standing up"
 TITLE = (["This rocket", "can't hover."], "So how?", 2.6)
 EMPH = {"hover", "standing", "falls", "fins", "engine", "harder", "early", "late", "crashes", "zero", "speed", "height", "stands", "legs"}
-CALL = [("fin", "steering fins", w("fins") - .1, w("air") - .1, 1), ("up", "engine, lowest power", w("lowest") - .1, w("harder") - .05, 3), ("dn", "weight", w("weighs") - .3, ERL - .02, 3)]
+CALL = [("fin", "steering fins", w("fins") - .1, w("air") - .1, 1), ("up", "engine, lowest power", w("lowest") - .1, w("harder") - .05, 3), ("dn", "weight", w("weighs") - .6, ERL - .02, 3)]
 COUNT = []; FLASH = [(CR, .10, .55)]; BARS = (SO + .15, 0, TD)
 GLIDES = [(FALL, 1.2), (w("small") - .2, 1.2), (w("engine", 1) - .5, 1.2), (w("lowest") - .9, 1.4), (ERL, 1.1), (SO - .1, 1.0), (LEGT, 1.4)]
 MORPHS = []; TICKS = [(LEGT + .85, .8, 0)]

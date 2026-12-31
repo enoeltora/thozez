@@ -38,7 +38,7 @@ def rin(z):
     z=np.asarray(z,float); return sum(np.interp(z+o,BP[:,0],BP[:,1]) for o in (-.18,-.09,0,.09,.18))/5-.07
 def sodalev(t): return 5.45+.55*mj((t-TCAP-.3)/1.9)-1.5*mj((t-TJ-.4)/2.6)
 # ---------- tubes ----------
-RT=.92
+RT=.80
 def levL(t): return 3.5+.03*math.sin(5*t)
 def levR(t): return 3.3+1.15*mj((t-19.0)/2.2)-2.2*mj((t-TB)/.55)
 def dome(t): return .55*mj((t-19.6)/1.6)-.75*mj((t-TB)/.3)
@@ -61,8 +61,8 @@ def bub(t):
         x=(2*u[:,2]-1)*np.maximum(w-r-.02,0)+.02*np.sin(4*t+20*u[:,4]); keep=(z<-3.6)|(u[:,5]<.42); r=r*np.where(keep,1,0)
         return pack(np.stack([x,-.02-.06*u[:,4],z],1),r,(.75+.7*u[:,5])*(1+.6*f),I2,NBUB)
     n=NBUB//2; ul,ur=u[:n],u[n:]                               # tubes
-    q=np.mod(ul[:,0]+(t-17)*(.38+.35*ul[:,1]),1.); a=-pi/2+(ul[:,2]-.5)*2.8; z=.25+(levL(t)-.25)*q; r=(.022+.085*ul[:,3]**1.5)*(.5+.8*q)*np.clip((1-q)/.03,0,1)*np.clip(q/.05,0,1)*(ul[:,4]<.5); rL=r; Q=RT-.5*r; PL=np.stack([Q*np.cos(a)-1.2,Q*np.sin(a),z],1)
-    lv=levR(t); q=np.clip(ur[:,0]**.8+.03*(t-19),0,.985); a=-pi/2+(ur[:,2]-.5)*2.8; z=.25+(lv-.25)*q; g=nmj((t-18.4-.8*ur[:,1])/2.4); r=(.028+.25*ur[:,3]**2.2*g*(.4+.6*q))*(1-.75*mj((t-TB)/.25)); Q=RT-.55*r; PR=np.stack([Q*np.cos(a)+1.2,Q*np.sin(a),z],1)
+    q=np.mod(ul[:,0]+(t-17)*(.38+.35*ul[:,1]),1.); a=-pi/2+(ul[:,2]-.5)*2.8; z=.25+(levL(t)-.25)*q; r=(.022+.085*ul[:,3]**1.5)*(.5+.8*q)*np.clip((1-q)/.03,0,1)*np.clip(q/.05,0,1)*(ul[:,4]<.5); rL=r; Q=RT+.1*r; PL=np.stack([Q*np.cos(a)-1.2,Q*np.sin(a),z],1)
+    lv=levR(t); q=np.clip(ur[:,0]**.8+.03*(t-19),0,.985); a=-pi/2+(ur[:,2]-.5)*2.8; z=.25+(lv-.25)*q; g=nmj((t-18.4-.8*ur[:,1])/2.4); r=(.030+.20*ur[:,3]**1.9*g*(.4+.6*q))*(1-.75*mj((t-TB)/.25)); Q=np.minimum(RT+.1*r,.985-r); PR=np.stack([Q*np.cos(a)+1.2,Q*np.sin(a),z],1)
     return pack(np.concatenate([PL,PR])+D,np.concatenate([rL,r]),1.1,I2,NBUB)
 # ---------- ash: a boiling column of lumps ----------
 NASH=430; UA=np.random.default_rng(5).random((NASH,7)); RA=UA[:,5]*2*pi; NV=len(I3); LA=np.stack([LUMP[i%5] for i in range(NASH)])
@@ -72,7 +72,7 @@ def eclock(t):                                                 # (time, started 
     return t-TV,True
 def rot(L,a): c,s=np.cos(a)[:,None],np.sin(a)[:,None]; return np.stack([L[...,0]*c-L[...,1]*s,L[...,0]*s+L[...,1]*c,L[...,2]],2)
 def ash(t):
-    if 18<t<TV-.02: tau,on,k,O=t-TB,True,.34,D+np.array([1.2,0,4.3]); PER=3.2
+    if 18<t<TV-.02: tau,on,k,O=2.4*(t-TB),True,.50,D+np.array([1.2,0,3.6]); PER=3.2
     else: (tau,on),k,O,PER=eclock(t),1.,np.array([0,0,2.95]),6.4
     if on: tau*=1.7
     u=UA; p=np.mod(tau/PER+(np.arange(NASH)*.61803)%1,1.); alive=(tau-p*PER>0) if on else np.ones(NASH,bool)
@@ -85,7 +85,7 @@ def streaks(P,V,s,e,I,st=.055):
     sp=np.linalg.norm(V,axis=1,keepdims=True)+1e-6; d=V/sp; l=(I@np.eye(3)); al=np.einsum('vk,nk->nv',l,d); S=s[:,None,None]; return P[:,None]+l[None]*S+(al*(sp*st))[:,:,None]*d[:,None]*np.minimum(1,s/.02)[:,None,None],np.repeat(e,len(I))
 def emb(t):
     u=UE
-    if 17<t<TV-.05: tau,on,k,O=t-TB,True,.42,D+np.array([1.2,0,3.9])
+    if 17<t<TV-.05: tau,on,k,O=1.25*(t-TB),True,.85,D+np.array([1.2,0,3.7])
     else: (tau,on),k,O=eclock(t),1.,np.array([0,0,3.05])
     L=1.5+1.5*u[:,0]; p=np.mod(tau/L+u[:,1],1.); a=p*L; alive=(tau-a>0) if on else np.ones(NE,bool); bst=1+(.45*math.exp(-tau*1.2) if on and tau>0 else 0)
     ph=u[:,2]*2*pi; vh=(.25+2.3*u[:,3]**1.3); vz=(3.6+4.4*u[:,4])*bst; V=np.stack([vh*np.cos(ph),vh*np.sin(ph),vz-GR*a],1); P=np.stack([vh*np.cos(ph)*a,vh*np.sin(ph)*a,vz*a-.5*GR*a*a],1)*k+O

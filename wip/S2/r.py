@@ -10,7 +10,7 @@ A=np.linspace(0,2*np.pi,97)[:-1]
 def tube(x,lv,dm):
     z=np.linspace(.12,1,90)*lv; r=np.full(90,dyn.RT); q=np.linspace(1,0,16)[1:]; z=np.concatenate([z,lv+dm*(1-q*q)]); r=np.concatenate([r,q*dyn.RT]); return np.stack([(r[None]*np.cos(A)[:,None]).ravel(),(r[None]*np.sin(A)[:,None]).ravel(),np.tile(z,96)],1)
 def upd(x):
-    if 3<=x<26.3: put("bub",*dyn.bub(x))
+    if 2.1<=x<26.3: v,e=dyn.bub(x); put("bub",v-[[0,30,0]],e)
     if x<3.5 or x>=dyn.TB-.05: put("ash",*dyn.ash(x)); put("emb",*dyn.emb(x))
     if dyn.TJ-.05<x<12.7: put("foam",*dyn.foam(x)); put("drops",*dyn.drops(x))
     if x<13.1:

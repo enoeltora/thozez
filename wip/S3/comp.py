@@ -13,7 +13,7 @@ import json
 LAB=json.load(open("lab.json"))
 def pill(t,c):
     f=font(38,800); d=ImageDraw.Draw(Image.new("RGBA",(9,9))); w=int(d.textlength(t,font=f))+40; im=Image.new("RGBA",(w,64),(0,0,0,0)); d=ImageDraw.Draw(im); d.rounded_rectangle((0,0,w-1,63),16,fill=(12,12,15,220)); d.text((w/2,32),t,font=f,fill=c,anchor="mm"); return np.array(im)
-RD=(72,59,255); IC=(255,205,165); WH=(255,255,255); GD=(52,181,255); PL=[("pL",pill("+20 detik","#FF6A70"),11.35,12.75,None,0,RD),("pC",pill("-30 detik".replace("-","\u2212"),"#FF6A70"),11.45,12.75,None,0,RD),("pR",pill("+9 detik","#FF6A70"),11.55,12.75,None,0,RD),("pC",pill("tepat","#FFFFFF"),19.65,20.95,None,0,WH),("pL",pill("tepat","#FFFFFF"),19.80,20.95,None,0,WH),("pR",pill("tepat","#FFFFFF"),19.95,20.95,None,0,WH),("atom",pill("atom sesium","#FFC23A"),15.3,17.6,130,-190,GD),("srv",pill("server","#FFFFFF"),14.95,17.2,-60,190,WH)]
+RD=(72,59,255); IC=(255,205,165); WH=(255,255,255); GD=(52,181,255); PL=[("pL",pill("+20 detik","#FF6A70"),11.35,12.75,None,0,RD),("pC",pill("-30 detik".replace("-","\u2212"),"#FF6A70"),11.45,12.75,None,0,RD),("pR",pill("+9 detik","#FF6A70"),11.55,12.75,None,0,RD),("pC",pill("tepat","#FFFFFF"),19.65,20.95,None,0,WH),("pL",pill("tepat","#FFFFFF"),19.80,20.95,None,0,WH),("pR",pill("tepat","#FFFFFF"),19.95,20.95,None,0,WH),("atom",pill("atom sesium","#FFC23A"),15.3,17.6,130,-190,GD),("srv",pill("server","#FFFFFF"),14.95,17.2,None,0,WH)]
 def labels(im,i):
     t=i/30
     for k,p,a,b,dx,dy,c in PL:

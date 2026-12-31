@@ -1,7 +1,7 @@
 P="/home/claude/ngiung/"; exec(open(P+"base.py").read().replace("TOTAL=32.0","TOTAL=28.7"))
 import dyn as Y; rng=np.random.default_rng(3); mj=lambda x:float(Y.mj(x)); K_="/home/claude/idn/kit/indo-diorama-shorts/scripts/world_film/"
 s35=open(K_+"ex35_angin/film.py").read(); exec(s35[s35.index("def rimmat"):s35.index("mBLK=rimmat")]); SRC=open(K_+"ex31_nyamuk/film.py").read(); exec(s35[s35.index("mBLK=rimmat"):s35.index("# ---- hand: skin")])
-s38=open(K_+"ex38_gatal/film.py").read(); exec(s38[s38.index("def anim(o"):s38.index("# ---- timeline functions")]); exec(s38[s38.index("def bmpn"):s38.index("mTOP=rimmat")]); exec(s38[s38.index("def cloud"):s38.index("mSAL=")])
+s38=open(K_+"ex38_gatal/film.py").read(); exec(s38[s38.index("def anim(o"):s38.index("# ---- timeline functions")]); exec(s38[s38.index("def bmpn"):s38.index("mTOP=rimmat")]); exec(s38[s38.index("def cloud"):s38.index("mSAL=")].replace("subdivisions=2","subdivisions=1"))
 from mathutils.bvhtree import BVHTree
 def neigh(v,f):
     E=np.concatenate([f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]]); c=np.bincount(E[:,0],minlength=len(v))[:,None]
@@ -26,7 +26,7 @@ def skin(name,sc_=1.):
     e=t.mix(t.math("MULTIPLY",at("thin"),.35),old,lin("#FF2A12")); e=t.mix(t.math("MULTIPLY",at("canal"),hot.outputs[0]),e,lin("#7CC8FF")); t.l.new(e,b.inputs["Emission Color"]); t.l.new(t.math("ADD",.10,t.math("ADD",t.math("MULTIPLY",at("thin"),.03),t.math("MULTIPLY",t.math("MULTIPLY",at("canal"),hot.outputs[0]),1.1))),b.inputs["Emission Strength"]); return M
 mSKN=skin("skn")
 def hairw(v):   # hair region, 0..1
-    x,y,z=v[:,0],np.abs(v[:,1]),v[:,2]; ln=np.interp(x,[-9,-7.6,-5.6,-4.2,-3.2,-2.4,-1.4,-.9,2.2,3.2,5,9],[14,9.2,7.6,6.4,4.6,.8,.6,4.4,4.0,-2.,-5.8,-6.5]); ln=ln+.35*np.sin(x*3.1)+.0*y; return Y.ss((z-ln)/.9)
+    x,y,z=v[:,0],np.abs(v[:,1]),v[:,2]; ln=np.interp(x,[-9,-7.6,-5.6,-4.2,-3.2,-2.4,-1.4,-.9,2.2,3.2,5,9],[14,9.2,7.6,6.2,4.9,4.3,4.2,4.4,4.0,-2.,-5.8,-6.5]); ln=ln+.35*np.sin(x*3.1)+.0*y; return Y.ss((z-ln)/.9)
 E0=np.array([0,-6.55,0])
 hv,hf=load("head",(0,0,0),lambda v:~((np.abs(v[:,0]-.2)<2.85)&(np.abs(v[:,2])<3.75)&(v[:,1]<-3)))
 lip=np.exp(-(((hv[:,0]+10.2)/1.1)**2+((hv[:,2]+5.35)/.95)**2+(hv[:,1]/2.3)**4))
@@ -49,10 +49,10 @@ def strands(name,roots,dirs,L,rad,lift,m=mHAR,seg=4):
     v=np.stack([pts+R*(c*a[:,None]+q*nr[:,None]) for c,q in ca],2).reshape(-1,3); f=[]; i=np.arange(n)[:,None,None]*seg*3+np.arange(seg-1)[None,:,None]*3+np.arange(3)[None,None]; j=np.arange(n)[:,None,None]*seg*3+np.arange(seg-1)[None,:,None]*3+((np.arange(3)+1)%3)[None,None]
     return pyd(name,v.tolist(),np.stack([i,j,j+3,i+3],-1).reshape(-1,4).tolist(),m)
 okf=((-(ev[:,1]+6.55)<.15)&((np.abs(ev[:,0]-.2)<2.85)&(np.abs(ev[:,2])<3.75)))[ef].all(1); tri=np.concatenate([hv[hf],ev[ef[okf]]]); nrm=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0]); ar=np.linalg.norm(nrm,axis=1); nrm/=ar[:,None]+1e-9
-pr=ar*(hairw(tri.mean(1))>.35)*(tri.mean(1)[:,1]<2.5); pr*=1; pr/=pr.sum(); NH=21000; q=rng.choice(len(tri),NH,p=pr); u=rng.random((NH,2)); u=np.where(u.sum(1)[:,None]>1,1-u,u); ro=tri[q,0]+(tri[q,1]-tri[q,0])*u[:,:1]+(tri[q,2]-tri[q,0])*u[:,1:]; nn=nrm[q]
+pr=ar*(hairw(tri.mean(1))>.35)*(tri.mean(1)[:,1]<2.5); pr*=1; pr/=pr.sum(); NH=14000; q=rng.choice(len(tri),NH,p=pr); u=rng.random((NH,2)); u=np.where(u.sum(1)[:,None]>1,1-u,u); ro=tri[q,0]+(tri[q,1]-tri[q,0])*u[:,:1]+(tri[q,2]-tri[q,0])*u[:,1:]; nn=nrm[q]
 if (nn*(ro-np.array([1,0,3]))).sum()<0: nn=-nn
 cr=np.array([3.4,0,10.8]); tan=ro-cr; tan=tan*np.array([.5,.8,1])+np.array([.9,0,-1.2]); tan=np.where((ro[:,2]>8.)[:,None],np.array([-1.0,-.35,.1])*np.clip((3.5-ro[:,:1])*.4,-1,1),tan); tan+=rng.normal(size=(NH,3))*.45*np.linalg.norm(tan,axis=1)[:,None]*.55; tan-=nn*(tan*nn).sum(1)[:,None]; tan/=np.linalg.norm(tan,axis=1)[:,None]+1e-9
-Lh=np.interp(ro[:,2],[-6,-1,5,10],[.35,.55,1.2,2.3])*rng.uniform(.7,1.2,NH)*np.clip(hairw(ro),.4,1); strands("hair",ro,(tan,nn),Lh,.034,.42)
+Lh=np.interp(ro[:,2],[-6,-1,5,10],[.35,.55,1.2,2.3])*rng.uniform(.7,1.2,NH)*np.clip(hairw(ro),.4,1); strands("hair",ro,(tan,nn),Lh,.042,.42)
 def onhead(p): c,n_,_,_=tree.find_nearest(Vector(p)); return np.array(c),np.array(n_)*(1 if n_.dot(Vector(p)-Vector((0,0,2)))>0 else -1)
 R_=[];N_=[];T_=[]
 for i in range(420): k=rng.random(); p=np.array([-10.2,-1.0,3.75])*(1-k)+np.array([-7.4,-5.4,4.05])*k+np.array([-.6,-.5,.55*math.sin(math.pi*k)+rng.normal(0,.17)*(1.2-.8*k)]); c,n_=onhead(p); R_.append(c); N_.append(n_); d=np.array([.62,-.75,.28-.35*k])+rng.normal(0,.16,3); d-=n_*d.dot(n_); T_.append(d/np.linalg.norm(d))
@@ -125,7 +125,12 @@ hide(FT,[(.9,2.8)]); hide(MA,[(-1,21.9),(27.2,99)]); hide(MB,[(20.9,28.0)])
 # neutral ear side of the shin/legs only matters below the chest
 for n_ in ("hair","head","ear","brow","lash","br"): hide(bpy.data.objects[n_],[(-1,21.5),(27.0,99)])
 for n_ in ("foot","foot2"): hide(bpy.data.objects[n_],[(21.0,27.9)])
+for n_,k in (("head",.28),("ear",.34),("body",.2),("foot",.30),(fg.name,.25)):
+    o=bpy.data.objects[n_]; m=o.modifiers.new("d","DECIMATE"); m.ratio=k; bpy.context.view_layer.update(); hr=o.hide_viewport; me=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); o.modifiers.clear(); old=o.data; o.data=me; print("DEC",n_,len(me.vertices),[a.name for a in me.attributes][:9])
+    if n_=="foot": bpy.data.objects["foot2"].data=me
+hide(bpy.data.objects["body"],[(1.9,14.9),(17.2,27.95),(28.05,28.6)] and [(1.9,15.1),(17.1,99)]); hide(bpy.data.objects["br"],[(2.0,15.2),(17.1,21.5)])
+for n_ in ("leg-7.5","leg8"): hide(bpy.data.objects[n_],[(20.8,28.2)])
 e=sc.eevee; sc.render.engine="BLENDER_EEVEE"; sc.render.resolution_x,sc.render.resolution_y=1080,1920; sc.render.fps=FPS; sc.frame_start,sc.frame_end=0,NF-1
-e.taa_render_samples=8; e.use_gtao=True; e.gtao_distance=1.6; e.use_soft_shadows=True; e.shadow_cascade_size="2048"; e.use_motion_blur=True; e.motion_blur_shutter=.5; e.motion_blur_steps=1; e.motion_blur_max=40; e.use_bloom=True; e.bloom_intensity=.05; e.bloom_threshold=.9; e.bloom_radius=5.5
+e.taa_render_samples=6; e.use_gtao=True; e.gtao_distance=1.6; e.use_soft_shadows=True; e.shadow_cascade_size="2048"; e.use_motion_blur=True; e.motion_blur_shutter=.5; e.motion_blur_steps=1; e.motion_blur_max=40; e.use_bloom=True; e.bloom_intensity=.05; e.bloom_threshold=.9; e.bloom_radius=5.5
 sc.view_settings.view_transform="Standard"; sc.render.image_settings.file_format="JPEG"; sc.render.image_settings.quality=96; sc.render.use_persistent_data=True
 bpy.ops.file.pack_all(); bpy.ops.wm.save_as_mainfile(filepath=P+"film.blend"); print("SAVED",len(bpy.data.objects))

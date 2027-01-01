@@ -1,6 +1,7 @@
 import bpy,sys,os,time,numpy as np
 sys.path.insert(0,"/home/claude/kedut"); import dyn
 a=sys.argv[sys.argv.index("--")+1:]; sc=bpy.context.scene; sc.render.resolution_percentage=int(a[1]); t=a[0]=="t"; os.makedirs("test",exist_ok=True); os.makedirs("frames",exist_ok=True)
+e_=sc.eevee; e_.use_motion_blur=False; e_.use_soft_shadows=False; e_.use_ssr=False
 Z=np.load("geo.npz"); D=bpy.data.objects; HU,HK,HV=Z["hu"],Z["hk"],Z["hv"]; ONE=(HK==1),(HK==2)
 def put(n,x,z,d): m=D[n].data; m.vertices.foreach_set("co",np.stack([x,-d,z],1).astype(np.float32).ravel()); m.update()
 def upd(t):

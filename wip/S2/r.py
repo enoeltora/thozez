@@ -6,10 +6,13 @@ def put(n,v,e=None):
     m=D(n)
     if e is not None: v=np.concatenate([v,FAR]); m.attributes["e"].data.foreach_set("value",np.concatenate([e,[0,0]]).astype(np.float32))
     m.vertices.foreach_set("co",v.astype(np.float32).ravel()); m.update()
+# condensation looks like bubbles, so it stays invisible until the cap is off
+_m=bpy.data.materials["dewm"].node_tree; _o=next(n for n in _m.nodes if n.type=="OUTPUT_MATERIAL"); _s=_o.inputs[0].links[0].from_socket; _x=_m.nodes.new("ShaderNodeMixShader"); _t=_m.nodes.new("ShaderNodeBsdfTransparent"); _m.links.new(_t.outputs[0],_x.inputs[1]); _m.links.new(_s,_x.inputs[2]); _m.links.new(_x.outputs[0],_o.inputs[0]); DEW=_x.inputs[0]
 A=np.linspace(0,2*np.pi,97)[:-1]
 def tube(x,lv,dm):
     z=np.linspace(.12,1,90)*lv; r=np.full(90,dyn.RT); q=np.linspace(1,0,16)[1:]; z=np.concatenate([z,lv+dm*(1-q*q)]); r=np.concatenate([r,q*dyn.RT]); return np.stack([(r[None]*np.cos(A)[:,None]).ravel(),(r[None]*np.sin(A)[:,None]).ravel(),np.tile(z,96)],1)
 def upd(x):
+    DEW.default_value=dyn.mj((x-6.6)/.55)
     if 2.1<=x<26.3: v,e=dyn.bub(x); put("bub",v-[[0,30,0]],e)
     if x<3.5 or x>=dyn.TB-.05: put("ash",*dyn.ash(x)); put("emb",*dyn.emb(x))
     if dyn.TJ-.05<x<12.7: put("foam",*dyn.foam(x)); put("drops",*dyn.drops(x))

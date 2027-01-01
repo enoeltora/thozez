@@ -5,7 +5,7 @@ def font(s,w=700):
     f=ImageFont.truetype(F+"montserrat/Montserrat[wght].ttf",s); f.set_variation_by_axes([w]); return f
 D="#17131A"; C="#FFFFFF"; Y_="#FFFFFE"; I_="#FFFFFD"; ACC={C:"#FF3B48",Y_:"#FFB52E",I_:"#9AD4FF"}
 # start, end, lines (*bold*), colour, small line
-CAP=[(-1,.72,["Kenapa nyamuk"],C,None),(.72,2.3,["suka banget","*kakimu?*"],C,None),(2.4,3.68,["*Bakteri*","di kakimu"],Y_,"emas = bakteri, diperbesar"),(3.73,5.7,["memang bikin","*aroma yang memikat*"],C,"titik merah = aroma"),
+CAP=[(-1,.72,["Kenapa nyamuk"],C,None),(.72,2.3,["suka banget","*kakimu?*"],C,None),(2.4,3.68,["*Bakteri*","di kakimu"],Y_,"emas = bakteri, diperbesar"),(3.73,5.7,["memang bikin","*aroma yang memikat*"],I_,"titik merah = aroma"),
 (5.85,6.8,["Tapi lihat."],C,None),(6.88,7.97,["Saat orang","*duduk,*"],C,None),(8.05,10.15,["hampir semua gigitan","*kena kaki*"],C,"titik merah = gigitan"),(10.26,11.55,["Begitu dia","*berbaring,*"],C,None),(11.61,12.75,["gigitannya","*menyebar*"],C,"titik merah = gigitan"),(12.8,14.4,["di sisi badan","*dekat lantai*"],C,"titik merah = gigitan"),
 (14.52,15.25,["Ternyata,"],C,None),(15.33,16.9,["*nyamuk malaria*","di tes ini"],C,None),(16.98,19.0,["menggigit yang","*paling dekat lantai*"],C,None),(19.14,21.0,["Nyamuk demam berdarah","*beda*"],Y_,None),(21.09,23.08,["Dia lebih suka","*kepala dan bahu*"],Y_,"titik kuning = gigitan"),
 (23.22,25.98,["PART 11: kenapa nyamuk","*kalah sama kipas?*"],C,None),(26.06,27.5,["*Follow*","biar nggak ketinggalan"],C,None),(27.58,40,["Kenapa nyamuk"],C,None)]

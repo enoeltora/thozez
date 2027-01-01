@@ -63,7 +63,7 @@ def trace(im,t):                                                           # the
     if o<=0: return im
     cp=im.copy(); y0=1560; cv2.rectangle(cp,(90,1400),(990,1640),(14,12,12),-1); cp=cv2.addWeighted(cp,.72,im,.28,0); ts=np.linspace(max(9.2,t-1.9),t,300); P=np.stack([90+900*(ts-(t-1.9))/1.9*.97,y0-130*np.array([dyn.q(a) for a in ts])],1).astype(np.int32)
     cv2.line(cp,(110,y0+18),(970,y0+18),(70,70,80),2,cv2.LINE_AA); cv2.polylines(cp,[P],False,(60,60,255),7,cv2.LINE_AA); cv2.circle(cp,tuple(int(v) for v in P[-1]),13,(235,235,255),-1,cv2.LINE_AA)
-    p=Image.fromarray(cp); d=ImageDraw.Draw(p); d.text((540,1690),f"{round(dyn.rate(t))}x per detik",font=NF_,fill=(255,255,255),anchor="mm",stroke_width=3,stroke_fill=(10,8,8)); return cv2.addWeighted(np.array(p),o,im,1-o,0)
+    p=Image.fromarray(cp); d=ImageDraw.Draw(p); d.text((540,1690),f"{int(dyn.rate(t)+.52)}x per detik",font=NF_,fill=(255,255,255),anchor="mm",stroke_width=3,stroke_fill=(10,8,8)); return cv2.addWeighted(np.array(p),o,im,1-o,0)
 def finder(im,t):                                                          # corner marks of a photo
     o=float(dyn.mj((t-25.1)/.3)*(1-dyn.mj((t-27.3)/.35)))
     if o<=0: return im

@@ -13,10 +13,11 @@ import json
 LAB=json.load(open("lab.json"))
 def pill(t,c):
     f=font(38,800); d=ImageDraw.Draw(Image.new("RGBA",(9,9))); w=int(d.textlength(t,font=f))+40; im=Image.new("RGBA",(w,64),(0,0,0,0)); d=ImageDraw.Draw(im); d.rounded_rectangle((0,0,w-1,63),16,fill=(12,12,15,220)); d.text((w/2,32),t,font=f,fill=c,anchor="mm"); return np.array(im)
-RD=(72,59,255); IC=(255,205,165); WH=(255,255,255); GD=(52,181,255); PL=[("sat",pill("jam di satelit","#FFC23A"),10.9,14.0,None,-250,GD),("ph",pill("jam di Bumi","#FFFFFF"),10.9,13.7,-20,-130,WH),("line",pill("jarak","#FF6A70"),8.45,9.5,70,-30,RD),("satc",pill("selisih diperbesar","#FFFFFF"),12.6,14.0,None,40,WH),("satc",pill("+38 \u00b5s per hari","#FF6A70"),14.7,16.35,None,140,RD),("knob",pill("diatur sebelum diluncurkan","#FFFFFF"),21.75,22.75,None,190,WH)]
+RD=(72,59,255); IC=(255,205,165); WH=(255,255,255); GD=(52,181,255); PL=[("sat",pill("jam di satelit","#FFC23A"),10.9,14.0,40,170,GD),("ph",pill("jam di Bumi","#FFFFFF"),10.9,13.7,-20,-130,WH),("line",pill("jarak","#FF6A70"),8.45,9.5,70,-30,RD),("satc",pill("selisih diperbesar","#FFFFFF"),12.6,14.0,None,40,WH),("satc",pill("+38 \u00b5s per hari","#FF6A70"),14.7,16.35,None,140,RD),("knob",pill("diatur sebelum diluncurkan","#FFFFFF"),21.75,22.75,None,210,WH)]
 import dyn
 def big(t):
     u=dyn.us(t); f1=font(84,850); f2=font(44,650); im=Image.new("RGBA",(W,170),(0,0,0,0)); d=ImageDraw.Draw(im); d.text((W/2,50),f"{dyn.km(t):.1f} km".replace(".",","),font=f1,fill="#FF3B48",anchor="mm"); d.text((W/2,125),f"cahaya dalam {u:.0f} \u00b5s",font=f2,fill="#FFFFFF",anchor="mm"); return np.array(im)
+SB=(cv2.GaussianBlur(np.pad(np.ones((130,560),np.float32),((50,50),(260,260))),(0,0),22))[...,None]
 def labels(im,i):
     t=i/30
     for k,p,a,b,dx,dy,c in PL:
@@ -25,8 +26,8 @@ def labels(im,i):
         x,y=LAB[k][min(i,len(LAB[k])-1)]; h,w=p.shape[:2]; nl=dx is None; X=int(min(max(24,x-w/2 if nl else x+dx),W-w-24)); Y=int(min(max(330,y-20 if nl else y+dy),H-h)); cp=im.copy(); e=(X if X>x else X+w,Y+h//2)
         if not nl: cv2.line(cp,e,(int(x),int(y)),c,4,cv2.LINE_AA); cv2.circle(cp,(int(x),int(y)),8,c,-1,cv2.LINE_AA)
         r=cp[Y:Y+h,X:X+w].astype(np.float32); m=p[...,3:]/255.; cp[Y:Y+h,X:X+w]=(r*(1-m)+p[...,2::-1]*m).astype(np.uint8); im=cv2.addWeighted(cp,o,im,1-o,0)
-    o=min(1,max(0,(t-17.4)/.25))*min(1,max(0,(20.7-t)/.2))
-    if o>0: p=big(t); y=1500; r=im[y-30:y+200].astype(np.float32)*(1-.55*o); m=p[...,3:]/255.*o; r[30:200]=r[30:200]*(1-m)+p[...,2::-1]*m; im[y-30:y+200]=r.astype(np.uint8)
+    o=min(1,max(0,(t-18.25)/.25))*min(1,max(0,(20.7-t)/.2))
+    if o>0: p=big(t); y=350; r=im[y-30:y+200].astype(np.float32)*(1-.5*o*SB); m=p[...,3:]/255.*o; r[30:200]=r[30:200]*(1-m)+p[...,2::-1]*m; im[y-30:y+200]=r.astype(np.uint8)
     return im
 def layer(lines,col,small,acc):
     im=Image.new("RGBA",(W,420),(0,0,0,0)); d=ImageDraw.Draw(im); y=94 if 'KLIK' in lines[0] else 10

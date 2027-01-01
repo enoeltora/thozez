@@ -26,8 +26,6 @@ def labels(im,i):
         x,y=LAB[k][min(i,len(LAB[k])-1)]; h,w=p.shape[:2]; nl=dx is None; X=int(min(max(24,x-w/2 if nl else x+dx),W-w-24)); Y=int(min(max(330,y-20 if nl else y+dy),H-h)); cp=im.copy(); e=(X if X>x else X+w,Y+h//2)
         if not nl: cv2.line(cp,e,(int(x),int(y)),c,4,cv2.LINE_AA); cv2.circle(cp,(int(x),int(y)),8,c,-1,cv2.LINE_AA)
         r=cp[Y:Y+h,X:X+w].astype(np.float32); m=p[...,3:]/255.; cp[Y:Y+h,X:X+w]=(r*(1-m)+p[...,2::-1]*m).astype(np.uint8); im=cv2.addWeighted(cp,o,im,1-o,0)
-    o=min(1,max(0,(t-18.25)/.25))*min(1,max(0,(20.7-t)/.2))
-    if o>0: p=big(t); y=350; r=im[y-30:y+200].astype(np.float32)*(1-.5*o*SB); m=p[...,3:]/255.*o; r[30:200]=r[30:200]*(1-m)+p[...,2::-1]*m; im[y-30:y+200]=r.astype(np.uint8)
     return im
 def layer(lines,col,small,acc):
     im=Image.new("RGBA",(W,420),(0,0,0,0)); d=ImageDraw.Draw(im); y=94 if 'KLIK' in lines[0] else 10
@@ -61,6 +59,8 @@ def frame(i):
             y=Y0+int(36*(1-e)); r=im[y:y+420].astype(np.float32)*(1-sh*o)+hc*sh*o; m=al*o; im[y:y+420]=(r*(1-m)+rgb*m).astype(np.uint8)
     o=min(1,max(0,(3.2-t)/.3)) if t<5 else min(1,max(0,(t-28.15)/.2))
     if o>0: r=im[52:122].astype(np.float32); m=BA*o; im[52:122]=(r*(1-m)+BR*m).astype(np.uint8)
+    o=min(1,max(0,(t-18.25)/.25))*min(1,max(0,(20.7-t)/.2))
+    if o>0: p=big(t); y=375; r=im[y-30:y+200].astype(np.float32)*(1-.5*o*SB); m=p[...,3:]/255.*o; r[30:200]=r[30:200]*(1-m)+p[...,2::-1]*m; im[y-30:y+200]=r.astype(np.uint8)
     return im
 TEST=len(sys.argv)>1
 if __name__=="__main__":

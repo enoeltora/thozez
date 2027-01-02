@@ -1,5 +1,8 @@
 # world_film: the DEFAULT style (person, Dec 24-25, 2026). Example: #29 "Kamu diam? Salah." (44.4 s)
 
+# STOP: FROM JAN 3, 2027 THE LOOK AND RENDERER ARE IN ../hero/README.md. READ THAT FIRST.
+The person (Jan 2) showed their main grid and said our videos do not look like it. Use the hero kit (Cycles, one sculpted object, serif italic title, no CG skin, no red pills) for every new video. From this file only these sections still apply: SMOOTH MOTION + SMOOTH SOUND, TURN VIEWS INTO FOLLOWERS (without the PART pill), and SOUND. Ignore its colour, title, material, EEVEE, resolution and sample rules, and the same rules in the task prompt (67%, 11 samples, two processes).
+
 ## HIGH TECH (person, Dec 29 18:34: "let's add more high tech"): topics AND look
 TOPICS: from Dec 30, at least one of the day's three videos is high tech (chips, phones, sensors, satellites, lasers, robots, AI, internet cables), always through something the viewer owns or does today ("HP-mu", "mukamu", "peta di HP-mu"), and always with one physical mechanism to watch. Ready topics with checked sources: claude/growth-log.md, "High-tech topics".
 LOOK: `tech.py` (exec look, motion, mech, real, tech). Working example `ex_chip/` (chip.py = circuit board with a processor, tdemo.py, cues.py, r.py).

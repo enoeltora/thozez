@@ -95,6 +95,7 @@ class Kin:
     def place(s, k, a0, a1, qs, wt="Bold"):
         """largest size and the calmest open spot for this phrase; a small part may go behind the object"""
         if k in s._pl: return s._pl[k]
+        if k in getattr(s.c, 'POS', {}): cx, cy, Z, mx = s.c.POS[k]; s._pl[k] = (0, cx, cy, Z, wrap(qs, wt, Z, mx), 1., 0); return s._pl[k]  # fixed spot, in front
         S_ = np.float32([cv2.resize(s.raw(t), (135, 240), interpolation=cv2.INTER_AREA) for t in np.linspace(a0, a1, 7)]) / 255; M = .65 * S_.mean(0) + .35 * S_.max(0); B = np.zeros_like(M)
         def no(x, y, w, h): B[max(0, int(y / 8)):int((y + h) / 8) + 1, max(0, int(x / 8)):int((x + w) / 8) + 1] = 1
         no(0, 0, W, 196); no(0, 1640, W, 300); no(980, 1000, 100, 700)

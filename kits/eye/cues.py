@@ -15,3 +15,4 @@ BELLS = [(w("jumps"), (67, 72), .5), (w("pupil"), (72, 76), .5), (w("follows"), 
 SCANS = [(.1, 1.6, .6), (INV, 2.2, .8), (WHN, 1.8, .7), (IT, 2.0, .8)]
 ENERGY = [(0, .7), (SO, .75), (INV + .5, .85), (WHN + .5, 1), (EAC, .8), (TOO, .9), (PAU, .45), (IT + .5, 1), (DUR, .85)]
 BRIGHT = [(0, 1900), (SO + .5, 2200), (INV + .6, 2500), (WHN + .5, 2900), (EAC + .5, 2400), (PAU, 1000), (IT + .5, 2800), (DUR, 2500)]
+GLOW = .9  # bright red light shines in front of the words

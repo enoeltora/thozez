@@ -28,3 +28,4 @@
 2027-01-02 | 66 rendering -> 67 -> 68 all queued in p40.sh (kits mem, nand, eye) | 10:00
 2027-01-02 | #66 done | 67 then 68 rendering (p40.sh) | 11:41
 2027-01-02 | #66 #67 done | 68 rendering (p40.sh) | 13:30
+2027-01-02 | new text style (kin.py, words behind the object). 68 re-rendering 362 frames, then 66 and 67 again with new text | 15:59

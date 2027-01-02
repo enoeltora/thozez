@@ -74,9 +74,32 @@ def anchors(t):
 def rend(t,p,n):
     for o in MOV+[sc.camera]: o.animation_data_clear()
     sc.camera.data.animation_data_clear(); h=.5/FPS
-    for fr,x in((9,max(0,t-h)),(11,min(TOTAL,t+h))): pose(x); cam(x); key(fr)
+    pose(max(0,t-h)); cam(max(0,t-h)); key(9); old=[o.rotation_euler.copy() for o in MOV+[sc.camera]]; x=min(TOTAL,t+h); pose(x); cam(x)
+    for o,q in zip(MOV+[sc.camera],old): e=o.rotation_euler.copy(); e.make_compatible(q); o.rotation_euler=e
+    key(11)
     pose(t); sc.frame_set(10); sc.cycles.seed=n; sc.render.filepath=p; bpy.ops.render.render(write_still=True)
-if MODE=="test":
+if MODE=="bad":
+    L=[]
+    for fi in range(int(TOTAL*FPS)):
+        t=fi/FPS; h=.5/FPS; rt=MOV[4:]; pose(max(0,t-h)); a=[(o.hide_render,o.rotation_euler.copy()) for o in rt]; pose(min(TOTAL,t+h)); d=0
+        for (hd,e),o in zip(a,rt):
+            if hd or o.hide_render: continue
+            m=Euler([(p+q)/2 for p,q in zip(e,o.rotation_euler)]).to_matrix()@V((0,0,1)); w=(e.to_matrix()@V((0,0,1))+o.rotation_euler.to_matrix()@V((0,0,1))).normalized(); d=max(d,math.degrees(m.angle(w)))
+        if d>1.2: L.append(fi)
+    print("BAD",len(L),*L)
+elif MODE=="mask":
+    HERO=set(kids(EYE)+[o for o in kids(ROOT) if o.name.split(".")[0] in("cup","crg","stm","sc","scb","rng","led","cam","cl","bl","bb","clm","mt","mr","src","sb","srr")]); w=bpy.data.materials.new("w"); w.use_nodes=True; n=w.node_tree; n.nodes.clear(); e=n.nodes.new("ShaderNodeEmission"); o=n.nodes.new("ShaderNodeOutputMaterial"); n.links.new(e.outputs[0],o.inputs[0])
+    for o in list(sc.objects):
+        if o.type in("MESH","CURVE") and o not in HERO: bpy.data.objects.remove(o) if o not in MOV and o not in HKS+SPO else None
+    for l in [o for o in sc.objects if o.type=="LIGHT"]: l.data.energy=0
+    bpy.context.view_layer.material_override=w; sc.render.film_transparent=True; sc.render.resolution_x,sc.render.resolution_y=270,480; sc.cycles.samples=4; sc.cycles.use_denoising=False; sc.cycles.max_bounces=0; sc.render.use_motion_blur=False; sc.render.image_settings.color_mode="RGBA"; os.makedirs(D_+"mask",exist_ok=True)
+    RNG_=[o for o in HERO if o.name.split(".")[0] in("rng","led","cam","cl")]
+    LATE=[x for x in HKS+SPO]+[c for c,_ in CONES]+[x for p in BE for x in p]
+    for fi in range(int(A[1]),int(A[2]),int(A[3]) if len(A)>3 else 1):
+        p=f"{D_}mask/m_{fi:05d}.png"
+        if os.path.exists(p): continue
+        t=fi/FPS; pose(t); cam(t); [setattr(x,"hide_render",True) for x in LATE]; [setattr(x,"hide_render",t<SO+.75 or t>IT+.35) for x in RNG_]; sc.render.filepath=p; bpy.ops.render.render(write_still=True)
+elif MODE=="test":
     for a in A[1:]: t=float(a); t0=time.time(); f=int(t*FPS); rend(t,f"{D_}test/t_{t:05.2f}.png",f); json.dump({"v":(0,0),"p":anchors(t)},open(f"{D_}anch/a_{f:05d}.json","w")); print("T",t,round(time.time()-t0,1),flush=True)
 else:
     for fi in range(int(A[1]),int(A[2])):

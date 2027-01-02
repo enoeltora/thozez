@@ -180,13 +180,14 @@ def mblur(im, v):
     n = int(L) | 1; k = np.zeros((n + 2, n + 2), np.float32); m = (n + 1) / 2
     cv2.line(k, (int(round(m - vx / 2)), int(round(m - vy / 2))), (int(round(m + vx / 2)), int(round(m + vy / 2))), 1.0, 1); k /= k.sum()
     return Image.fromarray(cv2.filter2D(np.asarray(im), -1, k, borderType=cv2.BORDER_REPLICATE))
+import kin, cues
+KIN = kin.Kin(WORDS, cues, TOTAL, AN, FPS, '/home/claude/eye/mask')
 def frame(fi):
     t = fi / FPS
     try: v = json.load(open(f"{AN}/a_{min(fi, NF - 1):05d}.json"))["v"]
     except Exception: v = (0, 0)
     img = Image.fromarray(film(tden(*[np.ascontiguousarray(np.asarray(ld(j))[..., ::-1]) if 0 <= j < NF else None for j in (fi - 1, fi, fi + 1)]), fi)[..., ::-1])
-    fireflash(img, t); label(img, t); bars(img, t); tempbox(img, t); callouts(img, t); title(img, t); caption(img, t); end_cta(img, t)
-    put_text(img, "Illustration", 40, 1862, 22, "Medium", (255, 255, 255) if np.asarray(img.crop((30, 1830, 190, 1880)).convert("L")).mean() < 150 else (60, 54, 58), 0.65)
+    fireflash(img, t); img = KIN.draw(img, t)
     return img
 
 if __name__ == "__main__":

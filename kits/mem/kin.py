@@ -80,6 +80,10 @@ class Kin:
             if len(s.ph[i]) == 1 and s.ph[i - 1][-1][0][-1] not in ".?!": s.ph[i - 1] += s.ph.pop(i)
             else: i += 1
         y = np.arange(H, dtype=np.float32); s.scr = (.60 * np.exp(-((y - 1450) / 260) ** 2))[:, None, None]; s.scT = (.50 * np.exp(-((y - 380) / 270) ** 2))[:, None, None]
+        t1 = s.c.TITLE[2] - .15   # decide every position now, so that all parts of the video agree
+        for k, p in enumerate(s.ph):
+            a0 = p[0][1] - .10; a1 = s.ph[k + 1][0][1] - .10 if k + 1 < len(s.ph) else s.T + 1
+            if not (a0 < t1 - .5 and a1 < t1 + .6): s.place(k, max(a0, t1), min(a1, s.T - .1), [q[0] for q in p])
     def raw(s, t):
         i = max(0, min(int(s.T * s.fps) - 1, int(round(t * s.fps))))
         if i not in s._m:

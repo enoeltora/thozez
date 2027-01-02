@@ -18,4 +18,5 @@ CG skin, feet and faces that look plastic; crowded frames; red pills and centred
 
 ## Files
 setup.sh · kit5.py, wkit.py (modelling, materials, light) · film.py, tden.py (finish) · hcomp.py (`make(cfg)` builds the mp4, `still=[t]` a test picture) · sound.py · ex_earbud/ (model, scene with assembled -> exploded, voice).
+The voice must be 48 kHz for sound.py (ffmpeg -ar 48000).
 Order: voice first (word times from it) -> model -> 3 stills with the title -> compare them with the main grid: would this fit in it? If not, fix light and materials before rendering -> render -> make(cfg) -> sound.

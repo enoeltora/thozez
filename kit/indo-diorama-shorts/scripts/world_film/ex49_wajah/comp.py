@@ -1,0 +1,68 @@
+import cv2, numpy as np, subprocess, sys
+from PIL import Image, ImageDraw, ImageFont
+F="/usr/share/fonts/truetype/google-fonts/ofl/"; W,H=1080,1920
+def font(s,w=700):
+    f=ImageFont.truetype(F+"montserrat/Montserrat[wght].ttf",s); f.set_variation_by_axes([w]); return f
+D="#17131A"; C="#FFFFFF"
+# start, end, lines (*bold*), colour, small line
+CAP=[(-1,1.50,["Wajahmu baru saja","*ditembak*"],C,None),(1.58,3.25,["ribuan titik","*tak terlihat*"],C,"digambar merah supaya kelihatan"),(3.38,4.90,["Begitulah HP","*mengenalimu*,"],C,"di HP dengan pemindai wajah 3D"),(5.02,6.42,["bahkan di","*tempat gelap*"],C,None),
+(6.60,7.66,["Di foto yang *datar*,"],C,None),(7.80,9.30,["titiknya","*tetap rapi*"],C,None),(9.48,10.42,["Di *wajah asli*,"],C,None),(10.56,12.86,["titiknya *bergeser*","mengikuti lekuknya"],C,None),(13.03,14.12,["Dari geseran itu,"],C,None),(14.26,16.14,["HP menghitung","*kedalaman* tiap titik"],C,None),
+(16.26,18.66,["lalu menyusun","*peta 3D* wajahmu"],C,None),(18.88,19.62,["Petanya _cocok?_"],C,None),(19.74,20.80,["_HP terbuka_"],C,None),(20.97,22.24,["Foto nggak punya","*kedalaman*,"],C,None),(22.36,23.56,["jadi *ditolak*"],C,None),
+(23.74,26.02,["PART 9: kenapa *earphone*","bisa bikin sunyi?"],C,None),(26.10,27.48,["*Follow*","biar nggak ketinggalan"],C,None),(27.54,40,["Wajahmu baru saja","*ditembak*"],C,None)]
+import json
+def pill(t,c):
+    f=font(38,800); d=ImageDraw.Draw(Image.new("RGBA",(9,9))); w=int(d.textlength(t,font=f))+40; im=Image.new("RGBA",(w,64),(0,0,0,0)); d=ImageDraw.Draw(im); d.rounded_rectangle((0,0,w-1,63),16,fill=(12,12,15,220)); d.text((w/2,32),t,font=f,fill=c,anchor="mm"); return np.array(im)
+RD=(72,59,255); IC=(255,205,165); WH=(255,255,255); GD=(52,181,255); PL=[("sat",pill("jam di satelit","#FFC23A"),10.9,14.0,40,170,GD),("ph",pill("jam di Bumi","#FFFFFF"),10.9,13.7,-20,-130,WH),("line",pill("jarak","#FF6A70"),8.45,9.5,70,-30,RD),("satc",pill("selisih diperbesar","#FFFFFF"),12.6,14.0,None,40,WH),("satc",pill("+38 \u00b5s per hari","#FF6A70"),14.7,16.35,None,140,RD),("knob",pill("diatur sebelum diluncurkan","#FFFFFF"),21.75,22.75,None,210,WH)]
+import dyn
+def big(t):
+    u=dyn.us(t); f1=font(84,850); f2=font(44,650); im=Image.new("RGBA",(W,170),(0,0,0,0)); d=ImageDraw.Draw(im); d.text((W/2,50),f"{dyn.km(t):.1f} km".replace(".",","),font=f1,fill="#FF3B48",anchor="mm"); d.text((W/2,125),f"cahaya dalam {u:.0f} \u00b5s",font=f2,fill="#FFFFFF",anchor="mm"); return np.array(im)
+SB=(cv2.GaussianBlur(np.pad(np.ones((130,560),np.float32),((50,50),(260,260))),(0,0),22))[...,None]
+def labels(im,i):
+    t=i/30
+    for txt,col,x,y,a,b in LB:
+        o=min(1,max(0,(t-a)/.25))*min(1,max(0,(b-t)/.2))
+        if o>0:
+            p=pill(txt,col); h,w=p.shape[:2]; X=int(x-w/2); r=im[y:y+h,X:X+w].astype(np.float32); m=p[...,3:]/255.*o; im[y:y+h,X:X+w]=(r*(1-m)+p[...,2::-1]*m).astype(np.uint8)
+    return im
+LB=[("FOTO","#FFFFFF",540,1730,7.3,9.35),("merah = dekat","#FF5A64",300,1640,14.2,16.1),("biru = jauh","#7FC4FF",300,1715,14.5,16.1),("pindaian baru","#FF5A64",185,1500,18.2,18.95),("wajah tersimpan","#7FC4FF",820,1500,18.2,18.95),("FOTO: rata","#FF5A64",190,1500,22.3,23.4)]
+def layer(lines,col,small,acc):
+    im=Image.new("RGBA",(W,420),(0,0,0,0)); d=ImageDraw.Draw(im); y=94 if 'KLIK' in lines[0] else 10
+    for ln in lines:
+        s=150 if 'KLIK' in ln else 70
+        while True:
+            seg=[(m[1] or m[2] or m[4] or m[3],1 if m[1] else 2 if m[2] else 3 if m[4] else 0) for m in __import__("re").finditer(r"\*([^*]+)\*|_([^_]+)_|([^*_~]+)|~([^~]+)~",ln)]; ws=[d.textlength(p,font=font(s,850 if b else 550)) for p,b in seg]
+            if sum(ws)<=930: break
+            s-=2
+        x=(W-sum(ws))/2
+        for (p,b),w in zip(seg,ws): d.text((x,y+66-s),p,font=font(s,850 if b else 550),fill={0:col,1:acc,2:"#9CC4FF",3:"#FFC23A"}[b]); x+=w
+        y+=86
+    if small: f=font(32,550); d.text(((W-d.textlength(small,font=f))/2,y+22),small,font=f,fill=col)
+    a=np.array(im); return a[...,2::-1].astype(np.float32),a[...,3:].astype(np.float32)/255
+def shad(rgb,al,c):
+    m=cv2.dilate(al[...,0],np.ones((25,45),np.uint8)); m=cv2.GaussianBlur(np.pad(m,((60,0),(0,0))),(0,0),26)[60:]; return (m*(.90 if c==C else .86))[...,None]
+LY=[(a,b)+layer(l,c,s,"#FF3B48" if c==C else "#E01A2A") for a,b,l,c,s in CAP]; LY=[x+(shad(x[2],x[3],q[3]),0 if q[3]==C else 236.) for x,q in zip(LY,CAP)]; Y0=138
+from grade import grade
+def badge():
+    f=font(34,800); w=430; im=Image.new("RGBA",(W,70),(0,0,0,0)); q=ImageDraw.Draw(im); x=(W-w)//2; q.rounded_rectangle((x,4,x+w,62),29,fill="#E01A2A"); q.text((W/2,33),"CARA KERJA  ·  PART 8",font=f,fill="#FFFFFF",anchor="mm"); a=np.array(im); return a[...,2::-1].astype(np.float32),a[...,3:].astype(np.float32)/255
+BR,BA=badge()
+def frame(i):
+    im=cv2.imread(f"frames/f_{i:04d}.jpg") if not TEST else cv2.imread(f"test/t_{i:04d}.jpg"); im=grade(cv2.resize(im,(W,H),interpolation=cv2.INTER_LANCZOS4)); im=labels(im,i); t=i/30
+    bo=max(min(1,max(0,(t-a+.35)/.35))*min(1,max(0,(b+.35-t)/.35)) for a,b in ((-9,40),))
+    if bo>0: g=np.clip((470-np.arange(620))/170,0,1); g=1-.94*bo*(g*g*(3-2*g)); im[:620]=(im[:620]*g[:,None,None]).astype(np.uint8)
+    for a,b,rgb,al,sh,hc in LY:
+        if a<=t<b:
+            u=min(1,(t-a)/.2); v=min(1,(b-t)/.08); e=1-(1-u)**3; o=e*v
+            if a==-9: o=e=1
+            if b==-9: o=e=1
+            y=Y0+int(36*(1-e)); r=im[y:y+420].astype(np.float32)*(1-sh*o)+hc*sh*o; m=al*o; im[y:y+420]=(r*(1-m)+rgb*m).astype(np.uint8)
+    o=min(1,max(0,(3.2-t)/.3)) if t<5 else min(1,max(0,(t-27.35)/.2))
+    if o>0: r=im[52:122].astype(np.float32); m=BA*o; im[52:122]=(r*(1-m)+BR*m).astype(np.uint8)
+    return im
+TEST=len(sys.argv)>1
+if __name__=="__main__":
+    if len(sys.argv)>1:
+        for x in sys.argv[1:]: cv2.imwrite(f"test/c_{int(x):04d}.jpg",frame(int(x)))
+    else:
+        p=subprocess.Popen("ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 30 -i - -i final.wav -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart -t 27.9 49.mp4".split(),stdin=subprocess.PIPE)
+        for i in range(837): p.stdin.write(cv2.cvtColor(frame(i),cv2.COLOR_BGR2RGB).tobytes())
+        p.stdin.close(); print(p.wait())

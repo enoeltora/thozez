@@ -6,9 +6,9 @@ from film import film
 from tden import tden
 W = json.load(open("words.json")); w = lambda i: W[i][1] - .05; T = 6.05; n = int(T * 24)
 # words: 0-4 title, 5 Di 6 dalamnya 7 ada 8 mikrofon, 9 yang 10 ikut 11 mendengar.
-SC = [dict(t0=0, t1=2.42, x=72, y=278, cover=True, lines=[("Kenapa earphone", False, 96), ("bisa bikin", False, 96), ("sunyi?", True, 214)]),
-      dict(t0=w(5), t1=w(9) + .25, x=72, y=392, at=[w(5), w(6), w(7), w(8) - .12], tilt=(14, -30, 4), lines=[("Di dalamnya ada", False, 88), ("mikrofon", True, 250)]),
-      dict(t0=w(9) + .1, t1=9, x=72, y=402, at=[w(9) + .1, w(10) + .1, w(11) - .12], tilt=(-10, 28, -3), lines=[("yang ikut", False, 88), ("mendengar.", True, 212)])]
+SC = [dict(t0=0, t1=2.42, x=72, y=330, cover=True, lines=[("Kenapa earphone", False, 72), ("bisa bikin", False, 72), ("sunyi?", True, 158)]),
+      dict(t0=w(5), t1=w(9) + .25, x=72, y=430, at=[w(5), w(6), w(7), w(8) - .12], tilt=(14, -30, 4), lines=[("Di dalamnya ada", False, 66), ("mikrofon", True, 176)]),
+      dict(t0=w(9) + .1, t1=9, x=72, y=440, at=[w(9) + .1, w(10) + .1, w(11) - .12], tilt=(-10, 28, -3), lines=[("yang ikut", False, 66), ("mendengar.", True, 158)])]
 E = lambda u: K.mj(u)
 def cam(t): u = E((t - .1) / 3.3); return (10 * math.sin(t * .9) - 16 * u, 6 * math.sin(t * .7 + 1), -2.2 + 5.5 * u + 1.2 * math.sin(t * .8), 1.5 * math.sin(t * .6))
 C = {}

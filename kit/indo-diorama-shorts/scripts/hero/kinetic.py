@@ -46,7 +46,7 @@ def draw(img, t, SC, cam=lambda t: (0, 0, 0, 0), sil=None, fps=24, col=(252, 248
         if not sc["t0"] - .05 <= t <= sc["t1"] + .1: continue
         fast = t - sc["t0"] < .5 or sc["t1"] - t < .5; A = np.zeros((H, W), np.float32); ts = [t - .25 / fps, t, t + .25 / fps] if fast and not (sc.get("cover") and t < .3) else [t]                     # motion blur
         for q in ts: A += cv2.warpPerspective(layer(sc, q), plane(sc, q, cam), (W, H), flags=cv2.INTER_AREA if len(ts) == 1 else cv2.INTER_LINEAR) / len(ts)
-        hide = 1 - mj((t - sc["at"][-1] - .18) / .42) if sc.get("behind") and sil is not None else 0.      # the big word starts behind the object, then comes forward so it can always be read
+        hide = 1. if sc.get("behind", True) and sil is not None else 0.      # text is ALWAYS background: it never covers the object (person, Jan 2)
         if hide > 0: A *= 1 - sil * hide
         A = np.clip(A, 0, 1); S = cv2.resize(cv2.GaussianBlur(cv2.resize(A, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), 6), (W, H)) * .62
         if hide > 0: S *= 1 - sil * hide

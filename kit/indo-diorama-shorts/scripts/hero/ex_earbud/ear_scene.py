@@ -2,7 +2,7 @@ from ear_model import *
 A=sys.argv[sys.argv.index("--")+1:]; D_=os.path.dirname(os.path.abspath(__file__))+"/"; FPS=24; TOTAL=5.0
 setup(720,1280,int(os.environ.get("SMP","8")))
 def pose(t):
-    k=E((t-.85)/1.9); explode(k,t); EB.rotation_euler=(math.radians(-26)+.04*math.sin(t*.6),math.radians(46-3*t*.6),math.radians(7*t-6)); u=E((t-.1)/3.3); lo=V((1.0,-9.0,1.5)).lerp(V((-.9,-12.3,2.4)),u); camera(lo,V((.10,0,.62)).lerp(V((.05,0,.78)),u),62,5.6,V((0,-.7,0)))
+    k=E((t-.85)/1.9); explode(k,t); EB.rotation_euler=(math.radians(-26)+.04*math.sin(t*.6),math.radians(46-3*t*.6),math.radians(7*t-6)); u=E((t-.35)/2.5); lo=V((1.0,-9.0,1.5)).lerp(V((-.9,-14.6,2.3)),u); camera(lo,V((.10,0,.62)).lerp(V((-.10,0,1.50)),u),62,5.6,V((0,-.7,0)))
 pose(0)
 r=sc.render; r.use_motion_blur=True; r.motion_blur_shutter=.45
 def rend(t,p,n):

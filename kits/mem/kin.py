@@ -95,7 +95,7 @@ class Kin:
     def place(s, k, a0, a1, qs, wt="Bold"):
         """largest size and the calmest open spot for this phrase; a small part may go behind the object"""
         if k in s._pl: return s._pl[k]
-        M = np.max([cv2.resize(s.raw(t), (135, 240), interpolation=cv2.INTER_AREA) for t in np.linspace(a0, a1, 7)], 0).astype(np.float32) / 255; B = np.zeros_like(M)
+        S_ = np.float32([cv2.resize(s.raw(t), (135, 240), interpolation=cv2.INTER_AREA) for t in np.linspace(a0, a1, 7)]) / 255; M = .65 * S_.mean(0) + .35 * S_.max(0); B = np.zeros_like(M)
         def no(x, y, w, h): B[max(0, int(y / 8)):int((y + h) / 8) + 1, max(0, int(x / 8)):int((x + w) / 8) + 1] = 1
         no(0, 0, W, 196); no(0, 1640, W, 300); no(980, 1000, 100, 700)
         for big, small, b0, b1 in s.c.COUNT:
@@ -116,7 +116,7 @@ class Kin:
                         for j, q in enumerate(ws): y0 = cy - hh / 2 + j * Z * 1.04 + Z * .18; x0 = cx - q / 2; ov = su(IM, x0, y0, x0 + q, y0 + Z * .78); mo = max(mo, ov); o += ov * q; b += su(IB, x0 - 14, y0, x0 + q + 14, y0 + Z * .78) * q
                         o /= sum(ws); b /= sum(ws); sco = Z * .55 - 420 * max(0, o - .012) - 260 * max(0, mo - .04) - 500 * b - abs(cx - 540) * .02 - 5 * abs(len(ln) - 2) - (abs(cy - pv[2]) * .012 if pv else abs(cy - 1000) * .006)
                         if best is None or sco > best[0]: best = (sco, cx, cy, Z, ln, o, b)
-        if best[5] > .30: Z = 70; ln = wrap(qs, wt, Z, 760); best = (0, 540, 1470, Z, ln, best[5], 0)   # nothing open: low and in front
+        if best[5] > .45: Z = 70; ln = wrap(qs, wt, Z, 760); best = (0, 540, 1470, Z, ln, best[5], 0)   # nothing open: low and in front
         s._pl[k] = best; return best
     def key(s, q): return q.strip(".,?:!").lower() in s.c.EMPH
     def captions(s, img, t, Z=96, CY=1470):
@@ -127,7 +127,7 @@ class Kin:
             a0 = max(a0, t1); 
             if t < a0: continue
             life = cl((t - a0) / max(.5, a1 - a0)); ex = ez((t - a1 + .05) / .27) if k + 1 < len(s.ph) else 0; en = out((t - a0) / .7); d = 1 if k % 2 else -1
-            _, cx, cy, Z, ln, o_, _b = s.place(k, a0, min(a1, s.T - .1), [q[0] for q in p]); hid = o_ <= .30; wd = 1060; hh = int(Z * 1.04 * len(ln) + Z * 1.7); L = Layer(wd, hh); i = 0
+            _, cx, cy, Z, ln, o_, _b = s.place(k, a0, min(a1, s.T - .1), [q[0] for q in p]); hid = o_ <= .45; wd = 1060; hh = int(Z * 1.04 * len(ln) + Z * 1.7); L = Layer(wd, hh); i = 0
             for j, l in enumerate(ln):
                 x0 = (wd - (l[-1][1] + width(l[-1][0], "Bold", Z))) / 2
                 for q, x in l:

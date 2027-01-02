@@ -14,7 +14,11 @@ def rend(t,p,n):
         for o in ob: o.keyframe_insert("location",frame=fr); o.keyframe_insert("rotation_euler",frame=fr)
     pose(t); sc.frame_set(10); sc.cycles.seed=n; r.filepath=p; t0=time.time(); bpy.ops.render.render(write_still=True); print("T",t,round(time.time()-t0,1),flush=True)
 bpy.context.preferences.edit.keyframe_new_interpolation_type="LINEAR"
-if A[0]=="test":
+if A[0]=="mask":                                                 # quick silhouette of the object, so text can pass BEHIND it (about 1 s a frame)
+    os.makedirs(D_+"mask",exist_ok=True); r.film_transparent=True; r.use_motion_blur=False; r.resolution_percentage=50; sc.cycles.samples=2; sc.cycles.use_denoising=False; sc.cycles.max_bounces=0; r.image_settings.file_format="PNG"; r.image_settings.color_mode="RGBA"; sc.camera.data.dof.use_dof=False; n=int(A[1])
+    for f in range(n): pose(f/FPS); r.filepath=f"{D_}mask/m_{f:05d}.png"; bpy.ops.render.render(write_still=True)
+    print("T mask",n)
+elif A[0]=="test":
     os.makedirs(D_+"test2",exist_ok=True); [rend(float(a),f"{D_}test2/t_{float(a):05.2f}.png",int(float(a)*FPS)) for a in A[1:]]
 else:
     os.makedirs(D_+"frames",exist_ok=True)

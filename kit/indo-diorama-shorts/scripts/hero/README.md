@@ -16,7 +16,16 @@ CG skin, feet and faces that look plastic; crowded frames; red pills and centred
 9. ENDING: back to the cover view so it loops; "Follow, <next topic word>" small at the bottom, spoken by jon as before.
 10. CAMERA: slow glides only, eased with E(); whole object -> inside -> macro -> whole.
 
+## MOVING TEXT (person, Jan 2, 2027: "can we make the text like SaaS text, with motion animation, motion camera"). For EVERY video; replaces rule 8's small captions
+Tool: `kinetic.py`, working example `ex_earbud/mk2.py` (run it inside the video folder) with sounds in kcues2.py.
+- The whole narration is on screen as large moving phrases, 2-5 words each, in time with the voice: small white words rise one by one from a hidden line, then ONE key word in big serif italic sweeps in letter by letter. About one phrase every 1.5-2.5 s.
+- The text has its own 3D plane: it enters tilted (alternate the side), settles softly, drifts with the real camera (`cam(t)` must follow the scene's camera), and lifts away with blur before the next phrase. Nothing bounces, spins or glows.
+- The big word starts BEHIND the object and comes forward to be read (`behind=True`, needs silhouettes: `ear_scene.py -- mask <frames>`, under 1 s a frame). Every key word must be fully readable for at least .5 s.
+- Frame 0 is still the cover: the title stands complete at t=0 (`cover=True`), then lifts away at about 2.3 s.
+- Place phrases where the object leaves room, normally top left (x 64, y 330); never lower than y 1500; move the object, not the text, if they fight.
+- Sounds: one quiet tick per small word, a soft short whoosh + chime under each big word.
+
 ## Files
-setup.sh · kit5.py, wkit.py (modelling, materials, light) · film.py, tden.py (finish) · hcomp.py (`make(cfg)` builds the mp4, `still=[t]` a test picture) · sound.py · ex_earbud/ (model, scene with assembled -> exploded, voice).
+setup.sh · kit5.py, wkit.py (modelling, materials, light) · kinetic.py (moving text) · film.py, tden.py (finish) · hcomp.py (`make(cfg)` builds the mp4, `still=[t]` a test picture) · sound.py · ex_earbud/ (model, scene with assembled -> exploded, voice).
 The voice must be 48 kHz for sound.py (ffmpeg -ar 48000).
 Order: voice first (word times from it) -> model -> 3 stills with the title -> compare them with the main grid: would this fit in it? If not, fix light and materials before rendering -> render -> make(cfg) -> sound.

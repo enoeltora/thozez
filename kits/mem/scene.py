@@ -48,6 +48,18 @@ def rend(t,p,n):
     pose(t); sc.frame_set(10); sc.cycles.seed=n; sc.render.filepath=p; bpy.ops.render.render(write_still=True)
 if MODE=="test":
     for a in A[1:]: t=float(a); t0=time.time(); f=int(t*FPS); rend(t,f"{D_}test/t_{t:05.2f}.png",f); json.dump({"v":(0,0),"p":anchors(t)},open(f"{D_}anch/a_{f:05d}.json","w")); print("T",t,round(time.time()-t0,1),flush=True)
+elif MODE=="mask":
+    w=bpy.data.materials.new("w"); w.use_nodes=True; n=w.node_tree; n.nodes.clear(); e=n.nodes.new("ShaderNodeEmission"); o=n.nodes.new("ShaderNodeOutputMaterial"); n.links.new(e.outputs[0],o.inputs[0]); nm=lambda o: o.name.split(".")[0]
+    bpy.data.objects.remove([o for o in sc.objects if nm(o)=="mb"][0]); BD=[o for o in sc.objects if nm(o)=="bdp"]; [bpy.data.objects.remove(o) for o in BD]
+    SM=[o for o in sc.objects if o.type in("MESH","CURVE") and nm(o) not in("die","dtop","la","lb") and o not in kids(HE) and not any(o in kids(tw[0]) for tw in TW)]
+    for l in [o for o in sc.objects if o.type=="LIGHT"]: l.data.energy=0
+    bpy.context.view_layer.material_override=w; sc.render.film_transparent=True; sc.render.resolution_x,sc.render.resolution_y=270,480; sc.cycles.samples=4; sc.cycles.use_denoising=False; sc.cycles.max_bounces=0; sc.render.use_motion_blur=False; sc.render.image_settings.color_mode="RGBA"; os.makedirs(D_+"mask",exist_ok=True)
+    for fi in range(int(A[1]),int(A[2]),int(A[3]) if len(A)>3 else 1):
+        p=f"{D_}mask/m_{fi:05d}.png"
+        if os.path.exists(p): continue
+        t=fi/FPS
+        pose(t); cam(t); sc.view_settings.exposure=0; [setattr(o,"hide_render",LAN+.15<t<END+.05) for o in SM]
+        sc.render.filepath=p; bpy.ops.render.render(write_still=True)
 else:
     for fi in range(int(A[1]),int(A[2])):
         p=f"{D_}frames/f_{fi:05d}.png"

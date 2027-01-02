@@ -91,7 +91,7 @@ class Kin:
     def lab(s, key, name, side, t): # where a label sits
         q = s.P(t, key)
         if not q: return None
-        x, y = q; w = int(width(name, "SemiBold", 42)) + 64; h = 84; ex, ey = (x + 70, y - 190) if side == 1 else (x - 40, y + 130) if side == 2 else (x - w * .7, y - 250); return x, y, max(36, min(W - w - 36, ex)), max(200, min(1240, ey)), w, h
+        x, y = q; w = int(width(name, "SemiBold", 35)) + 54; h = 70; ex, ey = (x + 70, y - 190) if side == 1 else (x - 40, y + 130) if side == 2 else (x - w * .7, y - 250); return x, y, max(36, min(W - w - 36, ex)), max(200, min(1240, ey)), w, h
     def place(s, k, a0, a1, qs, wt="Bold"):
         """largest size and the calmest open spot for this phrase; a small part may go behind the object"""
         if k in s._pl: return s._pl[k]
@@ -99,24 +99,24 @@ class Kin:
         def no(x, y, w, h): B[max(0, int(y / 8)):int((y + h) / 8) + 1, max(0, int(x / 8)):int((x + w) / 8) + 1] = 1
         no(0, 0, W, 196); no(0, 1640, W, 300); no(980, 1000, 100, 700)
         for big, small, b0, b1 in s.c.COUNT:
-            if b0 < a1 and b1 > a0: no(40, 190, max(width(big, "Bold", 124), width(small, "Medium", 42)) + 150, 300)
+            if b0 < a1 and b1 > a0: no(40, 190, max(width(big, "Bold", 84), width(small, "Medium", 34)) + 130, 222)
         for key, name, b0, b1, side in s.c.CALL:
             for t in np.linspace(max(a0, b0), min(a1, b1), 3) if b0 < a1 and b1 > a0 else []:
                 q = s.lab(key, name, side, t)
                 if q: no(q[2] - 16, q[3] - 16, q[4] + 32, q[5] + 32); no(q[0] - 24, q[1] - 24, 48, 48)
         IM = np.pad(np.cumsum(np.cumsum(M, 0), 1), ((1, 0), (1, 0))); IB = np.pad(np.cumsum(np.cumsum(B, 0), 1), ((1, 0), (1, 0))); best = None; pv = s._pl.get(k - 1) if isinstance(k, int) else None
         def su(I, x0, y0, x1, y1): x0, x1 = [int(np.clip(round(v / 8), 0, 135)) for v in (x0, x1)]; y0, y1 = [int(np.clip(round(v / 8), 0, 240)) for v in (y0, y1)]; return (I[y1, x1] - I[y0, x1] - I[y1, x0] + I[y0, x0]) / max(1, (x1 - x0) * (y1 - y0))
-        for Z in (150, 136, 122, 110, 98, 88):
-            for mx in (900, 640, 460):
+        for Z in (88, 80, 72, 66, 60):
+            for mx in (760, 560, 400):
                 ln = wrap(qs, wt, Z, mx); ws = [l[-1][1] + width(l[-1][0], wt, Z) for l in ln]; bw = max(ws); hh = Z * 1.04 * len(ln)
                 if bw > 950 or len(ln) > 4: continue
                 for cx in sorted({540, int(70 + bw / 2), int(1010 - bw / 2)}):
                     for cy in range(int(210 + hh / 2), int(1630 - hh / 2), 24):
                         o = b = mo = 0.
                         for j, q in enumerate(ws): y0 = cy - hh / 2 + j * Z * 1.04 + Z * .18; x0 = cx - q / 2; ov = su(IM, x0, y0, x0 + q, y0 + Z * .78); mo = max(mo, ov); o += ov * q; b += su(IB, x0 - 14, y0, x0 + q + 14, y0 + Z * .78) * q
-                        o /= sum(ws); b /= sum(ws); sco = Z * .55 - 420 * max(0, o - .05) - 90 * abs(o - .05) * (o < .05) - 260 * max(0, mo - .10) - 500 * b - abs(cx - 540) * .02 - 5 * abs(len(ln) - 2) - (abs(cy - pv[2]) * .012 if pv else abs(cy - 1000) * .006)
+                        o /= sum(ws); b /= sum(ws); sco = Z * .55 - 420 * max(0, o - .012) - 260 * max(0, mo - .04) - 500 * b - abs(cx - 540) * .02 - 5 * abs(len(ln) - 2) - (abs(cy - pv[2]) * .012 if pv else abs(cy - 1000) * .006)
                         if best is None or sco > best[0]: best = (sco, cx, cy, Z, ln, o, b)
-        if best[5] > .30: Z = 92; ln = wrap(qs, wt, Z, 880); best = (0, 540, 1470, Z, ln, best[5], 0)   # nothing open: low and in front
+        if best[5] > .30: Z = 70; ln = wrap(qs, wt, Z, 760); best = (0, 540, 1470, Z, ln, best[5], 0)   # nothing open: low and in front
         s._pl[k] = best; return best
     def key(s, q): return q.strip(".,?:!").lower() in s.c.EMPH
     def captions(s, img, t, Z=96, CY=1470):
@@ -134,11 +134,12 @@ class Kin:
                     u = t - max(p[i][1] - .10, a0 - .02 + .03 * i * (p[i][1] < a0)); v = spring(u); i += 1
                     if u > 0: word(L, q, "Bold", Z, x0 + x, Z * .85 + Z * .87 + j * Z * 1.04, v, cl(u / .16), s.key(q), 15 * (1 - cl(u / .30)) ** 1.5)
             if not hid: img *= 1 - s.scr * min(en, 1 - ex)
+            if any(x0 <= t <= x1 for x0, x1 in getattr(s.c, 'SCRIM', [])): yy = np.arange(H, dtype=np.float32); img *= 1 - (.62 * np.exp(-((yy - cy) / (hh * .62)) ** 2) * min(en, 1 - ex))[:, None, None]
             project(img, L, cx, cy - 50 * ex, d * (15 * (1 - en) + 7 - 12 * life), -9 * (1 - en) + 4 - 5 * life, d * 1.2 * (1 - en), (.90 + .10 * en) * (1 + .045 * life) * (1 + .42 * ex), 1 - ex, 13 * ex, .75, 1500., s.occ(t) if hid else None)
     def title(s, img, t):
         sm, big, t1 = s.c.TITLE; ex = ez((t - t1 + .42) / .42)
         if ex >= 1: return
-        Z = 128; B = 232; 
+        Z = 84; B = 142; 
         while width(big, "ExtraBold", B) > 940: B -= 6
         while max(width(q, "Bold", Z) for q in sm) > 930: Z -= 4
         wd = 1060; hh = int(Z * 1.06 * len(sm) + B * 1.5 + 90); L = Layer(wd, hh); life = t / t1; n = 0
@@ -155,23 +156,23 @@ class Kin:
             if not a0 <= t <= a1: continue
             q = s.P(t, key)
             if not q: continue
-            x, y = q; u = spring(t - a0); o = ez((t - a1 + .25) / .25); al = cl((t - a0) / .18) * (1 - o); w = int(width(name, "SemiBold", 42)) + 64; h = 84; ex, ey = (x + 70, y - 190) if side == 1 else (x - 40, y + 130) if side == 2 else (x - w * .7, y - 250); ex = max(36, min(W - w - 36, ex)); ey = max(200, min(1240, ey)); bx = max(ex + 30, min(ex + w - 30, x)); by = ey + h if ey < y else ey
+            x, y = q; u = spring(t - a0); o = ez((t - a1 + .25) / .25); al = cl((t - a0) / .18) * (1 - o); w = int(width(name, "SemiBold", 35)) + 54; h = 70; ex, ey = (x + 70, y - 190) if side == 1 else (x - 40, y + 130) if side == 2 else (x - w * .7, y - 250); ex = max(36, min(W - w - 36, ex)); ey = max(200, min(1240, ey)); bx = max(ex + 30, min(ex + w - 30, x)); by = ey + h if ey < y else ey
             ov = img.copy(); k = cl((t - a0) / .3); cv2.line(ov, (int(x), int(y)), (int(x + (bx - x) * k), int(y + (by - y) * k)), (255, 255, 255), 3, cv2.LINE_AA); pr = (t - a0) % 1.2 / 1.2; cv2.circle(ov, (int(x), int(y)), 9, (255, 255, 255), -1, cv2.LINE_AA); img[:] = img * (1 - al) + ov * al; ov = img.copy(); cv2.circle(ov, (int(x), int(y)), int(10 + 26 * pr), (255, 255, 255), 2, cv2.LINE_AA); q2 = al * (1 - pr) * .7; img[:] = img * (1 - q2) + ov * q2
-            X, Y, w2, h2 = glass(img, ex, ey + 22 * (1 - u), w, h, 42, al, .75 + .25 * u); text(img, name, "SemiBold", 42, X + (w2 - (w - 64)) / 2, Y + h2 / 2 + 15, (255, 255, 255), al * cl((t - a0 - .08) / .2))
+            X, Y, w2, h2 = glass(img, ex, ey + 22 * (1 - u), w, h, 42, al, .75 + .25 * u); text(img, name, "SemiBold", 35, X + (w2 - (w - 54)) / 2, Y + h2 / 2 + 12, (255, 255, 255), al * cl((t - a0 - .08) / .2))
     def cards(s, img, t):
         for big, small, a0, a1 in s.c.COUNT:
             u = t - a0; o = ez((t - a1 + .28) / .28); al = cl(u / .18) * (1 - o)
             if u < 0 or al < .01: continue
             m = re.match(r"^([\d,]+)(.*)$", big); sh = big
             if m: n = int(m.group(1).replace(",", "")); sh = f"{int(n * out(u / .9)):,}" + m.group(2)
-            Z = 124; w = int(max(width(big, "Bold", Z), width(small, "Medium", 42)) + 104); h = 250; v = spring(u); X, Y, w2, h2 = glass(img, 60, 212 - 26 * (1 - v) - 30 * o, w, h, 46, al, .8 + .2 * v); L = Layer(w, h)
-            x = 50
-            m2, p, b = glyph(sh, "Bold", Z); L.add(m2, grad(*m2.shape, WA, WB, .9), x - p, 140 - b); m2, p, b = glyph(small, "Medium", 42); L.add(m2, (206, 214, 230), x - p + 3, 202 - b); project(img, L, X + w2 / 2, Y + h2 / 2, 0, 0, 0, .8 + .2 * v, al, 0, 0)
+            Z = 84; w = int(max(width(big, "Bold", Z), width(small, "Medium", 34)) + 84); h = 180; v = spring(u); X, Y, w2, h2 = glass(img, 60, 212 - 26 * (1 - v) - 30 * o, w, h, 46, al, .8 + .2 * v); L = Layer(w, h)
+            x = 42
+            m2, p, b = glyph(sh, "Bold", Z); L.add(m2, grad(*m2.shape, WA, WB, .9), x - p, 100 - b); m2, p, b = glyph(small, "Medium", 34); L.add(m2, (206, 214, 230), x - p + 3, 148 - b); project(img, L, X + w2 / 2, Y + h2 / 2, 0, 0, 0, .8 + .2 * v, al, 0, 0)
     def tag(s, img, t):
         z = 27; a = f"Thozez  {s.c.NUMBER}"; text(img, a, "SemiBold", z, 64, 150, (255, 255, 255), .92); text(img, s.c.LABEL, "Medium", z, 64 + width(a, "SemiBold", z) + 24, 150, (220, 226, 238), .62); text(img, "Illustration", "Medium", 23, 44, 1872, (255, 255, 255), .55)
     def button(s, img, t):
         u = t - (s.T - 1.35)
         if u <= 0: return
-        v = spring(u); n = "Follow for more"; w = int(width(n, "SemiBold", 46)) + 96; h = 100; k = .7 + .3 * v; w2, h2 = int(w * k), int(h * k); x, y = (W - w2) // 2, int(1668 - h2 / 2 + 40 * (1 - v)); m = rr(w2, h2, h2 // 2)[..., None] * cl(u / .15); sh = np.zeros((H, W), np.float32); R = img[y:y + h2, x:x + w2]; R[:] = R * (1 - m) + np.float32((250, 250, 252)) * m; text(img, n, "SemiBold", 46, W / 2 - (w - 96) / 2, y + h2 / 2 + 16, (14, 16, 24), cl((u - .08) / .2))
+        v = spring(u); n = "Follow for more"; w = int(width(n, "SemiBold", 38)) + 80; h = 84; k = .7 + .3 * v; w2, h2 = int(w * k), int(h * k); x, y = (W - w2) // 2, int(1668 - h2 / 2 + 40 * (1 - v)); m = rr(w2, h2, h2 // 2)[..., None] * cl(u / .15); sh = np.zeros((H, W), np.float32); R = img[y:y + h2, x:x + w2]; R[:] = R * (1 - m) + np.float32((250, 250, 252)) * m; text(img, n, "SemiBold", 38, W / 2 - (w - 80) / 2, y + h2 / 2 + 13, (14, 16, 24), cl((u - .08) / .2))
     def draw(s, im, t):
         img = np.asarray(im).astype(np.float32); s.glow = cv2.GaussianBlur(np.clip((img[..., 0] - img[..., 2] - 70) / 70, 0, 1), (0, 0), 2.) * s.c.GLOW if getattr(s.c, 'GLOW', 0) else None; s.tag(img, t); s.cards(img, t); s.labels(img, t); s.title(img, t); s.captions(img, t); s.button(img, t); return Image.fromarray(np.uint8(np.clip(img, 0, 255)))

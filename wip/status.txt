@@ -30,3 +30,4 @@
 2027-01-02 | #66 #67 done | 68 rendering (p40.sh) | 13:30
 2027-01-02 | new text style (kin.py, words behind the object). 68 re-rendering 362 frames, then 66 and 67 again with new text | 15:59
 2027-01-02 | p43.sh: eye -> mem -> nand, new text, then swap the Buffer posts of 66 and 67 | 16:21
+2027-01-02 | #68 done (new text) | 66 then 67 re-rendering in p43.sh, then swap the videos in the Buffer posts | 17:26
